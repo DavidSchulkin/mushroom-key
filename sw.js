@@ -1,6 +1,6 @@
 /* Offline cache for the app shell and keys. Bump VERSION on every release. */
-const VERSION = 'mk-v1';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'keys/arora.json', 'manifest.webmanifest',
+const VERSION = 'mk-v2';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'glossary.js', 'keys/arora.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

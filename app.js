@@ -109,7 +109,64 @@ function render() {
   window.scrollTo(0, 0);
   if (tab === 'identify') return walk ? renderWalk() : renderIdentifyHome();
   if (tab === 'pages') return renderPages();
+  if (tab === 'glossary') return renderGlossary();
   return renderAbout();
+}
+
+/* ---------- Glossary ---------- */
+const ALIASES = GLOSSARY.flatMap(g => g.match.map(a => ({ a: a.toLowerCase(), id: g.id }))).sort((x, y) => y.a.length - x.a.length);
+const ALIAS_RE = new RegExp('\\b(' + ALIASES.map(x => x.a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
+
+/* Escape text and turn the first mention of each glossary term on the screen into a tappable link. */
+function linkify(text, used) {
+  if (!text) return '';
+  let out = '', last = 0;
+  for (const m of text.matchAll(ALIAS_RE)) {
+    const id = ALIASES.find(x => x.a === m[0].toLowerCase()).id;
+    if (used.has(id)) continue;
+    used.add(id);
+    out += esc(text.slice(last, m.index)) + `<span class="term" role="button" data-term="${id}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
+function openTerm(id) {
+  const g = GLOSS_BY_ID[id];
+  if (!g) return;
+  $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${g.fig ? FIG[g.fig] : ''}<p>${esc(g.def)}</p>${g.warn ? `<div class="danger-box">☠️ ${esc(g.warn)}</div>` : ''}`;
+  $('#sheet').hidden = false;
+}
+const closeTerm = () => { $('#sheet').hidden = true; };
+$('#sheet-close').onclick = closeTerm;
+$('#sheet-backdrop').onclick = closeTerm;
+view.addEventListener('click', e => {
+  const t = e.target.closest('.term');
+  if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  openTerm(t.dataset.term);
+}, true);
+
+let glossQuery = '';
+function renderGlossary() {
+  setNav('');
+  const q = glossQuery.toLowerCase();
+  const list = GLOSSARY.filter(g => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q))
+    .sort((a, b) => a.term.localeCompare(b.term));
+  view.innerHTML = `
+    <h1 class="large">Glossary</h1>
+    <input class="search" id="gq" type="search" placeholder="Search terms" value="${esc(glossQuery)}">
+    <div class="group">${list.map(g => `
+      <button class="row" data-g="${g.id}">
+        <span class="gthumb">${g.fig ? FIG[g.fig] : ''}</span>
+        <div class="grow"><div>${esc(g.term)}</div><div class="detail">${esc(g.def.split('. ')[0].replace(/\.$/, ''))}.</div></div>
+        <span class="chev">›</span>
+      </button>`).join('') || '<div class="row"><div class="grow detail">No matches</div></div>'}
+    </div>
+    <p class="footnote">In the key, underlined words with ⓘ open these definitions.</p>`;
+  view.querySelectorAll('[data-g]').forEach(b => b.onclick = () => openTerm(b.dataset.g));
+  const gq = $('#gq');
+  gq.oninput = () => { glossQuery = gq.value; const pos = gq.selectionStart; renderGlossary(); const n = $('#gq'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
 /* ---------- Identify ---------- */
@@ -145,16 +202,17 @@ async function renderWalk() {
   if (key.endings[at]) return renderEnding(key, at, backFn, right);
 
   const node = key.nodes[at];
+  const used = new Set();
   setNav(key.title, { label: walk.path.length ? 'Back' : 'Keys', fn: backFn }, right);
   view.innerHTML = `
     ${crumbs(key)}
-    <div class="q">${esc(node.q)}</div>
-    ${node.detail ? `<p class="qdetail">${esc(node.detail)}</p>` : ''}
+    <div class="q">${linkify(node.q, used)}</div>
+    ${node.detail ? `<p class="qdetail">${linkify(node.detail, used)}</p>` : ''}
     ${node.warn ? `<div class="warn">⚠️ ${esc(node.warn)}</div>` : ''}
     <div id="opts">${node.options.map((o, i) => `
-      <button class="opt" data-i="${i}"><div class="t">${esc(o.text)}</div>${o.detail ? `<div class="d">${esc(o.detail)}</div>` : ''}</button>`).join('')}
+      <button class="opt" data-i="${i}"><div class="t">${linkify(o.text, used)}</div>${o.detail ? `<div class="d">${linkify(o.detail, used)}</div>` : ''}</button>`).join('')}
     </div>
-    <div id="help" class="help" hidden>${esc(node.help || 'Look again with a hand lens, check a younger and an older specimen, and take a spore print. You can come back to this step any time; the app remembers where you are.')}</div>
+    <div id="help" class="help" hidden>${linkify(node.help || 'Look again with a hand lens, check a younger and an older specimen, and take a spore print. You can come back to this step any time; the app remembers where you are.', used)}</div>
     <button class="unsure" id="unsure">Not sure?</button>`;
   view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
     const o = node.options[+b.dataset.i];

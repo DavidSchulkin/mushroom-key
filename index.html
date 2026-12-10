@@ -26,6 +26,7 @@
 
   <nav id="tabbar">
     <button data-tab="identify" class="tab active"><span class="ti">🔍</span><span>Identify</span></button>
+    <button data-tab="glossary" class="tab"><span class="ti">📚</span><span>Glossary</span></button>
     <button data-tab="pages" class="tab"><span class="ti">📖</span><span>Book Pages</span></button>
     <button data-tab="about" class="tab"><span class="ti">ⓘ</span><span>About</span></button>
   </nav>
@@ -44,9 +45,19 @@
     </div>
   </div>
 
+  <div id="sheet" hidden>
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-card" role="dialog" aria-modal="true">
+      <div class="sheet-grab"></div>
+      <div id="sheet-body"></div>
+      <button class="btn secondary" id="sheet-close">Got it</button>
+    </div>
+  </div>
+
   <input id="file-bulk" type="file" accept="image/*" multiple hidden>
   <input id="file-one" type="file" accept="image/*" hidden>
 
+  <script src="glossary.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
