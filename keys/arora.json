@@ -1,0 +1,163 @@
+{
+  "id": "arora",
+  "title": "Arora quick key",
+  "subtitle": "All That the Rain Promises and More, inside covers",
+  "start": "root",
+  "nodes": {
+    "root": {
+      "q": "Does it have gills?",
+      "help": "Gills are thin radiating blades on the underside of the cap. Ridges, pores, spines, or a smooth surface count as no gills.",
+      "options": [
+        { "text": "Yes, gills under the cap", "next": "g_amanita" },
+        { "text": "No gills", "next": "ng_start" }
+      ]
+    },
+
+    "g_amanita": {
+      "q": "Pale gills and a volva or cap patches?",
+      "detail": "Mature gills white, pinkish, or yellow (not brown or black), AND the young mushroom was wrapped in a veil that left a volva at the stalk base (sack, scaly rings, or collar) and/or flakes or patches on the cap.",
+      "help": "Dig the whole base out of the ground; the volva is often buried. Cut the mushroom in half top to bottom. Young buttons can look like puffballs; a cut button showing a cap-and-gills outline inside is a likely Amanita.",
+      "warn": "Death caps grow under Bay Area oaks. When in doubt, treat it as an Amanita.",
+      "options": [
+        { "text": "Yes, pale gills plus volva and/or cap patches", "next": "end_amanita" },
+        { "text": "Not as above", "next": "g_veil" }
+      ]
+    },
+
+    "g_veil": {
+      "q": "Do the young gills have a veil that forms a ring?",
+      "help": "Look at a young specimen if you can. A ring is a skirt or band left on the stalk. Check older ones for a ring zone or torn veil remnants on the cap edge.",
+      "options": [
+        { "text": "No ring", "detail": "No veil over the young gills, or only a thin veil that soon disappears without forming a ring.", "next": "g_brittle" },
+        { "text": "Ring on the stalk", "detail": "The young gills are covered by a veil that usually forms a ring on the stalk.", "next": "g_ring_spores" }
+      ]
+    },
+
+    "g_brittle": {
+      "q": "Does the stalk snap like chalk?",
+      "help": "Break the stalk. Chalk-like means a clean, crumbly break with no fibers. Cut the gills or cap edge and wait a few seconds to see if milk or juice beads up.",
+      "options": [
+        { "text": "Snaps cleanly like chalk", "detail": "Brittle; may exude milk or juice when cut.", "next": "end_milkcaps" },
+        { "text": "Fibrous break, no milk", "detail": "Shows at least some fibers when broken and no milk or juice when cut.", "next": "g_spores_noring" }
+      ]
+    },
+
+    "g_spores_noring": {
+      "q": "What color is the spore print?",
+      "help": "Set the cap gills-down on white and black paper (or your carrier), cover it, and wait a few hours or overnight. Save the find and come back to this step later.",
+      "options": [
+        { "text": "Light: white, pinkish, yellowish, or lilac", "detail": "Mature gills usually pale or brightly colored.", "next": "g_gilltype" },
+        { "text": "Dark: rusty-orange, cinnamon, brown, or black", "detail": "Mature gills usually brightly colored or brown to black.", "next": "end_dark" }
+      ]
+    },
+
+    "g_gilltype": {
+      "q": "Are the gills primitive or bladelike?",
+      "help": "Primitive gills are thick, blunt ridges that fork or are linked by cross-veins. Bladelike gills are thin with a sharp edge, like knife blades.",
+      "options": [
+        { "text": "Primitive, running down the stalk", "detail": "Fairly thick, blunt, usually forked or cross-veined, and running down the stalk.", "next": "end_chanterelles_g" },
+        { "text": "Thin-edged and bladelike", "detail": "May or may not run down the stalk.", "next": "end_light_noring" }
+      ]
+    },
+
+    "g_ring_spores": {
+      "q": "Chocolate-brown spores and free gills?",
+      "help": "Free gills stop short of the stalk instead of attaching to it. A spore print settles the color.",
+      "options": [
+        { "text": "Yes, chocolate-brown and free", "detail": "Spores chocolate-brown; mature gills deep chocolate-brown (white or pink when young) and free from the stalk.", "next": "end_agaricus" },
+        { "text": "Different colors, or gills attached", "next": "g_ring_color" }
+      ]
+    },
+
+    "g_ring_color": {
+      "q": "What color is the spore print?",
+      "help": "Set the cap gills-down on white and black paper (or your carrier), cover it, and wait a few hours or overnight.",
+      "options": [
+        { "text": "White (or in one case greenish)", "detail": "Mature gills white, yellow, or greenish.", "next": "end_light_ring" },
+        { "text": "Rusty-orange to brown or black", "detail": "Mature gills variously colored, not white.", "next": "end_dark" }
+      ]
+    },
+
+    "ng_start": {
+      "q": "Is the underside a layer of pores?",
+      "help": "Pores are the mouths of tightly packed tubes, like a sponge. A hand lens sometimes helps.",
+      "options": [
+        { "text": "Yes, a layer of pores", "next": "ng_pores" },
+        { "text": "No tubes or pores", "next": "ng_spines" }
+      ]
+    },
+
+    "ng_pores": {
+      "q": "Fleshy and centered, or tough and shelf-like?",
+      "options": [
+        { "text": "Fleshy cap, central stalk, soft spongy pores", "next": "end_boletes" },
+        { "text": "Tough, woody, or shelf-like", "detail": "Tough or woody, or growing like a shelf or bracket on wood, or on the ground with an off-center stalk and a tough tube layer.", "next": "end_polypores" }
+      ]
+    },
+
+    "ng_spines": {
+      "q": "Does it have downward-pointing spines?",
+      "help": "Spines or teeth hang down like little icicles, with or without a distinct cap and stalk.",
+      "options": [
+        { "text": "Yes, spines or teeth", "next": "end_teeth" },
+        { "text": "No spines", "next": "ng_morel" }
+      ]
+    },
+
+    "ng_morel": {
+      "q": "Brainlike, saddle, thimble, or honeycomb cap?",
+      "detail": "Cap brainlike, saddle-shaped, thimble-like, or honeycombed with pits and ridges, and no sack at the stalk base.",
+      "options": [
+        { "text": "Yes, and no sack at the base", "next": "end_morels" },
+        { "text": "Different shape, no stalk, or a sack at the base", "next": "ng_club" }
+      ]
+    },
+
+    "ng_club": {
+      "q": "Club-shaped or coral-like?",
+      "detail": "Upright and club-shaped (unbranched) or coral-like (branched), with smooth to slightly wrinkled surfaces and no well-defined cap.",
+      "options": [
+        { "text": "Yes, club or coral", "next": "end_coral" },
+        { "text": "Neither", "next": "ng_sporecase" }
+      ]
+    },
+
+    "ng_sporecase": {
+      "q": "Does it have a spore case?",
+      "detail": "A round to oval case, solid inside when young and full of spore dust when old, with or without a stalk or rays, growing on the ground or on wood.",
+      "help": "Cut it in half top to bottom. A young puffball is uniformly white inside. An outline of a cap and gills inside means an Amanita button, not a puffball.",
+      "warn": "Always slice puffball-like finds in half to rule out deadly Amanita buttons.",
+      "options": [
+        { "text": "Yes, a spore case", "next": "end_puffballs" },
+        { "text": "No spore case, or underground, or on corn", "next": "ng_chant" }
+      ]
+    },
+
+    "ng_chant": {
+      "q": "Cap and stalk with a wrinkled or veined underside?",
+      "detail": "Cap and stalk not jellylike, growing on the ground, with a wrinkled or veined underside (or in one case a trumpet-shaped cap with a smooth underside).",
+      "options": [
+        { "text": "Yes", "next": "end_chanterelles_ng" },
+        { "text": "Not as above", "next": "end_other" }
+      ]
+    }
+  },
+
+  "endings": {
+    "end_amanita":         { "name": "Amanita", "pages": [63, 80], "danger": "Contains the deadliest mushrooms in California, including the death cap. Do not eat." },
+    "end_milkcaps":        { "name": "Milk Caps and Russulas", "pages": [14, 32] },
+    "end_dark":            { "name": "Miscellaneous Dark-spored Gilled Mushrooms", "pages": [124, 151], "danger": "Dark-spored mushrooms include deadly Galerina (rusty-brown spores, often on wood)." },
+    "end_chanterelles_g":  { "name": "Chanterelles", "pages": [1, 13], "also": [43], "note": "Also check page 43 for gilled lookalikes." },
+    "end_light_noring":    { "name": "Miscellaneous Light-spored Gilled Mushrooms without a Ring", "pages": [33, 62] },
+    "end_agaricus":        { "name": "Agaricus", "pages": [100, 123] },
+    "end_light_ring":      { "name": "Miscellaneous Light-spored Gilled Mushrooms with a Ring", "pages": [81, 99] },
+    "end_boletes":         { "name": "Boletes", "pages": [152, 183] },
+    "end_polypores":       { "name": "Polypores", "pages": [184, 197] },
+    "end_teeth":           { "name": "Teeth Fungi", "pages": [198, 207] },
+    "end_morels":          { "name": "Morels and False Morels", "pages": [228, 239], "danger": "False morels are toxic. Slice lengthwise: true morels are hollow throughout." },
+    "end_coral":           { "name": "Coral and Club Fungi", "pages": [208, 214] },
+    "end_puffballs":       { "name": "Puffballs and Earthstars", "pages": [215, 227] },
+    "end_chanterelles_ng": { "name": "Chanterelles", "pages": [1, 13], "also": [212, 248], "note": "Also check pages 212 and 248." },
+    "end_other":           { "name": "Other Mushrooms", "pages": [240, 251] }
+  }
+}

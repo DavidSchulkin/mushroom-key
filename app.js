@@ -1,0 +1,416 @@
+/* Mushroom Key — phase 1: offline Arora quick key + book page gallery. */
+'use strict';
+
+const BOOK_LAST_PAGE = 263;
+const KEYS = { arora: 'keys/arora.json' };
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Storage (IndexedDB) ---------- */
+const db = (() => {
+  let p;
+  const open = () => p ||= new Promise((res, rej) => {
+    const r = indexedDB.open('mushroom-key', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'page' });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const tx = async (mode, fn) => {
+    const d = await open();
+    return new Promise((res, rej) => {
+      const t = d.transaction('pages', mode);
+      const out = fn(t.objectStore('pages'));
+      t.oncomplete = () => res(out && 'result' in out ? out.result : undefined);
+      t.onerror = () => rej(t.error);
+    });
+  };
+  return {
+    put: rec => tx('readwrite', s => s.put(rec)),
+    get: page => tx('readonly', s => s.get(page)),
+    del: page => tx('readwrite', s => s.delete(page)),
+    keys: () => tx('readonly', s => s.getAllKeys()),
+  };
+})();
+
+let pageSet = new Set();
+async function refreshPageSet() { pageSet = new Set(await db.keys()); }
+
+const urlCache = new Map();
+async function pageURL(n) {
+  if (urlCache.has(n)) return urlCache.get(n);
+  const rec = await db.get(n);
+  if (!rec) return null;
+  const u = URL.createObjectURL(rec.blob);
+  urlCache.set(n, u);
+  return u;
+}
+function dropURL(n) { if (urlCache.has(n)) { URL.revokeObjectURL(urlCache.get(n)); urlCache.delete(n); } }
+
+/* Resize a photo to a legible but compact JPEG. */
+async function shrink(file, maxEdge = 2000) {
+  const img = await new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i); i.onerror = rej;
+    i.src = URL.createObjectURL(file);
+  });
+  const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * scale);
+  c.height = Math.round(img.naturalHeight * scale);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+}
+
+/* ---------- Keys ---------- */
+const keyCache = {};
+async function loadKey(id) {
+  if (!keyCache[id]) keyCache[id] = await (await fetch(KEYS[id])).json();
+  return keyCache[id];
+}
+function pagesOf(ending) {
+  const [a, b] = ending.pages, out = [];
+  for (let p = a; p <= b; p++) out.push(p);
+  for (const p of ending.also || []) if (!out.includes(p)) out.push(p);
+  return out;
+}
+
+/* ---------- Walk state (survives app restarts) ---------- */
+const WALK_KEY = 'walk-v1';
+let walk = JSON.parse(localStorage.getItem(WALK_KEY) || 'null'); // {key, path:[{node, choice}], at}
+const saveWalk = () => walk ? localStorage.setItem(WALK_KEY, JSON.stringify(walk)) : localStorage.removeItem(WALK_KEY);
+
+/* ---------- Navigation ---------- */
+let tab = 'identify';
+const view = $('#view');
+
+function setNav(title, back, right = '') {
+  $('#nav-title').textContent = title;
+  const b = $('#nav-back');
+  b.hidden = !back;
+  if (back) { $('#nav-back-label').textContent = back.label; b.onclick = back.fn; }
+  $('#nav-right').innerHTML = right;
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+
+function render() {
+  window.scrollTo(0, 0);
+  if (tab === 'identify') return walk ? renderWalk() : renderIdentifyHome();
+  if (tab === 'pages') return renderPages();
+  return renderAbout();
+}
+
+/* ---------- Identify ---------- */
+function renderIdentifyHome() {
+  setNav('');
+  view.innerHTML = `
+    <h1 class="large">Identify</h1>
+    <p class="sub">Step through a key one question at a time. Works offline.</p>
+    <div class="section-h">Choose a key</div>
+    <div class="group">
+      <button class="row" id="start-arora">
+        <div class="grow"><div>Arora quick key</div><div class="detail">Original key from the book, ends at the book's page range</div></div>
+        <span class="chev">›</span>
+      </button>
+      <div class="row disabled">
+        <div class="grow"><div>David/Claude key</div><div class="detail">Species-level key with lookalike checks. Coming in a later phase.</div></div>
+      </div>
+    </div>
+    <p class="footnote">The key narrows things down. It never confirms a mushroom is safe to eat.</p>`;
+  $('#start-arora').onclick = () => { walk = { key: 'arora', path: [], at: null }; saveWalk(); render(); };
+}
+
+async function renderWalk() {
+  const key = await loadKey(walk.key);
+  const at = walk.at || key.start;
+  const backFn = () => {
+    if (!walk.path.length) { walk = null; saveWalk(); return render(); }
+    const last = walk.path.pop();
+    walk.at = last.node; saveWalk(); render();
+  };
+  const right = `<button id="restart">Restart</button>`;
+
+  if (key.endings[at]) return renderEnding(key, at, backFn, right);
+
+  const node = key.nodes[at];
+  setNav(key.title, { label: walk.path.length ? 'Back' : 'Keys', fn: backFn }, right);
+  view.innerHTML = `
+    ${crumbs(key)}
+    <div class="q">${esc(node.q)}</div>
+    ${node.detail ? `<p class="qdetail">${esc(node.detail)}</p>` : ''}
+    ${node.warn ? `<div class="warn">⚠️ ${esc(node.warn)}</div>` : ''}
+    <div id="opts">${node.options.map((o, i) => `
+      <button class="opt" data-i="${i}"><div class="t">${esc(o.text)}</div>${o.detail ? `<div class="d">${esc(o.detail)}</div>` : ''}</button>`).join('')}
+    </div>
+    <div id="help" class="help" hidden>${esc(node.help || 'Look again with a hand lens, check a younger and an older specimen, and take a spore print. You can come back to this step any time; the app remembers where you are.')}</div>
+    <button class="unsure" id="unsure">Not sure?</button>`;
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const o = node.options[+b.dataset.i];
+    walk.path.push({ node: at, choice: o.text });
+    walk.at = o.next; saveWalk(); render();
+  });
+  $('#unsure').onclick = () => { $('#help').hidden = !$('#help').hidden; };
+  $('#restart').onclick = () => { walk = { key: walk.key, path: [], at: null }; saveWalk(); render(); };
+}
+
+function crumbs() {
+  if (!walk.path.length) return '<div class="crumbs"></div>';
+  return `<div class="crumbs">${walk.path.map(p => `<span class="crumb">${esc(p.choice)}</span>`).join('')}</div>`;
+}
+
+async function renderEnding(key, id, backFn, right) {
+  const e = key.endings[id];
+  const pages = pagesOf(e);
+  setNav('Result', { label: 'Back', fn: backFn }, right);
+  await refreshPageSet();
+  const have = pages.filter(p => pageSet.has(p)).length;
+  view.innerHTML = `
+    ${crumbs(key)}
+    <div class="result-kicker">Go to</div>
+    <div class="result-name">${esc(e.name)}</div>
+    <div class="sub">Pages ${e.pages[0]}–${e.pages[1]}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>
+    ${e.danger ? `<div class="danger-box">☠️ ${esc(e.danger)}</div>` : ''}
+    ${e.note ? `<div class="help">${esc(e.note)}</div>` : ''}
+    <div class="carousel" id="car">${pages.map(p => pageSet.has(p)
+      ? `<button class="slide" data-p="${p}"><img data-p="${p}" alt="Page ${p}"><span class="pn">p. ${p}</span></button>`
+      : `<div class="slide missing">Page ${p}<br>not loaded yet</div>`).join('')}
+    </div>
+    <div class="dots">${have} of ${pages.length} pages loaded · swipe to browse, tap to zoom</div>
+    ${have < pages.length ? `<button class="btn secondary" id="goload">Add book pages</button>` : ''}
+    <div class="warn">The key ends at a group, not a species. Confirm with the book pages, a spore print, and every lookalike before eating anything.</div>
+    <button class="btn" id="newwalk">New identification</button>`;
+  view.querySelectorAll('img[data-p]').forEach(async img => { img.src = await pageURL(+img.dataset.p); });
+  view.querySelectorAll('.slide[data-p]').forEach(s => s.onclick = () => openViewer(pages, +s.dataset.p));
+  $('#newwalk').onclick = () => { walk = { key: walk.key, path: [], at: null }; saveWalk(); render(); };
+  $('#restart').onclick = $('#newwalk').onclick;
+  const gl = $('#goload'); if (gl) gl.onclick = () => document.querySelector('[data-tab=pages]').click();
+}
+
+/* ---------- Book pages ---------- */
+let staged = null; // {files:[File], start:Number, order:'selected'|'name'}
+
+async function renderPages() {
+  if (staged) return renderStaging();
+  await refreshPageSet();
+  const key = await loadKey('arora');
+  const groups = [];
+  const seen = new Set();
+  for (const e of Object.values(key.endings)) {
+    const label = `${e.name} · pp. ${e.pages[0]}–${e.pages[1]}`;
+    if (seen.has(label)) continue; seen.add(label);
+    groups.push({ label, pages: pagesOf({ pages: e.pages }) });
+  }
+  groups.sort((a, b) => a.pages[0] - b.pages[0]);
+  const total = pageSet.size;
+  setNav('');
+  view.innerHTML = `
+    <h1 class="large">Book Pages</h1>
+    <p class="sub">Photos of your book stay on this phone. ${total} of ${BOOK_LAST_PAGE} pages loaded.</p>
+    <div class="meter"><div style="width:${Math.min(100, total / BOOK_LAST_PAGE * 100)}%"></div></div>
+    <div class="section-h">Add pages</div>
+    <div class="group">
+      <button class="row tint" id="bulk"><div class="grow"><div>Import a batch of pages</div><div class="detail">Shoot pages in order, pick them all, set the first page number</div></div><span class="chev">›</span></button>
+      <button class="row tint" id="one"><div class="grow"><div>Add or replace one page</div></div><span class="chev">›</span></button>
+    </div>
+    ${groups.map(g => {
+      const n = g.pages.filter(p => pageSet.has(p)).length;
+      return `<div class="section-h">${esc(g.label)} (${n}/${g.pages.length})</div>
+      <div class="group"><div class="page-grid">${g.pages.map(p => pageSet.has(p)
+        ? `<button class="pg have" data-p="${p}" data-g="${g.pages.join(',')}"><img data-p="${p}" loading="lazy" alt=""><span class="pn">${p}</span></button>`
+        : `<div class="pg">${p}</div>`).join('')}</div></div>`;
+    }).join('')}`;
+  view.querySelectorAll('.pg img[data-p]').forEach(async img => { img.src = await pageURL(+img.dataset.p); });
+  view.querySelectorAll('.pg.have').forEach(b => b.onclick = () =>
+    openViewer(b.dataset.g.split(',').map(Number).filter(p => pageSet.has(p)), +b.dataset.p, true));
+  $('#bulk').onclick = () => $('#file-bulk').click();
+  $('#one').onclick = () => {
+    const n = parseInt(prompt('Which page number is this photo?') || '', 10);
+    if (!(n >= 1 && n <= BOOK_LAST_PAGE + 20)) return;
+    $('#file-one').dataset.page = n;
+    $('#file-one').click();
+  };
+}
+
+$('#file-bulk').onchange = e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length) return;
+  staged = { files, start: 1, order: 'selected' };
+  tab = 'pages'; render();
+};
+
+$('#file-one').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  const page = +e.target.dataset.page;
+  await db.put({ page, blob: await shrink(f), added: Date.now() });
+  dropURL(page);
+  toast(`Saved page ${page}`);
+  render();
+};
+
+function orderedStaged() {
+  const f = [...staged.files];
+  if (staged.order === 'name') f.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  return f;
+}
+
+async function renderStaging() {
+  await refreshPageSet();
+  const files = orderedStaged();
+  const nums = files.map((_, i) => staged.start + i);
+  const clash = nums.filter(n => pageSet.has(n)).length;
+  setNav('Import', { label: 'Cancel', fn: () => { staged = null; render(); } });
+  view.innerHTML = `
+    <h1 class="large">${files.length} photos</h1>
+    <div class="group">
+      <label class="row"><div class="grow">First page number</div><input class="field" id="start" type="number" inputmode="numeric" min="1" value="${staged.start}"></label>
+      <label class="row"><div class="grow">Order</div>
+        <select class="field" id="order"><option value="selected">As selected</option><option value="name">By file name</option></select></label>
+    </div>
+    <p class="footnote">Pages ${nums[0]}–${nums[nums.length - 1]}.${clash ? ` ${clash} already loaded and will be replaced.` : ''} Check the first few below match their numbers.</p>
+    <div class="stage-grid">${files.map((f, i) => `<div class="pg have"><img data-i="${i}" alt=""><span class="pn">${nums[i]}</span></div>`).join('')}</div>
+    <button class="btn" id="save">Save ${files.length} pages</button>`;
+  view.querySelectorAll('.stage-grid img').forEach(img => {
+    img.src = URL.createObjectURL(files[+img.dataset.i]);
+    img.onload = () => URL.revokeObjectURL(img.src);
+  });
+  $('#order').value = staged.order;
+  $('#start').onchange = e => { staged.start = Math.max(1, parseInt(e.target.value, 10) || 1); renderStaging(); };
+  $('#order').onchange = e => { staged.order = e.target.value; renderStaging(); };
+  $('#save').onclick = async () => {
+    const btn = $('#save'); btn.disabled = true;
+    for (let i = 0; i < files.length; i++) {
+      btn.textContent = `Saving ${i + 1} of ${files.length}…`;
+      await db.put({ page: nums[i], blob: await shrink(files[i]), added: Date.now() });
+      dropURL(nums[i]);
+    }
+    staged = null;
+    toast(`Saved pages ${nums[0]}–${nums[nums.length - 1]}`);
+    render();
+  };
+}
+
+/* ---------- Full-screen page viewer with swipe + pinch zoom ---------- */
+const V = { list: [], idx: 0, s: 1, x: 0, y: 0, canDelete: false };
+const vImg = $('#viewer-img'), vStage = $('#viewer-stage');
+
+async function openViewer(list, page, canDelete = false) {
+  V.list = list; V.idx = Math.max(0, list.indexOf(page)); V.canDelete = canDelete;
+  $('#viewer').hidden = false;
+  document.body.style.overflow = 'hidden';
+  await showViewerPage();
+}
+function closeViewer() { $('#viewer').hidden = true; document.body.style.overflow = ''; }
+function applyT() { vImg.style.transform = `translate(${V.x}px, ${V.y}px) scale(${V.s})`; }
+
+async function showViewerPage() {
+  const p = V.list[V.idx];
+  V.s = 1; V.x = 0; V.y = 0; applyT();
+  $('#viewer-label').textContent = `Page ${p}`;
+  $('#viewer-count').textContent = `${V.idx + 1} / ${V.list.length}`;
+  $('#viewer-prev').disabled = V.idx === 0;
+  $('#viewer-next').disabled = V.idx === V.list.length - 1;
+  $('#viewer-del').hidden = !V.canDelete;
+  const url = await pageURL(p);
+  vImg.hidden = !url;
+  $('#viewer-missing').hidden = !!url;
+  if (url) vImg.src = url; else $('#viewer-missing').textContent = `Page ${p} is not loaded yet.`;
+}
+const step = d => { const n = V.idx + d; if (n >= 0 && n < V.list.length) { V.idx = n; showViewerPage(); } };
+
+$('#viewer-close').onclick = closeViewer;
+$('#viewer-prev').onclick = () => step(-1);
+$('#viewer-next').onclick = () => step(1);
+$('#viewer-del').onclick = async () => {
+  const p = V.list[V.idx];
+  if (!confirm(`Delete page ${p} from this phone?`)) return;
+  await db.del(p); dropURL(p);
+  V.list.splice(V.idx, 1);
+  if (!V.list.length) { closeViewer(); return render(); }
+  V.idx = Math.min(V.idx, V.list.length - 1);
+  showViewerPage(); render();
+};
+
+(() => {
+  let start = null, lastTap = 0;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  vStage.addEventListener('touchstart', e => {
+    const t = e.touches;
+    if (t.length === 2) start = { mode: 'pinch', d: dist(t), s: V.s };
+    else if (t.length === 1) start = { mode: 'pan', x: t[0].clientX, y: t[0].clientY, ox: V.x, oy: V.y, t: Date.now() };
+  }, { passive: true });
+  vStage.addEventListener('touchmove', e => {
+    if (!start) return;
+    e.preventDefault();
+    const t = e.touches;
+    if (start.mode === 'pinch' && t.length === 2) { V.s = Math.min(5, Math.max(1, start.s * dist(t) / start.d)); if (V.s === 1) { V.x = V.y = 0; } applyT(); }
+    else if (start.mode === 'pan' && t.length === 1 && V.s > 1) { V.x = start.ox + t[0].clientX - start.x; V.y = start.oy + t[0].clientY - start.y; applyT(); }
+  }, { passive: false });
+  vStage.addEventListener('touchend', e => {
+    if (!start) return;
+    if (start.mode === 'pan' && e.changedTouches.length) {
+      const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
+      if (V.s === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+        const now = Date.now();
+        if (now - lastTap < 300) { V.s = V.s > 1 ? 1 : 2.5; V.x = V.y = 0; applyT(); lastTap = 0; } else lastTap = now;
+      }
+    }
+    if (e.touches.length === 0) start = null;
+  });
+  ['gesturestart', 'gesturechange'].forEach(ev => vStage.addEventListener(ev, e => e.preventDefault()));
+  document.addEventListener('keydown', e => {
+    if ($('#viewer').hidden) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Escape') closeViewer();
+  });
+})();
+
+/* ---------- About ---------- */
+async function renderAbout() {
+  setNav('');
+  let usage = '';
+  if (navigator.storage?.estimate) {
+    const { usage: u } = await navigator.storage.estimate();
+    usage = `${(u / 1048576).toFixed(1)} MB used on this phone`;
+  }
+  const persisted = navigator.storage?.persisted ? await navigator.storage.persisted() : false;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  view.innerHTML = `
+    <h1 class="large">About</h1>
+    <div class="group">
+      <div class="row"><div class="grow">Installed to Home Screen</div><span class="val">${standalone ? 'Yes' : 'No'}</span></div>
+      <div class="row"><div class="grow">Storage</div><span class="val">${persisted ? 'Protected' : 'Standard'}</span></div>
+      <div class="row"><div class="grow">Offline</div><span class="val">${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Ready' : 'Loading…'}</span></div>
+    </div>
+    <p class="footnote">${usage}</p>
+    ${standalone ? '' : `<div class="help">To install: tap the Share button in Safari, then <b>Add to Home Screen</b>. Open it from the Home Screen once while online so it can save itself for offline use.</div>`}
+    <div class="section-h">Safety</div>
+    <div class="group"><div class="row"><div class="grow detail">This app is a study aid. A key narrows a mushroom down to a group; it never confirms that one is safe to eat. Confirm every find with the book, a spore print, and every lookalike, and when in doubt, throw it out.</div></div></div>
+    <div class="section-h">Source</div>
+    <div class="group"><div class="row"><div class="grow detail">Key adapted from the quick keys in David Arora's <i>All That the Rain Promises and More</i> (Ten Speed Press, 1991). Book page photos are your own and never leave this phone.</div></div></div>
+    <p class="footnote">Mushroom Key · phase 1</p>`;
+}
+
+/* ---------- Boot ---------- */
+(async () => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+  await refreshPageSet();
+  render();
+})();

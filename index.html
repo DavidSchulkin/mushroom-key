@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mushroom Key">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Mushroom Key</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="nav">
+    <button id="nav-back" class="nav-back" hidden><span class="chev">‹</span><span id="nav-back-label">Back</span></button>
+    <div id="nav-title" class="nav-title"></div>
+    <div id="nav-right" class="nav-right"></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="tabbar">
+    <button data-tab="identify" class="tab active"><span class="ti">🔍</span><span>Identify</span></button>
+    <button data-tab="pages" class="tab"><span class="ti">📖</span><span>Book Pages</span></button>
+    <button data-tab="about" class="tab"><span class="ti">ⓘ</span><span>About</span></button>
+  </nav>
+
+  <div id="viewer" hidden>
+    <div class="viewer-top">
+      <button id="viewer-close" class="viewer-btn">Done</button>
+      <div id="viewer-label" class="viewer-label"></div>
+      <button id="viewer-del" class="viewer-btn danger" hidden>Delete</button>
+    </div>
+    <div id="viewer-stage" class="viewer-stage"><img id="viewer-img" alt=""><div id="viewer-missing" class="viewer-missing" hidden></div></div>
+    <div class="viewer-bottom">
+      <button id="viewer-prev" class="viewer-btn">‹ Prev</button>
+      <div id="viewer-count" class="viewer-label"></div>
+      <button id="viewer-next" class="viewer-btn">Next ›</button>
+    </div>
+  </div>
+
+  <input id="file-bulk" type="file" accept="image/*" multiple hidden>
+  <input id="file-one" type="file" accept="image/*" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
