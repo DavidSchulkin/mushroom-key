@@ -86,6 +86,7 @@ let tab = 'identify';
 const view = $('#view');
 
 function setNav(title, back, right = '') {
+  document.body.classList.toggle('has-nav', !!(back || right));
   $('#nav-title').textContent = title;
   const b = $('#nav-back');
   b.hidden = !back;
@@ -204,7 +205,7 @@ async function renderWalk() {
     const last = walk.path.pop();
     walk.at = last.node; saveWalk(); render();
   };
-  const right = `<button id="restart">Restart</button>`;
+  const right = `<button id="restart" class="pill">Start over</button>`;
 
   if (key.endings[at]) return renderEnding(key, at, backFn, right);
 
@@ -213,11 +214,11 @@ async function renderWalk() {
   setNav(key.title, { label: walk.path.length ? 'Back' : 'Keys', fn: backFn }, right);
   view.innerHTML = `
     ${crumbs(key)}
-    <div class="q">${linkify(node.q, used)}</div>
+    <div class="q">${esc(node.q)}</div>
     ${node.detail ? `<p class="qdetail">${linkify(node.detail, used)}</p>` : ''}
     ${node.warn ? `<div class="warn">⚠️ ${esc(node.warn)}</div>` : ''}
-    <div id="opts">${node.options.map((o, i) => `
-      <button class="opt" data-i="${i}"><div class="t">${linkify(o.text, used)}</div>${o.detail ? `<div class="d">${linkify(o.detail, used)}</div>` : ''}</button>`).join('')}
+    <div id="opts" class="group">${node.options.map((o, i) => `
+      <button class="opt" data-i="${i}"><div class="grow"><div class="t">${linkify(o.text, used)}</div>${o.detail ? `<div class="d">${linkify(o.detail, used)}</div>` : ''}</div><span class="chev">›</span></button>`).join('')}
     </div>
     <div id="help" class="help" hidden>${linkify(node.help || 'Look again with a hand lens, check a younger and an older specimen, and take a spore print. You can come back to this step any time; the app remembers where you are.', used)}</div>
     <button class="unsure" id="unsure">Not sure?</button>`;
@@ -231,8 +232,9 @@ async function renderWalk() {
 }
 
 function crumbs() {
-  if (!walk.path.length) return '<div class="crumbs"></div>';
-  return `<div class="crumbs">${walk.path.map(p => `<span class="crumb">${esc(p.choice)}</span>`).join('')}</div>`;
+  if (!walk.path.length) return '';
+  const short = t => t.length > 26 ? t.slice(0, 24).replace(/[\s,;:]+\S*$/, '') + '…' : t;
+  return `<div class="crumbs">${walk.path.map(p => esc(short(p.choice))).join(' <span class="sep">›</span> ')}</div>`;
 }
 
 const LEVEL = { deadly: ['Deadly', 'deadly'], toxic: ['Toxic', 'toxic'], inedible: ['Not edible', 'inedible'], caution: ['Experts only', 'caution'], edible: ['Edible', 'edible'] };
@@ -531,7 +533,15 @@ async function renderAbout() {
 
 /* ---------- Boot ---------- */
 (async () => {
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    /* When a new version finishes installing, reload once so updates show up on the first open. */
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  }
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   await refreshPageSet();
   render();
