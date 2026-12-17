@@ -1,7 +1,8 @@
 /* Offline cache for the app shell and keys. Bump VERSION on every release. */
-const VERSION = 'mk-v5';
+const VERSION = 'mk-v6';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'glossary.js', 'glossary-photos.js', 'keys/arora.json', 'keys/dc.json', 'manifest.webmanifest',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'img/glossary/volva.jpg', 'img/glossary/ring.jpg', 'img/glossary/patches.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
