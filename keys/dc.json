@@ -1,0 +1,687 @@
+{
+  "id": "dc",
+  "title": "David/Claude key",
+  "subtitle": "Arora's quick key with a death cap gate, spore print step, and species-level endings",
+  "start": "dc_gate",
+  "badges": {
+    "target": { "label": "Target edible", "desc": "One of the species you harvest. Still needs every checklist item and every lookalike ruled out." },
+    "learning": { "label": "Learning", "desc": "Rated edible by the sources below, but not one of your harvest species. Learn it; don't eat it on this key alone." },
+    "toxic": { "label": "Toxic", "desc": "Causes poisoning. Do not eat." },
+    "deadly": { "label": "Deadly", "desc": "Can kill. Do not eat, and wash your hands after handling." },
+    "unknown": { "label": "Do not eat", "desc": "Edibility is uncertain or the species is not settled." }
+  },
+  "nodes": {
+    "dc_gate": {
+      "q": "Any sack, cup, or egg at the base?",
+      "detail": "Dig the whole mushroom out, including the base, then slice it in half from the top of the cap to the bottom of the stalk.",
+      "help": "Death cap Amanitas grow from an egg-like universal veil that can leave a thin white sack or cup buried at the stalk base. A young button sliced in half shows the outline of a cap, gills, and stalk inside. If you dug carelessly and the base is missing, go back and dig up another one.",
+      "warn": "Death caps are common under Bay Area coast live oaks. Any sack, cup, or egg means treat it as a possible Amanita.",
+      "options": [
+        { "text": "Yes: a sack or cup at the base, or an egg with a cap-and-gills outline inside", "next": "end_amanita" },
+        { "text": "No sack, cup, or egg, and I dug up the whole base", "next": "root" }
+      ]
+    },
+
+    "root": {
+      "q": "Does it have gills?",
+      "help": "Gills are thin radiating blades on the underside of the cap. Ridges, pores, spines, or a smooth surface count as no gills. Blunt, shallow, forked ridges (chanterelles) count as primitive gills: answer Yes.",
+      "options": [
+        { "text": "Yes, gills under the cap", "next": "g_amanita" },
+        { "text": "No gills", "next": "ng_start" }
+      ]
+    },
+
+    "g_amanita": {
+      "q": "Pale gills and a volva or cap patches?",
+      "detail": "Mature gills white, pinkish, or yellow (not brown or black), AND the young mushroom was wrapped in a veil that left a volva at the stalk base (sack, scaly rings, or collar) and/or flakes or patches on the cap.",
+      "help": "Even with no sack at the base, scaly rings or a collar at the base and warts on the cap still mean Amanita.",
+      "warn": "When in doubt, treat it as an Amanita.",
+      "options": [
+        { "text": "Yes, pale gills plus volva and/or cap patches", "next": "end_amanita" },
+        { "text": "Not as above", "next": "g_veil" }
+      ]
+    },
+
+    "g_veil": {
+      "q": "Do the young gills have a veil that forms a ring?",
+      "help": "Look at a young specimen if you can. A ring is a skirt or band left on the stalk. Check older ones for a ring zone or torn veil remnants on the cap edge.",
+      "options": [
+        { "text": "No ring", "detail": "No veil over the young gills, or only a thin veil that soon disappears without forming a ring.", "next": "g_brittle" },
+        { "text": "Ring on the stalk", "detail": "The young gills are covered by a veil that usually forms a ring on the stalk.", "next": "g_ring_spores" }
+      ]
+    },
+
+    "g_brittle": {
+      "q": "Does the stalk snap like chalk?",
+      "help": "Break the stalk. Chalk-like means a clean, crumbly break with no fibers. A stalk that bends before it breaks is fibrous.",
+      "options": [
+        { "text": "Snaps cleanly like chalk", "detail": "Brittle; may exude milk or juice when cut.", "next": "mc_latex" },
+        { "text": "Fibrous break", "detail": "Shows at least some fibers when broken, or bends instead of snapping.", "next": "g_spores_noring" }
+      ]
+    },
+
+    "g_gilltype": {
+      "q": "Are the gills primitive or bladelike?",
+      "help": "Primitive gills are thick, blunt ridges that fork or are linked by cross-veins. Bladelike gills are thin with a sharp edge, like knife blades.",
+      "options": [
+        { "text": "Primitive, running down the stalk", "detail": "Fairly thick, blunt, usually forked or cross-veined, and running down the stalk.", "next": "ch_gate" },
+        { "text": "Thin-edged and bladelike", "detail": "May or may not run down the stalk.", "next": "end_light_noring" }
+      ]
+    },
+
+    "g_gilltype_np": {
+      "q": "Are the gills primitive or bladelike?",
+      "help": "Primitive gills are thick, blunt ridges that fork or are linked by cross-veins. Bladelike gills are thin with a sharp edge, like knife blades.",
+      "warn": "No spore print yet. You can check for a chanterelle now, but bladelike gills need the print before going further.",
+      "options": [
+        { "text": "Primitive, running down the stalk", "detail": "Fairly thick, blunt, usually forked or cross-veined, and running down the stalk.", "next": "ch_gate" },
+        { "text": "Thin-edged and bladelike", "next": "end_pending" }
+      ]
+    },
+
+    "g_spores_noring": {
+      "q": "What color is the spore print?",
+      "help": "Set the cap gills-down on a carrier with a white and a black insert, cover it, and wait a few hours or overnight.",
+      "options": [
+        { "text": "Light: white, pinkish, yellowish, or lilac", "detail": "Mature gills usually pale or brightly colored.", "next": "g_gilltype" },
+        { "text": "Dark: rusty-orange, cinnamon, brown, or black", "detail": "Mature gills usually brightly colored or brown to black.", "next": "end_dark" },
+        { "text": "I haven't made a spore print yet", "next": "g_gilltype_np" }
+      ]
+    },
+
+    "g_ring_spores": {
+      "q": "Chocolate-brown spores and free gills?",
+      "help": "Free gills stop short of the stalk instead of attaching to it. A spore print settles the color.",
+      "options": [
+        { "text": "Yes, chocolate-brown and free", "detail": "Spores chocolate-brown; mature gills deep chocolate-brown (white or pink when young) and free from the stalk.", "next": "end_agaricus" },
+        { "text": "Different colors, or gills attached", "next": "g_ring_color" }
+      ]
+    },
+
+    "g_ring_color": {
+      "q": "What color is the spore print?",
+      "help": "Set the cap gills-down on a carrier with a white and a black insert, cover it, and wait a few hours or overnight.",
+      "options": [
+        { "text": "White (or in one case greenish)", "detail": "Mature gills white, yellow, or greenish.", "next": "end_light_ring" },
+        { "text": "Rusty-orange to brown or black", "detail": "Rusty-brown spores with a ring, small cap, on wood: think deadly Galerina.", "next": "end_dark" },
+        { "text": "I haven't made a spore print yet", "next": "end_pending" }
+      ]
+    },
+
+    "mc_latex": {
+      "q": "What comes out when you cut the gills?",
+      "detail": "Cut across the gills of a fresh specimen with a knife tip and watch for a few seconds.",
+      "help": "Old or dried-out milk caps may not bleed. Try the freshest one you have. Dab the latex on a white tissue and wait a minute to see whether it turns yellow.",
+      "options": [
+        { "text": "Thin, watery latex like whey or skim milk", "detail": "Clear to pale white, thin, and it doesn't change color.", "next": "mc_candy" },
+        { "text": "Opaque milky white latex that turns yellow", "detail": "Or stains a tissue yellow.", "next": "end_xantho" },
+        { "text": "Opaque milky white latex that stays white", "next": "end_white_latex" },
+        { "text": "Dark red latex", "next": "end_rubrilacteus" },
+        { "text": "Carrot-orange latex", "next": "end_milkcaps" },
+        { "text": "Nothing, even on a fresh one", "detail": "Brittle with no latex: most likely a Russula.", "next": "end_milkcaps" }
+      ]
+    },
+
+    "mc_candy": {
+      "q": "Check the cap surface and the stalk",
+      "detail": "Rub the cap lightly with a finger and snap the stalk.",
+      "help": "A dry cap that feels finely bumpy is typical of candy caps. A smooth, shiny, or sticky cap points to other Lactarius. A stalk that bends instead of snapping is not a Lactarius at all, and could be deadly Galerina.",
+      "options": [
+        { "text": "Dry, finely bumpy brownish-orange cap; stalk snaps; often hollow when old", "detail": "Small (cap about 1.5–4.5 cm). Under conifers, oaks, or mixed woods.", "next": "end_rubidus" },
+        { "text": "Dry, brick-red cap; stalk solid with orange hairs at the base; under oak", "detail": "Usually larger and redder, with weaker maple odor. Under coast live oak, more common south of the Bay.", "next": "end_rufulus" },
+        { "text": "Smooth, shiny, or sticky cap, or the stalk bends", "next": "end_not_candy" }
+      ]
+    },
+
+    "ch_gate": {
+      "q": "Rule out the jack-o'-lantern",
+      "detail": "Look at where it grows and at the underside.",
+      "help": "Chanterelles grow from soil or moss and have blunt, shallow ridges, often forked and cross-veined. Jack-o'-lanterns grow in clusters from stumps or buried roots and have true, thin gills. False chanterelles grow on wood chips and debris and have thin, crowded gills that fork repeatedly.",
+      "warn": "The western jack-o'-lantern grows in the same oak habitat as the California chanterelle and causes severe vomiting.",
+      "options": [
+        { "text": "Clustered at a stump or from buried roots, with thin true gills", "detail": "Dull orange to orange-brown, often with olive tones.", "next": "end_omphalotus" },
+        { "text": "On wood chips or woody debris, with thin, crowded, repeatedly forked bright orange gills", "next": "end_hygrophoropsis" },
+        { "text": "On soil or moss, with blunt, shallow ridges and firm flesh", "detail": "Or a nearly smooth underside.", "next": "ch_shape" }
+      ]
+    },
+
+    "ng_start": {
+      "q": "Is the underside a layer of pores?",
+      "help": "Pores are the mouths of tightly packed tubes, like a sponge. A hand lens sometimes helps.",
+      "options": [
+        { "text": "Yes, a layer of pores", "next": "ng_pores" },
+        { "text": "No tubes or pores", "next": "ng_spines" }
+      ]
+    },
+
+    "ng_pores": {
+      "q": "Fleshy and centered, or tough and shelf-like?",
+      "options": [
+        { "text": "Fleshy cap, central stalk, soft spongy pores", "next": "end_boletes" },
+        { "text": "Tough, woody, or shelf-like", "detail": "Tough or woody, or growing like a shelf or bracket on wood, or on the ground with an off-center stalk and a tough tube layer.", "next": "end_polypores" }
+      ]
+    },
+
+    "ng_spines": {
+      "q": "Does it have downward-pointing spines?",
+      "help": "Spines or teeth hang down like little icicles, with or without a distinct cap and stalk.",
+      "options": [
+        { "text": "Yes, spines or teeth", "next": "th_start" },
+        { "text": "No spines", "next": "ng_morel" }
+      ]
+    },
+
+    "th_start": {
+      "q": "What kind of tooth fungus is it?",
+      "options": [
+        { "text": "On the ground, with a cap and stalk; soft cream to orange spines under the cap; brittle flesh", "next": "th_hydnum" },
+        { "text": "On wood: a white to cream mass of hanging spines, no cap", "next": "th_hericium" },
+        { "text": "Something else", "detail": "Tough, corky, or leathery flesh; a brown scaly cap; jellylike; or a crust on wood.", "next": "end_teeth" }
+      ]
+    },
+
+    "th_hydnum": {
+      "q": "How big is the cap, and does it have a navel?",
+      "help": "Look straight down on the cap. Hydnum oregonense usually has a small dent or navel in the center.",
+      "options": [
+        { "text": "Small cap (about 2.5–5 cm) with a dent or navel in the center; slender stalk", "next": "end_hydnum_oreg" },
+        { "text": "Larger cap (up to 12 cm), no central navel; stout stalk", "next": "end_hydnum_rep" }
+      ]
+    },
+
+    "th_hericium": {
+      "q": "Branched or one clump?",
+      "options": [
+        { "text": "One unbranched clump with long spines (up to 5–6 cm), on hardwood", "next": "end_hericium_erin" },
+        { "text": "Branched, with dense clusters of short spines (0.5–1 cm), on a conifer stump or log", "next": "end_hericium_abiet" },
+        { "text": "Loosely branched, short spines along the branches, on hardwood", "next": "end_teeth" }
+      ]
+    },
+
+    "ng_morel": {
+      "q": "Brainlike, saddle, thimble, or honeycomb cap?",
+      "detail": "Cap brainlike, saddle-shaped, thimble-like, or honeycombed with pits and ridges, and no sack at the stalk base.",
+      "options": [
+        { "text": "Yes, and no sack at the base", "next": "mo_cut" },
+        { "text": "Different shape, no stalk, or a sack at the base", "next": "ng_club" }
+      ]
+    },
+
+    "mo_cut": {
+      "q": "Slice it lengthwise. What's inside?",
+      "help": "Cut from the cap tip straight down through the stalk base.",
+      "options": [
+        { "text": "Pitted honeycomb cap attached to the stalk, hollow from cap tip to stalk base", "next": "end_morels" },
+        { "text": "Anything else", "detail": "Cap brainlike, wavy, or saddle-shaped without pits; cap hanging free from the stalk like a skirt; or stalk solid, stuffed, or chambered inside.", "next": "end_false_morels" }
+      ]
+    },
+
+    "ng_club": {
+      "q": "Club-shaped or coral-like?",
+      "detail": "Upright and club-shaped (unbranched) or coral-like (branched), with smooth to slightly wrinkled surfaces and no well-defined cap.",
+      "options": [
+        { "text": "Yes, club or coral", "next": "end_coral" },
+        { "text": "Neither", "next": "ng_sporecase" }
+      ]
+    },
+
+    "ng_sporecase": {
+      "q": "Does it have a spore case?",
+      "detail": "A round to oval case, solid inside when young and full of spore dust when old, with or without a stalk or rays, growing on the ground or on wood.",
+      "options": [
+        { "text": "Yes, a spore case", "next": "ng_slice" },
+        { "text": "No spore case, or underground, or on corn", "next": "ng_chant" }
+      ]
+    },
+
+    "ng_slice": {
+      "q": "Slice it in half. What's inside?",
+      "detail": "Cut from top to bottom through the middle.",
+      "warn": "Amanita buttons look like small puffballs from the outside.",
+      "options": [
+        { "text": "The outline of a cap, gills, and stalk", "next": "end_amanita" },
+        { "text": "Uniform inside, with no outline of a cap or gills", "next": "end_puffballs" }
+      ]
+    },
+
+    "ng_chant": {
+      "q": "Cap and stalk with a wrinkled or veined underside?",
+      "detail": "Cap and stalk not jellylike, growing on the ground, with a wrinkled or veined underside (or in one case a trumpet-shaped cap with a smooth underside).",
+      "options": [
+        { "text": "Yes", "next": "ch_shape" },
+        { "text": "Not as above", "next": "end_other" }
+      ]
+    },
+
+    "ch_shape": {
+      "q": "Which looks like yours?",
+      "help": "Check the color of the whole mushroom, and look into the top of the cap for a hollow center.",
+      "options": [
+        { "text": "Yellow to orange, fleshy, with a solid stalk", "next": "ch_gold" },
+        { "text": "Whitish to cream all over, bruising yellow-brown", "next": "end_subalbidus" },
+        { "text": "Small dark gray to black funnel, with a smooth to slightly wrinkled gray underside", "next": "end_black_trumpet" },
+        { "text": "Small brown trumpet with a hollow center; buff ridges; slender buff stalk, grooved or hollow", "next": "end_yellowfoot" },
+        { "text": "Orange vase with a scaly cap and a hollow center that runs down into the stalk", "next": "end_turbinellus" },
+        { "text": "None of these", "next": "end_chanterelles" }
+      ]
+    },
+
+    "ch_gold": {
+      "q": "What tree is it under, and how does the cap look?",
+      "help": "Chanterelles live in partnership with trees, so the nearest trees are a strong clue. Look at young caps for a pinkish frosting.",
+      "options": [
+        { "text": "Under oak (mainly coast live oak); evenly yellow, chunky, often large", "next": "end_californicus" },
+        { "text": "Under conifers; yellow-orange to salmon cap that grays with age; paler ridges, often pink-tinged", "detail": "Sitka spruce, Douglas-fir, or hemlock, from Marin County north.", "next": "end_formosus" },
+        { "text": "Under conifers; young caps with a pinkish-buff frosting; bright peachy-orange ridges", "next": "end_roseocanus" },
+        { "text": "Can't tell", "next": "end_cantharellus" }
+      ]
+    }
+  },
+
+  "sources": {
+    "ccal": { "t": "California Fungi: Cantharellus californicus", "u": "https://www.mykoweb.com/CAF/species/Cantharellus_californicus.html" },
+    "cfor": { "t": "California Fungi: Cantharellus formosus", "u": "https://www.mykoweb.com/CAF/species/Cantharellus_formosus.html" },
+    "cros": { "t": "California Fungi: Cantharellus roseocanus", "u": "https://www.mykoweb.com/CAF/species/Cantharellus_roseocanus.html" },
+    "csub": { "t": "California Fungi: Cantharellus subalbidus", "u": "https://mykoweb.com/CAF/species/Cantharellus_subalbidus.html" },
+    "ccorn": { "t": "California Fungi: Craterellus calicornucopioides", "u": "https://mykoweb.com/CAF/species/Craterellus_calicornucopioides.html" },
+    "ctub": { "t": "California Fungi: Craterellus tubaeformis", "u": "https://www.mykoweb.com/CAF/species/Craterellus_tubaeformis.html" },
+    "turb": { "t": "California Fungi: Turbinellus floccosus", "u": "https://mykoweb.com/CAF/species/Turbinellus_floccosus.html" },
+    "omph": { "t": "California Fungi: Omphalotus olivascens", "u": "https://mykoweb.com/CAF/species/Omphalotus_olivascens.html" },
+    "hygr": { "t": "California Fungi: Hygrophoropsis aurantiaca", "u": "https://mykoweb.com/CAF/species/Hygrophoropsis_aurantiaca.html" },
+    "lrub": { "t": "California Fungi: Lactarius rubidus", "u": "https://www.mykoweb.com/CAF/species/Lactarius_rubidus.html" },
+    "lruf": { "t": "California Fungi: Lactarius rufulus", "u": "https://www.mykoweb.com/CAF/species/Lactarius_rufulus.html" },
+    "candy": { "t": "MykoWeb: The Candy Cap complex", "u": "https://www.mykoweb.com/articles/CandyCapComplex.html" },
+    "bams": { "t": "Bay Area Mycological Society: Candy Cap", "u": "https://bayareamushrooms.org/mushroommonth/candy_cap.html" },
+    "lxan": { "t": "California Fungi: Lactarius xanthogalactus", "u": "https://www.mykoweb.com/CAF/species/Lactarius_xanthogalactus.html" },
+    "lrufus": { "t": "California Fungi: Lactarius rufus", "u": "https://www.mykoweb.com/CAF/species/Lactarius_rufus.html" },
+    "lred": { "t": "California Fungi: Lactarius rubrilacteus", "u": "https://mykoweb.com/CAF/species/Lactarius_rubrilacteus.html" },
+    "hrep": { "t": "California Fungi: Hydnum repandum", "u": "https://www.mykoweb.com/CAF/species/Hydnum_repandum.html" },
+    "hore": { "t": "California Fungi: Hydnum oregonense", "u": "https://www.mykoweb.com/CAF/species/Hydnum_oregonense.html" },
+    "horeME": { "t": "MushroomExpert: Hydnum oregonense", "u": "https://mushroomexpert.com/hydnum_oregonense.html" },
+    "hpeck": { "t": "California Fungi: Hydnellum peckii", "u": "https://mykoweb.com/CAF/species/Hydnellum_peckii.html" },
+    "heri": { "t": "California Fungi: Hericium erinaceus", "u": "https://mykoweb.com/CAF/species/Hericium_erinaceus.html" },
+    "habi": { "t": "California Fungi: Hericium abietis", "u": "https://mykoweb.com/CAF/species/Hericium_abietis.html" },
+    "aphal": { "t": "California Fungi: Amanita phalloides", "u": "https://www.mykoweb.com/CAF/species/Amanita_phalloides.html" },
+    "gal": { "t": "California Fungi: Galerina marginata", "u": "https://www.mykoweb.com/CAF/species/Galerina_marginata.html" },
+    "morel": { "t": "Michigan DNR: Morel identification", "u": "https://www.michigan.gov/en/dnr/things-to-do/morels/morel-identification" }
+  },
+
+  "endings": {
+    "end_pending": {
+      "kind": "pending", "name": "Spore print needed",
+      "note": "This step needs the spore print color. Set a cap gills-down on your carrier, cover it, and check it in a few hours or overnight. The app keeps your place: open Identify later and you'll be back on this result. Tap Back to return to the spore print question."
+    },
+
+    "end_amanita": {
+      "kind": "species", "badge": "deadly", "name": "Possible Amanita", "sci": "Amanita, including the death cap (A. phalloides)",
+      "pages": [63, 80],
+      "danger": "Treat as deadly. Death cap toxins damage the liver; symptoms usually start 8–12 hours after eating, and 10–15% of patients die.",
+      "features": [
+        "Death cap: cap 3.5–15 cm, smooth, olive to yellowish-brown (rarely white), often with darker streaks",
+        "Free white gills that become cream; white spore print",
+        "Hanging skirt-like ring on the upper stalk",
+        "Thin white sack-like volva at a bulbous stalk base",
+        "Mainly under coast live oak; common early fall to mid-winter, also in summer under watered or fog-drip oaks"
+      ],
+      "lookalikes": [
+        { "name": "Destroying angel", "sci": "Amanita ocreata", "level": "deadly", "tell": "Cream to white; under coast live oak in spring. Also lethal." }
+      ],
+      "note": "Don't taste, and don't put Amanitas in the same basket as anything you plan to eat.",
+      "src": ["aphal"]
+    },
+
+    "end_californicus": {
+      "kind": "species", "badge": "target", "name": "California chanterelle", "sci": "Cantharellus californicus",
+      "pages": [1, 13],
+      "checklist": [
+        "Growing from soil or duff, not from wood (it may be clustered or in rings)",
+        "Blunt, shallow ridges that fork and cross-vein and run down the stalk; no thin true gills",
+        "Cap yellow to golden-yellow, dry; 3–11 cm, peg- to vase-shaped",
+        "Flesh thick, firm, yellowish; faintly fruity odor",
+        "Pale yellow spore print",
+        "Under oak, mainly coast live oak (less often tanoak or bay); fall to early spring"
+      ],
+      "lookalikes": [
+        { "name": "Western jack-o'-lantern", "sci": "Omphalotus olivascens", "level": "toxic", "tell": "True thin gills; clustered at stumps or buried roots; olive tones with age; glows faintly in the dark. Severe vomiting." },
+        { "name": "Woolly chanterelle", "sci": "Turbinellus floccosus", "level": "toxic", "tell": "Vase-shaped with a hollow center surrounded by orange scales. Can cause stomach upset." },
+        { "name": "False chanterelle", "sci": "Hygrophoropsis aurantiaca", "level": "unknown", "tell": "Thin flesh; bright orange, repeatedly forked true gills; on wood chips or woody debris." }
+      ],
+      "src": ["ccal", "omph"]
+    },
+
+    "end_formosus": {
+      "kind": "species", "badge": "target", "name": "Pacific golden chanterelle", "sci": "Cantharellus formosus",
+      "pages": [1, 13],
+      "checklist": [
+        "Growing from moss or duff, not from wood",
+        "Blunt, forked ridges running down the stalk, often pink-tinged",
+        "Cap yellow-orange to salmon, graying to brown with age; slender stalk",
+        "Pleasant fruity odor; flesh bruises yellow to ochre",
+        "Under conifers: Sitka spruce, Douglas-fir, or western hemlock",
+        "Coast from Marin County north; early fall to mid-winter"
+      ],
+      "lookalikes": [
+        { "name": "Western jack-o'-lantern", "sci": "Omphalotus olivascens", "level": "toxic", "tell": "Thin plate-like gills, olive tones, in clusters on wood." },
+        { "name": "Rainbow chanterelle", "sci": "Cantharellus roseocanus", "level": "learning", "tell": "Same habitat, but young caps have a pinkish-buff frosting and the ridges are brighter orange." },
+        { "name": "False chanterelle", "sci": "Hygrophoropsis aurantiaca", "level": "unknown", "tell": "Repeatedly forked true gills; on wood debris." }
+      ],
+      "src": ["cfor", "cros", "omph"]
+    },
+
+    "end_roseocanus": {
+      "kind": "species", "badge": "target", "name": "Rainbow chanterelle", "sci": "Cantharellus roseocanus",
+      "pages": [1, 13],
+      "checklist": [
+        "Growing from mossy soil or litter, not from wood",
+        "Blunt, forked ridges running down the stalk, peachy to bright orange",
+        "Young caps covered with a pinkish-buff frosting (bloom)",
+        "Under conifers such as Sitka spruce, hemlock, or fir; North Coast",
+        "Fall through mid-winter"
+      ],
+      "lookalikes": [
+        { "name": "Pacific golden chanterelle", "sci": "Cantharellus formosus", "level": "learning", "tell": "No pink frosting on the cap; paler ridges; caps gray-brown with age. Also edible." },
+        { "name": "Western jack-o'-lantern", "sci": "Omphalotus olivascens", "level": "toxic", "tell": "Thin true gills, olive tones, clustered on wood." }
+      ],
+      "src": ["cros", "cfor"]
+    },
+
+    "end_cantharellus": {
+      "kind": "species", "badge": "target", "name": "Golden chanterelle (species unsure)", "sci": "Cantharellus californicus, formosus, or roseocanus",
+      "pages": [1, 13],
+      "checklist": [
+        "Growing from soil, moss, or duff, not from wood",
+        "Blunt, shallow ridges that fork and run down the stalk; no thin true gills",
+        "Yellow to orange cap; firm, solid flesh",
+        "Pale spore print (pale yellow to whitish)",
+        "Not in a tight cluster at a stump or roots"
+      ],
+      "lookalikes": [
+        { "name": "Western jack-o'-lantern", "sci": "Omphalotus olivascens", "level": "toxic", "tell": "True thin gills; clustered at stumps or buried roots; olive tones." },
+        { "name": "False chanterelle", "sci": "Hygrophoropsis aurantiaca", "level": "unknown", "tell": "Repeatedly forked true gills; on wood chips." },
+        { "name": "Woolly chanterelle", "sci": "Turbinellus floccosus", "level": "toxic", "tell": "Scaly cap with a hollow center." }
+      ],
+      "note": "Oak points to California chanterelle; Sitka spruce, Douglas-fir, or hemlock points to the Pacific golden or rainbow chanterelle.",
+      "src": ["ccal", "cfor", "cros"]
+    },
+
+    "end_subalbidus": {
+      "kind": "species", "badge": "learning", "name": "White chanterelle", "sci": "Cantharellus subalbidus",
+      "pages": [1, 13],
+      "checklist": [
+        "Whitish to cream cap, 5–10 cm, bruising yellowish-brown to tawny",
+        "Blunt, forked, net-like ridges running far down the stalk",
+        "Thick, firm, whitish flesh; mild odor",
+        "White spore print",
+        "In litter under pine, Douglas-fir, and madrone; late fall to mid-winter"
+      ],
+      "lookalikes": [
+        { "name": "Matsutake", "sci": "Tricholoma magnivelare", "level": "learning", "tell": "Also bruises tawny, but has true gills that don't run down the stalk, a veil, and a strong spicy odor." },
+        { "name": "Leucopaxillus albissimus", "sci": "", "level": "unknown", "tell": "Large and white with true gills, growing from dense white mycelium, often with redwood or eucalyptus." }
+      ],
+      "src": ["csub"]
+    },
+
+    "end_black_trumpet": {
+      "kind": "species", "badge": "learning", "name": "Black trumpet", "sci": "Craterellus calicornucopioides",
+      "pages": [1, 13],
+      "checklist": [
+        "Funnel-shaped, 2–7 cm across, with a wavy margin",
+        "Dark gray to blackish when moist, paler when dry",
+        "Underside smooth to slightly wrinkled and pale gray (no gills)",
+        "Pale buff spore print",
+        "Scattered to clustered under tanoak and madrone, also live oak; midwinter to spring"
+      ],
+      "lookalikes": [],
+      "note": "California Fungi lists no lookalikes and recognizes it by its small, dark funnel shape and clustered growth.",
+      "src": ["ccorn"]
+    },
+
+    "end_yellowfoot": {
+      "kind": "species", "badge": "learning", "name": "Yellowfoot (winter chanterelle)", "sci": "Craterellus tubaeformis (West Coast name may change)",
+      "pages": [1, 13],
+      "checklist": [
+        "Cap 2–4 cm, brown to yellowish-brown, trumpet-shaped with a depressed or hollow center",
+        "Buff-brown blunt ridges, widely spaced and cross-veined, running down the stalk",
+        "Buff-brown stalk, smooth, flattened or grooved, sometimes hollow",
+        "Pale buff to white spore print",
+        "On soil, moss, and rotten wood in conifer woods; peak January–February"
+      ],
+      "lookalikes": [],
+      "note": "Small brown mushrooms on rotten wood include deadly Galerina, which has true gills, a ring, and a rusty-brown spore print.",
+      "src": ["ctub", "gal"]
+    },
+
+    "end_turbinellus": {
+      "kind": "species", "badge": "toxic", "name": "Woolly (scaly) chanterelle", "sci": "Turbinellus floccosus",
+      "pages": [1, 13],
+      "danger": "Some people get stomach upset from it. Not a chanterelle; do not eat.",
+      "features": [
+        "Cylindrical when young, becoming vase- or funnel-shaped, up to 15 cm",
+        "Yellow-orange to reddish-orange cap, coarsely scaly, especially in the center",
+        "Stout stalk hollow nearly to the base",
+        "Wrinkled or ridged yellow underside fading to cream-buff",
+        "Mixed woods; late fall to early winter"
+      ],
+      "src": ["turb"]
+    },
+
+    "end_omphalotus": {
+      "kind": "species", "badge": "toxic", "name": "Western jack-o'-lantern", "sci": "Omphalotus olivascens",
+      "pages": [1, 13], "also": [43],
+      "danger": "Causes severe vomiting and diarrhea. Not a chanterelle.",
+      "features": [
+        "Clustered at the base of hardwood stumps or from buried roots",
+        "Cap 6–18 cm, dull orange to orange-brown, developing olive tones",
+        "True gills running down the stalk",
+        "Thin, pliant orange flesh",
+        "Glows faint green after several minutes in a fully dark room",
+        "Most common with oaks and eucalyptus; late fall to mid-winter"
+      ],
+      "note": "Arora sends chanterelle hunters to page 43 for this one.",
+      "src": ["omph"]
+    },
+
+    "end_hygrophoropsis": {
+      "kind": "species", "badge": "unknown", "name": "False chanterelle", "sci": "Hygrophoropsis aurantiaca",
+      "pages": [1, 13],
+      "danger": "Edibility is disputed; California Fungi doesn't recommend eating it.",
+      "features": [
+        "Cap 2.5–7 cm, orange to orange-brown, dry and finely velvety",
+        "Narrow, crowded true gills that fork repeatedly, brighter orange than the cap",
+        "Thin flesh",
+        "White spore print",
+        "On woody debris, wood chips, and mulch, especially in Bay Area parks"
+      ],
+      "src": ["hygr"]
+    },
+
+    "end_rubidus": {
+      "kind": "species", "badge": "target", "name": "Candy cap", "sci": "Lactarius rubidus",
+      "pages": [14, 32],
+      "checklist": [
+        "Stalk snaps cleanly like chalk (a stalk that bends rules it out)",
+        "Thin, watery, whey-like latex that doesn't change color or stain a tissue yellow",
+        "Cap dry and finely bumpy, never shiny or sticky; rusty- to brownish-orange; 1.5–4.5 cm",
+        "Faintly sweet when fresh; strong maple-syrup odor once dried",
+        "A tiny taste of the flesh is mild, not peppery (spit it out)",
+        "Cream-buff spore print",
+        "On duff, moss, or rotting wood under conifers, oaks, or mixed woods; mid to late winter"
+      ],
+      "lookalikes": [
+        { "name": "Deadly galerina", "sci": "Galerina marginata / autumnalis", "level": "deadly", "tell": "Can grow on the same logs. Sticky smooth cap, rusty-brown spore print, a ring, no latex, and a stalk that bends instead of snapping." },
+        { "name": "Yellow-staining milk cap", "sci": "Lactarius xanthogalactus", "level": "toxic", "tell": "Zoned cap; opaque white latex that turns yellow quickly; usually peppery." },
+        { "name": "Red hot milk cap", "sci": "Lactarius rufus", "level": "toxic", "tell": "Brick-red; opaque white latex; strongly acrid. Under pine or Sitka spruce north of San Francisco." },
+        { "name": "Other red-brown Lactarius", "sci": "L. subviscidus, L. luculentus and others", "level": "unknown", "tell": "Sticky or shiny caps, opaque or color-changing latex, or acrid taste." }
+      ],
+      "note": "Pick with your fingers, snap each stalk, and check the latex on every one. Candy caps are often dried before cooking, which also confirms the maple smell.",
+      "src": ["lrub", "candy", "bams", "lxan", "lrufus", "gal"]
+    },
+
+    "end_rufulus": {
+      "kind": "species", "badge": "target", "name": "Rufous candy cap", "sci": "Lactarius rufulus",
+      "pages": [14, 32],
+      "checklist": [
+        "Stalk snaps cleanly like chalk",
+        "Thin, watery, whey-like latex that doesn't change color",
+        "Cap dry, brick-red to reddish-orange, often larger than L. rubidus",
+        "Stalk solid, with spiky orange hairs at the base",
+        "Weaker maple odor than L. rubidus once dried",
+        "In duff under coast live oak; common south of the Bay Area, uncommon north"
+      ],
+      "lookalikes": [
+        { "name": "Red hot milk cap", "sci": "Lactarius rufus", "level": "toxic", "tell": "Similar size and color, but opaque white latex, strongly acrid taste, and under pine or spruce, not oak." },
+        { "name": "Yellow-staining milk cap", "sci": "Lactarius xanthogalactus", "level": "toxic", "tell": "Zoned cap; latex turns yellow." },
+        { "name": "Deadly galerina", "sci": "Galerina marginata", "level": "deadly", "tell": "Rusty-brown spores, a ring, no latex, stalk bends instead of snapping." }
+      ],
+      "src": ["lruf", "lrufus", "candy", "bams", "gal"]
+    },
+
+    "end_not_candy": {
+      "kind": "species", "badge": "unknown", "name": "Not a candy cap", "sci": "",
+      "pages": [14, 32],
+      "danger": "A stalk that bends instead of snapping means it isn't a milk cap at all. Small brown mushrooms on wood with a ring and rusty-brown spores may be deadly Galerina.",
+      "features": [
+        "Candy caps have a dry, finely bumpy cap and a stalk that snaps",
+        "Sticky or shiny caps point to other Lactarius, some of them acrid or poisonous"
+      ],
+      "src": ["candy", "gal"]
+    },
+
+    "end_xantho": {
+      "kind": "species", "badge": "toxic", "name": "Yellow-staining milk cap", "sci": "Lactarius xanthogalactus",
+      "pages": [14, 32],
+      "danger": "Can cause severe stomach upset. The peppery taste is a warning sign.",
+      "features": [
+        "Cap 4–11 cm, faintly zoned in pinkish-, reddish-, and orange-brown bands, often with darker spots",
+        "Milky white latex that turns yellow quickly",
+        "Usually peppery taste",
+        "Stalk with shallow pits; mixed woods, early to mid-winter"
+      ],
+      "src": ["lxan"]
+    },
+
+    "end_white_latex": {
+      "kind": "group", "name": "Milk cap with white latex", "pages": [14, 32],
+      "danger": "Not a candy cap. Red-brown milk caps with opaque white latex include the acrid Lactarius rufus. Don't eat.",
+      "note": "Check the book pages for milk caps with white, unchanging latex.",
+      "src": ["lrufus", "candy"]
+    },
+
+    "end_rubrilacteus": {
+      "kind": "species", "badge": "learning", "name": "Bleeding milk cap", "sci": "Lactarius rubrilacteus",
+      "pages": [14, 32],
+      "checklist": [
+        "Sparse dark red latex from cut flesh and gills (not carrot-orange)",
+        "Cap 5–12 cm, sticky when wet, with concentric orange bands; often turns green with age",
+        "Stalk bruises green when handled",
+        "Pale yellow spore print",
+        "Under Douglas-fir; late fall to mid-winter"
+      ],
+      "lookalikes": [
+        { "name": "Delicious milk cap", "sci": "Lactarius deliciosus", "level": "learning", "tell": "Similar orange zoned cap that greens, but carrot-orange latex and grows with pines." }
+      ],
+      "src": ["lred"]
+    },
+
+    "end_hydnum_rep": {
+      "kind": "species", "badge": "target", "name": "Hedgehog", "sci": "Hydnum \"repandum\" group (California name unsettled)",
+      "pages": [198, 207],
+      "checklist": [
+        "Soft, brittle cream spines under the cap (no gills, no pores)",
+        "Cap 2–12 cm, cream to buff-orange, dry, with no central navel",
+        "Thick, pale, brittle flesh; mild odor",
+        "Bruises orange-brown",
+        "White spore print",
+        "On the ground under conifers (often Bishop pine or Douglas-fir); mid-winter to early spring"
+      ],
+      "lookalikes": [
+        { "name": "Chanterelles", "sci": "Cantharellus", "level": "learning", "tell": "Similar color, but ridges instead of spines under the cap." },
+        { "name": "Bleeding tooth", "sci": "Hydnellum peckii", "level": "unknown", "tell": "Young cap white with red droplets, later dark brown and knobby. Inedible and very acrid." }
+      ],
+      "note": "California Fungi says true Hydnum repandum isn't known from California; two or three species hide under this name. All are hedgehogs. Can be bitter unless well cooked.",
+      "src": ["hrep", "hore", "hpeck"]
+    },
+
+    "end_hydnum_oreg": {
+      "kind": "species", "badge": "target", "name": "Belly-button hedgehog", "sci": "Hydnum oregonense",
+      "pages": [198, 207],
+      "checklist": [
+        "Soft cream-buff spines under the cap (no gills, no pores)",
+        "Small cap, about 2.5–5 cm, dull pale orange to tawny, with a dent or navel in the center",
+        "Slender stalk, paler than the cap",
+        "Brittle whitish flesh that slowly turns orange when cut",
+        "White spore print",
+        "Mixed woods with tanoak and madrone, or with Douglas-fir and other conifers; mid-winter to early spring"
+      ],
+      "lookalikes": [
+        { "name": "Larger hedgehogs", "sci": "Hydnum \"repandum\" group", "level": "learning", "tell": "Bigger and stouter, without a navel. Also edible." },
+        { "name": "Chanterelles", "sci": "Cantharellus", "level": "learning", "tell": "Ridges instead of spines." }
+      ],
+      "note": "Long called Hydnum umbilicatum in California.",
+      "src": ["hore", "horeME"]
+    },
+
+    "end_hericium_erin": {
+      "kind": "species", "badge": "learning", "name": "Lion's mane", "sci": "Hericium erinaceus",
+      "pages": [198, 207],
+      "checklist": [
+        "One unbranched rounded clump of hanging spines",
+        "Spines long, up to 5–6 cm, slender and pointed",
+        "White when fresh, yellowing with age",
+        "From branch scars of living hardwoods or on fallen hardwood logs",
+        "Late fall to mid-winter"
+      ],
+      "lookalikes": [
+        { "name": "Bear's head", "sci": "Hericium abietis", "level": "learning", "tell": "Branched with short spines; on conifers. Also edible." }
+      ],
+      "note": "Best when young and the spines are still white to cream.",
+      "src": ["heri", "habi"]
+    },
+
+    "end_hericium_abiet": {
+      "kind": "species", "badge": "learning", "name": "Bear's head tooth", "sci": "Hericium abietis",
+      "pages": [198, 207],
+      "checklist": [
+        "Compact, branched body with dense clusters of hanging spines at the branch tips",
+        "Spines short, about 0.5–1 cm",
+        "Off-white, cream, pale pinkish, or ochre",
+        "On conifer stumps or logs; often fruits on the same log year after year",
+        "Shortly after the fall rains begin, into mid-season"
+      ],
+      "lookalikes": [
+        { "name": "Lion's mane", "sci": "Hericium erinaceus", "level": "learning", "tell": "Unbranched, long spines, on hardwoods." }
+      ],
+      "src": ["habi", "heri"]
+    },
+
+    "end_morels": {
+      "kind": "group", "name": "True morels", "pages": [228, 239],
+      "note": "Pitted cap attached to the stalk and hollow throughout. Morels are eaten only well cooked. Species-level morel ID isn't built yet.",
+      "src": ["morel"]
+    },
+    "end_false_morels": {
+      "kind": "species", "badge": "toxic", "name": "False morel", "sci": "Gyromitra, Verpa, and relatives",
+      "pages": [228, 239],
+      "danger": "Gyromitra contains gyromitrin, which has poisoned and killed people. Do not eat.",
+      "features": [
+        "Cap wrinkled, brainlike, wavy, or saddle-shaped, without true pits",
+        "Or cap hanging free from the stalk like a skirt (Verpa)",
+        "Stalk solid, stuffed, or chambered rather than one hollow tube"
+      ],
+      "src": ["morel"]
+    },
+
+    "end_chanterelles":   { "kind": "group", "name": "Chanterelles", "pages": [1, 13], "also": [43], "note": "Not one of the species built so far. Check the book pages, including page 43 for gilled lookalikes." },
+    "end_milkcaps":       { "kind": "group", "name": "Milk Caps and Russulas", "pages": [14, 32] },
+    "end_dark":           { "kind": "group", "name": "Miscellaneous Dark-spored Gilled Mushrooms", "pages": [124, 151], "danger": "Dark-spored mushrooms include deadly Galerina (rusty-brown spores, often on wood)." },
+    "end_light_noring":   { "kind": "group", "name": "Miscellaneous Light-spored Gilled Mushrooms without a Ring", "pages": [33, 62] },
+    "end_agaricus":       { "kind": "group", "name": "Agaricus", "pages": [100, 123] },
+    "end_light_ring":     { "kind": "group", "name": "Miscellaneous Light-spored Gilled Mushrooms with a Ring", "pages": [81, 99] },
+    "end_boletes":        { "kind": "group", "name": "Boletes", "pages": [152, 183] },
+    "end_polypores":      { "kind": "group", "name": "Polypores", "pages": [184, 197] },
+    "end_teeth":          { "kind": "group", "name": "Teeth Fungi", "pages": [198, 207] },
+    "end_coral":          { "kind": "group", "name": "Coral and Club Fungi", "pages": [208, 214] },
+    "end_puffballs":      { "kind": "group", "name": "Puffballs and Earthstars", "pages": [215, 227] },
+    "end_other":          { "kind": "group", "name": "Other Mushrooms", "pages": [240, 251] }
+  }
+}
