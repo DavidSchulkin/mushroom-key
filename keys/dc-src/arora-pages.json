@@ -1,0 +1,558 @@
+{
+"Agaricus_arorae": [
+117,
+117
+],
+"Agaricus_augustus": [
+106,
+106
+],
+"Agaricus_bernardii": [
+119,
+119
+],
+"Agaricus_bitorquis": [
+121,
+121
+],
+"Agaricus_californicus": [
+111,
+111
+],
+"Agaricus_campestris": [
+113,
+113
+],
+"Agaricus_deardorffensis": [
+108,
+108
+],
+"Agaricus_fissuratus": [
+104,
+104
+],
+"Agaricus_hondensis": [
+114,
+114
+],
+"Agaricus_incultorum": [
+112,
+112
+],
+"Agaricus_lilaceps": [
+118,
+118
+],
+"Agaricus_moronii": [
+100,
+100
+],
+"Agaricus_xanthodermus": [
+110,
+110
+],
+"Albatrellus_flettii": [
+190,
+190
+],
+"Aleuria_aurantia": [
+244,
+244
+],
+"Amanita_augusta": [
+80,
+80
+],
+"Amanita_calyptroderma": [
+68,
+68
+],
+"Amanita_constricta": [
+73,
+73
+],
+"Amanita_gemmata": [
+79,
+79
+],
+"Amanita_muscaria": [
+77,
+77
+],
+"Amanita_novinupta": [
+75,
+75
+],
+"Amanita_ocreata": [
+66,
+66
+],
+"Amanita_pachycolea": [
+72,
+72
+],
+"Amanita_pantherina": [
+78,
+78
+],
+"Amanita_phalloides": [
+64,
+65
+],
+"Amanita_protecta": [
+73,
+73
+],
+"Amanita_vaginata": [
+73,
+73
+],
+"Amanita_velosa": [
+71,
+71
+],
+"Armillaria_mellea": [
+80,
+80
+],
+"Astraeus_hygrometricus": [
+223,
+223
+],
+"Aureoboletus_mirabilis": [
+164,
+164
+],
+"Boletus_edulis": [
+152,
+158
+],
+"Boletus_regineus": [
+159,
+159
+],
+"Bovista_plumbea": [
+216,
+216
+],
+"Butyriboletus_persolidus": [
+163,
+163
+],
+"Caloboletus_rubripes": [
+162,
+162
+],
+"Calvatia_sculpta": [
+220,
+220
+],
+"Cantharellus_subalbidus": [
+5,
+5
+],
+"Caulorhiza_umbonata": [
+49,
+49
+],
+"Chroogomphus_ochraceus": [
+148,
+148
+],
+"Chroogomphus_vinicolor": [
+148,
+148
+],
+"Clavariadelphus_truncatus": [
+212,
+212
+],
+"Clitocybe_nebularis": [
+56,
+56
+],
+"Clitocybe_nuda": [
+54,
+54
+],
+"Clitocybe_odora": [
+53,
+53
+],
+"Coprinellus_disseminatus": [
+124,
+124
+],
+"Coprinopsis_atramentaria": [
+131,
+131
+],
+"Coprinus_comatus": [
+132,
+132
+],
+"Cortinarius_caperatus": [
+140,
+140
+],
+"Craterellus_calicornucopioides": [
+10,
+10
+],
+"Craterellus_tubaeformis": [
+6,
+6
+],
+"Fistulina_hepatica": [
+187,
+187
+],
+"Flammulina_velutipes": [
+37,
+37
+],
+"Fomitopsis_pinicola": [
+191,
+191
+],
+"Ganoderma_applanatum": [
+194,
+194
+],
+"Ganoderma_oregonense": [
+192,
+192
+],
+"Gliophorus_psittacinus": [
+46,
+46
+],
+"Gomphidius_subroseus": [
+151,
+151
+],
+"Gomphus_clavatus": [
+7,
+7
+],
+"Gymnopilus_ventricosus": [
+138,
+138
+],
+"Gyromitra_californica": [
+237,
+237
+],
+"Gyromitra_esculenta": [
+234,
+234
+],
+"Gyromitra_infula": [
+235,
+235
+],
+"Gyromitra_montana": [
+236,
+236
+],
+"Hebeloma_crustuliniforme": [
+146,
+146
+],
+"Helvella_dryophila": [
+238,
+238
+],
+"Helvella_vespertina": [
+238,
+238
+],
+"Hericium_abietis": [
+199,
+199
+],
+"Hericium_erinaceus": [
+200,
+200
+],
+"Hydnellum_peckii": [
+206,
+206
+],
+"Hydnum_oregonense": [
+202,
+202
+],
+"Hydnum_repandum": [
+203,
+203
+],
+"Hygrocybe_conica": [
+44,
+44
+],
+"Hygrocybe_punicea": [
+45,
+45
+],
+"Hygrophoropsis_aurantiaca": [
+43,
+43
+],
+"Hygrophorus_eburneus": [
+47,
+47
+],
+"Hygrophorus_subalpinus": [
+48,
+48
+],
+"Hypholoma_fasciculare": [
+134,
+134
+],
+"Laccaria_a-o": [
+57,
+57
+],
+"Lactarius_deliciosus": [
+16,
+16
+],
+"Lactarius_pubescens": [
+19,
+19
+],
+"Lactarius_rubidus": [
+22,
+22
+],
+"Lactarius_rubrilacteus": [
+15,
+15
+],
+"Lactarius_xanthogalactus": [
+25,
+25
+],
+"Laetiporus_gilbertsonii": [
+185,
+185
+],
+"Leccinum_manzanitae": [
+174,
+174
+],
+"Leccinum_scabrum": [
+169,
+169
+],
+"Lepiota_magnispora": [
+99,
+99
+],
+"Leucocoprinus_birnbaumii": [
+91,
+91
+],
+"Leucocoprinus_leucothites": [
+98,
+98
+],
+"Leucopaxillus_albissimus": [
+58,
+58
+],
+"Leucopaxillus_gentianeus": [
+59,
+59
+],
+"Lycoperdon_perlatum": [
+216,
+216
+],
+"Lyophyllum_decastes": [
+62,
+62
+],
+"Marasmius_oreades": [
+51,
+51
+],
+"Morchella_elata": [
+230,
+230
+],
+"Morchella_rufobrunnea": [
+233,
+233
+],
+"Naematelia_aurantia": [
+242,
+242
+],
+"Neolentinus_ponderosus": [
+39,
+39
+],
+"Omphalotus_olivascens": [
+40,
+40
+],
+"Panaeolus_papilionaceus": [
+128,
+128
+],
+"Paxillus_involutus": [
+147,
+147
+],
+"Phaeolus_schweinitzii": [
+188,
+188
+],
+"Phallus_hadriani": [
+241,
+241
+],
+"Pholiota_aurivella": [
+135,
+135
+],
+"Pisolithus_arhizus": [
+224,
+224
+],
+"Pleurotus_ostreatus": [
+35,
+35
+],
+"Pluteus_cervinus": [
+38,
+38
+],
+"Polyozellus_multiplex": [
+12,
+12
+],
+"Protostropharia_semiglobata": [
+127,
+127
+],
+"Pseudohydnum_gelatinosum": [
+201,
+201
+],
+"Psilocybe_cyanescens": [
+130,
+130
+],
+"Ramaria_botrytis": [
+211,
+211
+],
+"Ramaria_rasilispora_scatesiana": [
+210,
+210
+],
+"Rubroboletus_eastwoodiae": [
+168,
+168
+],
+"Rubroboletus_pulcherrimus": [
+167,
+167
+],
+"Russula_brevipes": [
+27,
+27
+],
+"Russula_rhodocephala": [
+29,
+29
+],
+"Russula_silvicola": [
+28,
+28
+],
+"Russula_xerampelina": [
+30,
+30
+],
+"Sarcodon_imbricatus": [
+205,
+205
+],
+"Sarcoscypha_coccinea": [
+240,
+240
+],
+"Sarcosphaera_montana": [
+246,
+246
+],
+"Sparassis_radicata": [
+209,
+209
+],
+"Stropharia_ambigua": [
+126,
+126
+],
+"Suillus_brevipes": [
+175,
+175
+],
+"Suillus_caerulescens": [
+180,
+180
+],
+"Suillus_lakei": [
+183,
+183
+],
+"Suillus_pungens": [
+176,
+176
+],
+"Suillus_tomentosus": [
+178,
+178
+],
+"Suillus_umbonatus": [
+179,
+179
+],
+"Trametes_versicolor": [
+197,
+197
+],
+"Tricholoma_equestre": [
+61,
+61
+],
+"Tricholoma_murrillianum": [
+86,
+86
+],
+"Tricholomopsis_rutilans": [
+42,
+42
+],
+"Turbinellus_floccosus": [
+8,
+8
+],
+"Verpa_conica": [
+239,
+239
+],
+"Volvopluteus_gloiocephalus": [
+74,
+74
+],
+"Xerocomellus_atropurpureus": [
+165,
+165
+]
+}

@@ -50,6 +50,9 @@ const GLOSSARY = [
   { id: 'button', term: 'Button', match: ['buttons', 'button'], def: 'A young, unopened mushroom. Amanita buttons can look like puffballs until cut in half.', fig: 'amanitabutton' },
   { id: 'bracket', term: 'Shelf or bracket', match: ['bracket', 'shelf'], def: 'A fruiting body growing sideways out of wood like a shelf, usually without a central stalk.' },
   { id: 'handlens', term: 'Hand lens', match: ['hand lens'], def: 'A small magnifier, usually 10x, for seeing pores, gill edges and fine hairs.' },
+  { id: 'scabers', term: 'Scabers', match: ['scabers'], def: 'Small, rough, dark tufts dotting the stalk of Leccinum boletes, like coarse pepper.' },
+  { id: 'netted', term: 'Net (reticulation)', match: ['netted', 'white net', 'red net', 'no net'], def: 'A raised, lace-like net pattern on the upper stalk of some boletes. Rub a thumb over it: it feels slightly ridged.' },
+  { id: 'grooved', term: 'Grooved margin (striate)', match: ['grooved'], def: 'Fine parallel lines or grooves around the cap edge, like the spokes of a wheel. In Amanitas it helps separate grisettes and the coccora from the death cap.' },
   { id: 'stalk', term: 'Stalk (stipe)', match: [], def: 'The stem that holds up the cap.' },
 ];
 

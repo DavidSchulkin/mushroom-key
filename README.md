@@ -9,4 +9,10 @@ An offline iPhone web app that steps through David Arora's quick keys (from *All
 ## Two keys
 
 - **Arora quick key** (`keys/arora.json`): the book's quick keys as printed, ending at page ranges.
-- **David/Claude key** (`keys/dc.json`): starts with a death cap gate (dig up and slice), adds a spore print step with a "not printed yet" route and a puffball slice check, splits morels from false morels, and goes to species level for chanterelles, candy caps, and hedgehogs (plus lion's mane, bear's head, black trumpet, yellowfoot, bleeding milk cap). Each species card has a must-have checklist, toxic lookalikes, a badge (Target edible, Learning, Toxic, Deadly), the book pages, and links to its sources. Groups not built yet still end at Arora's page range.
+- **David/Claude key** (`keys/dc.json`): Arora's key carried down to about 150 Northern California species. Amanitas are keyed out like any other group. Each species card has a checklist, lookalikes, a badge (Target edible, Edible, Experts only, Not edible, Toxic, Deadly), its own page in *All That the Rain Promises and More*, and a link to its California Fungi page.
+
+`keys/dc.json` is generated. Edit the fragments in `keys/dc-src/` and run `python3 keys/dc-src/build.py`. Book page numbers in `arora-pages.json` come from the Arora (1991) references on each California Fungi (MykoWeb) species page.
+
+## Photo credits
+
+Glossary photos come from Wikimedia Commons under the licenses listed in `glossary-photos.js` and shown under each photo in the app.

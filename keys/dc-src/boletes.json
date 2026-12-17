@@ -1,0 +1,102 @@
+{
+  "group": "Boletes",
+  "nodes": {
+    "bo_start": {
+      "q": "Which fits best?",
+      "help": "Press the pores with a thumb and wait a minute to see if they turn blue. Cut the stalk lengthwise too.",
+      "options": [
+        { "text": "Red to orange-red pores", "next": "bo_red" },
+        { "text": "Stalk covered in small dark scabers (rough black dots)", "next": "bo_leccinum" },
+        { "text": "Slimy or sticky cap; often a ring or dotted glands on the stalk", "detail": "The slippery jacks (Suillus), mostly with pines or Douglas-fir.", "next": "bo_suillus" },
+        { "text": "Whitish to yellow pores that don't bruise blue; white net on the upper stalk", "next": "bo_king" },
+        { "text": "Yellow pores that bruise blue, or a red stalk", "next": "bo_blue" },
+        { "text": "None of these", "next": "end_boletes" }
+      ]
+    },
+    "bo_red": {
+      "q": "What is the stalk like?",
+      "options": [
+        { "text": "Massive, abruptly bulbous base; pale gray to olive-buff cap", "detail": "Under oaks, especially coast live oak.", "next": "sp:Rubroboletus_eastwoodiae" },
+        { "text": "Club-shaped, gradually narrowing; coarse red net", "detail": "Mixed coastal forest north of San Francisco.", "next": "sp:Rubroboletus_pulcherrimus" }
+      ]
+    },
+    "bo_leccinum": {
+      "q": "What tree is it under?",
+      "options": [
+        { "text": "Madrone or manzanita; red to reddish-brown sticky cap", "next": "sp:Leccinum_manzanitae" },
+        { "text": "Birch (planted, in town); tan to olive-brown cap", "next": "sp:Leccinum_scabrum" }
+      ]
+    },
+    "bo_suillus": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Cap white, then olive-gray, then rusty-brown; milky droplets on young pores; glandular dots on stalk", "detail": "Under Monterey pine; pungent odor.", "next": "sp:Suillus_pungens" },
+        { "text": "Dark brown to vinaceous-brown slimy cap; short white stalk without glands", "detail": "Under pines.", "next": "sp:Suillus_brevipes" },
+        { "text": "Dry, fibrous-scaly reddish-brown cap; stalk base blues when cut", "detail": "Under Douglas-fir.", "next": "sp:Suillus_lakei" },
+        { "text": "Sticky tawny cap streaked with peach fibrils; stalk base blues", "detail": "Under Douglas-fir.", "next": "sp:Suillus_caerulescens" },
+        { "text": "Pale yellow to buff cap with grayish scales; slowly bruises blue", "detail": "Usually with beach (shore) pine on the coast north of San Francisco.", "next": "sp:Suillus_tomentosus" },
+        { "text": "Small, drab buff to olive-gray cap, often streaked rusty; sticky brownish ring", "detail": "With beach pine.", "next": "sp:Suillus_umbonatus" }
+      ]
+    },
+    "bo_king": {
+      "q": "Where is it, and what's the cap like?",
+      "options": [
+        { "text": "Under pine (Bishop, Monterey); brown to reddish-brown cap; club-shaped stalk", "next": "sp:Boletus_edulis" },
+        { "text": "Mixed hardwood/conifer woods; cap with a whitish bloom when young, then dark brown", "next": "sp:Boletus_regineus" }
+      ]
+    },
+    "bo_blue": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Cream to yellow-brown cap with rusty tints; yellow netted stalk; pores blue fast", "detail": "Under oaks and tanoak.", "next": "sp:Butyriboletus_persolidus" },
+        { "text": "Buff, suede-like cap; stalk yellow above, red below, no net", "detail": "Tastes bitter.", "next": "sp:Caloboletus_rubripes" },
+        { "text": "Dark brown to blackish velvety cap; reddish stalk", "detail": "Under Douglas-fir and redwood.", "next": "sp:Xerocomellus_atropurpureus" },
+        { "text": "Maroon, shaggy cap; on mossy conifer logs or stumps", "detail": "Pores don't blue. Mendocino County north.", "next": "sp:Aureoboletus_mirabilis" }
+      ]
+    }
+  },
+  "species": {
+    "Boletus_edulis": { "name": "King bolete (porcini)", "badge": "edible",
+      "features": ["Cap 7–25 cm, yellow-brown to reddish-brown, smooth to wrinkled", "Pores small, whitish, then yellow, then yellowish-green; no blue bruising", "Thick, club-shaped stalk with a white net at the top", "Olive-brown spore print", "Mainly under Bishop and Monterey pine; big flushes after the first soaking fall rains"],
+      "lookalikes": [{ "ref": "Caloboletus_rubripes", "tell": "Suede-like cap, pores bruise blue, red lower stalk with no net, bitter." }, { "ref": "Boletus_regineus", "tell": "Mixed woods, darker cap with a whitish bloom when young." }],
+      "note": "Fly agarics often fruit in the same pine habitat." },
+    "Boletus_regineus": { "name": "Queen bolete", "badge": "edible",
+      "features": ["Cap 7–14 cm, whitish bloom when young, then medium to dark brown", "Pores whitish to yellow to olive; no blue bruising", "Stalk netted at the top, more equal at maturity", "Dull olive-brown spore print", "Mixed hardwood/conifer woods, shortly after fall rains"],
+      "lookalikes": [{ "ref": "Boletus_edulis", "tell": "Mostly with pine; cap margin slightly overlaps the pores." }] },
+    "Butyriboletus_persolidus": { "name": "Butter bolete", "badge": "edible",
+      "features": ["Cap 7–14 cm, cream to yellow-brown with rusty to reddish tints", "Pale to lemon-yellow pores that bruise blue", "Stalk yellow, netted on the upper half, often club-shaped", "Under oaks and tanoak, shortly after fall rains"],
+      "lookalikes": [{ "ref": "Caloboletus_rubripes", "tell": "Red lower stalk without a net; bitter." }] },
+    "Caloboletus_rubripes": { "name": "Red-stemmed bitter bolete", "badge": "inedible",
+      "features": ["Cap 6–16 cm, buff-brown, suede-like, cracking in dry weather", "Cream-yellow pores that bruise blue instantly", "Stalk yellow at the top, red to reddish-purple below, no net", "Bitter taste", "Mixed woods, Coast Ranges and Sierra, after fall rains"],
+      "lookalikes": [{ "ref": "Boletus_edulis", "tell": "Pores don't blue; white netted stalk; mild taste." }] },
+    "Xerocomellus_atropurpureus": { "badge": "edible",
+      "features": ["Cap 4–11 cm, brown to blackish-brown, velvety, with a whitish bloom when young", "Pores pale to yellowish-green, often bruising blue", "Reddish stalk over yellow, yellow at the base", "Olive-brown spore print", "Under conifers, especially Douglas-fir and redwood; early fall to mid-winter"],
+      "note": "Long called Boletus zelleri. Often has fly larvae." },
+    "Aureoboletus_mirabilis": { "name": "Admirable bolete", "badge": "edible",
+      "features": ["Cap 7–14 cm, maroon to dark reddish-brown, coarsely matted or scaly", "Cream-yellow to yellowish-green pores, not bluing", "Stalk strongly netted at the top", "Often on mossy conifer logs and stumps, especially hemlock", "Coast from Mendocino County north, after fall rains"] },
+    "Rubroboletus_eastwoodiae": { "name": "Satan's bolete", "badge": "toxic",
+      "features": ["Cap 10–22 cm, pale gray to olive-buff, pinkish at the margin with age", "Dark red pores fading reddish-orange", "Massive, abruptly bulbous stalk with pink to wine-red net above", "Nearly every part bruises blue", "Under oaks, especially coast live oak, late fall to early winter"] },
+    "Rubroboletus_pulcherrimus": { "badge": "toxic",
+      "features": ["Cap 9–17 cm, uneven, matted", "Dull red pores bruising blue", "Club-shaped stalk with coarse red net on the upper two-thirds", "Mixed coastal forest north of San Francisco"],
+      "lookalikes": [{ "ref": "Rubroboletus_eastwoodiae", "tell": "Abruptly bulbous, short and squat." }] },
+    "Leccinum_manzanitae": { "name": "Manzanita bolete", "badge": "edible",
+      "features": ["Cap 5–18 cm, dark red to reddish-brown, sticky, pitted with flat fibers", "Pores pale to olive, staining dark brown", "Club-shaped white stalk with small black scabers", "Flesh darkens when cut (best seen in young ones)", "Under madrone and manzanita, fall to mid-winter"],
+      "note": "Many people prefer it dried." },
+    "Leccinum_scabrum": { "name": "Birch bolete", "badge": "edible",
+      "features": ["Cap 5–14 cm, dull tan to medium or olive-brown", "Cream-buff pores", "Stalk with black scabers", "Flesh doesn't blue (or only faintly)", "Only under planted birches in town"] },
+    "Suillus_pungens": { "name": "Slippery jack", "badge": "edible",
+      "features": ["Slimy cap 5–13 cm, white, then olive-gray, then rusty and yellow-brown", "White to cream pores that weep milky droplets when young", "Stalk dotted with glands that darken", "Pungent odor", "Abundant under Monterey pine"],
+      "note": "Soft texture; often has fly larvae. Often grows with the pine spike (Chroogomphus vinicolor)." },
+    "Suillus_brevipes": { "name": "Short-stemmed slippery jack", "badge": "edible",
+      "features": ["Slimy cap 3.5–10 cm, dark brown to vinaceous-brown, fading cinnamon", "Dull yellow pores", "Short white stalk, usually without glands", "Brown spore print", "Under pines, after fall rains to mid-winter"] },
+    "Suillus_lakei": { "name": "Western painted suillus", "badge": "edible",
+      "features": ["Cap 4–12 cm, dry and fibrous-scaly, reddish-brown over yellow", "Buff-tan pores bruising brown", "Yellow stalk with reddish fibers; base blues when cut", "Under Douglas-fir, late fall to mid-winter"] },
+    "Suillus_caerulescens": { "name": "Fat jack", "badge": "edible",
+      "features": ["Sticky cap 6–13 cm, tawny at the center, streaked with peach fibers", "Yellow-brown pores", "Stout stalk, netted and yellow at the top; base blues", "Under Douglas-fir, late fall to mid-winter"] },
+    "Suillus_tomentosus": { "name": "Woolly-capped suillus", "badge": "edible",
+      "features": ["Cap 5–11 cm, pale yellow to buff, sticky, with grayish scales", "Brown to ochre pores, bruising blue slowly", "Coast north of San Francisco, usually with beach pine", "After fall rains to mid-winter"] },
+    "Suillus_umbonatus": { "badge": "inedible",
+      "features": ["Small sticky cap 2–8 cm, buff to pale olive-gray, often streaked rusty", "Dull ochre, elongated pores radiating from the stalk", "Sticky brownish ring", "With beach pine in conifer woods"],
+      "note": "Probably edible but untried." }
+  }
+}

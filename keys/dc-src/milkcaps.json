@@ -1,0 +1,76 @@
+{
+  "group": "Milk caps and Russulas",
+  "nodes": {
+    "mc_latex": {
+      "q": "What comes out when you cut the gills?",
+      "detail": "Cut across the gills of a fresh specimen with a knife tip and watch for a few seconds.",
+      "help": "Old or dried-out milk caps may not bleed. Try the freshest one. Dab the latex on a white tissue and wait a minute to see whether it turns yellow.",
+      "options": [
+        { "text": "Thin, watery latex like whey or skim milk", "detail": "Clear to pale white, thin, and it doesn't change color.", "next": "mc_candy" },
+        { "text": "Opaque milky white latex that turns yellow", "detail": "Or stains a tissue yellow.", "next": "sp:Lactarius_xanthogalactus" },
+        { "text": "Opaque milky white latex that stays white", "next": "mc_white" },
+        { "text": "Dark red latex", "next": "sp:Lactarius_rubrilacteus" },
+        { "text": "Carrot-orange latex", "next": "sp:Lactarius_deliciosus" },
+        { "text": "Nothing, even on a fresh one", "detail": "Brittle with no latex: a Russula.", "next": "rs_start" }
+      ]
+    },
+    "mc_candy": {
+      "q": "Check the cap surface and the stalk",
+      "detail": "Rub the cap lightly with a finger and snap the stalk.",
+      "help": "A dry cap that feels finely bumpy is typical of candy caps. A smooth, shiny, or sticky cap points to other Lactarius. A stalk that bends instead of snapping is not a Lactarius at all.",
+      "options": [
+        { "text": "Dry, finely bumpy brownish-orange cap; stalk snaps; often hollow when old", "detail": "Small (cap about 1.5–4.5 cm). Under conifers, oaks, or mixed woods.", "next": "end_rubidus" },
+        { "text": "Dry, brick-red cap; stalk solid with orange hairs at the base; under oak", "detail": "Usually larger and redder, with weaker maple odor.", "next": "end_rufulus" },
+        { "text": "Smooth, shiny, or sticky cap, or the stalk bends", "next": "end_not_candy" }
+      ]
+    },
+    "mc_white": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Evenly brick-red cap; very acrid taste", "detail": "Under pine or Sitka spruce, coast north of San Francisco.", "next": "sp:Lactarius_rufus" },
+        { "text": "Pale, sticky cap with a densely bearded margin", "detail": "Under planted birches.", "next": "sp:Lactarius_pubescens" },
+        { "text": "None of these", "next": "end_milkcaps" }
+      ]
+    },
+    "rs_start": {
+      "q": "Which Russula fits best?",
+      "help": "Russula taste test: chew a crumb of cap, then spit it out. Many red Russulas are acrid (burning).",
+      "options": [
+        { "text": "Large, stocky, all white; doesn't stain", "detail": "Often abundant in coastal forests, late fall.", "next": "sp:Russula_brevipes" },
+        { "text": "Purple-red to brownish-purple cap; pink-flushed stalk; shrimp odor", "detail": "Under conifers, especially Douglas-fir.", "next": "sp:Russula_xerampelina" },
+        { "text": "Red cap and rosy-pink stalk; acrid", "detail": "Under pine.", "next": "sp:Russula_rhodocephala" },
+        { "text": "Red to rose cap and white stalk; acrid", "detail": "Hardwood and mixed forests, winter.", "next": "sp:Russula_silvicola" },
+        { "text": "None of these", "next": "end_milkcaps" }
+      ]
+    }
+  },
+  "species": {
+    "Lactarius_deliciosus": { "name": "Delicious milk cap", "badge": "edible",
+      "features": ["Cap 5–13 cm, sticky, orange with concentric zones, becoming vase-shaped and greening with age", "Orange gills bleeding carrot-orange latex that stains green", "Orange stalk, bruising green", "Creamy-buff spore print", "Under pines, late fall to mid-winter"],
+      "lookalikes": [{ "ref": "Lactarius_rubrilacteus", "tell": "Dark red latex; under Douglas-fir." }],
+      "note": "Needs long, slow cooking." },
+    "Lactarius_pubescens": { "name": "Bearded milk cap", "badge": "inedible",
+      "features": ["Cap 3–7 cm, pale, sticky, with a densely bearded margin", "Crowded cream gills tinged pinkish-orange", "Scant white latex, unchanging or yellowing slowly", "Under planted birches"],
+      "note": "Acrid." },
+    "Lactarius_rufus": { "name": "Red hot milk cap", "badge": "inedible", "pages": [14, 32],
+      "features": ["Evenly brick-red cap", "White latex that doesn't change color", "Strongly acrid taste", "Under pine or Sitka spruce, coastal forests north of San Francisco; fall and winter"],
+      "lookalikes": [{ "ref": "Lactarius_rufulus", "tell": "Watery latex, milder taste, under oaks." }, { "ref": "Lactarius_xanthogalactus", "tell": "Zoned cap; latex turns yellow." }] },
+    "Lactarius_xanthogalactus": { "name": "Yellow-staining milk cap", "badge": "toxic",
+      "features": ["Cap 4–11 cm, faintly zoned pinkish-, reddish-, and orange-brown, often spotted", "Milky white latex that turns yellow quickly", "Usually peppery taste", "Stalk with shallow pits", "Mixed woods, early to mid-winter"],
+      "lookalikes": [{ "ref": "Lactarius_rubidus", "tell": "Evenly colored cap, watery latex, sweet odor when dried." }] },
+    "Lactarius_rubrilacteus": { "name": "Bleeding milk cap", "badge": "edible",
+      "features": ["Sparse dark red latex (not carrot-orange)", "Cap 5–12 cm, sticky, with concentric orange bands; greens with age", "Stalk bruises green", "Pale yellow spore print", "Under Douglas-fir, late fall to mid-winter"],
+      "lookalikes": [{ "ref": "Lactarius_deliciosus", "tell": "Carrot-orange latex; with pines." }] },
+    "Russula_brevipes": { "name": "Short-stemmed russula", "badge": "edible",
+      "features": ["Large white cap 6–12 cm, depressed to funnel-shaped", "White gills, pale yellow or tan with age", "Short, thick, solid white stalk", "Doesn't stain when handled", "White to pale yellow spore print", "Coastal forests, often abundant, late fall"],
+      "note": "Edible but usually mediocre." },
+    "Russula_xerampelina": { "name": "Shrimp russula", "badge": "edible",
+      "features": ["Robust; dark reddish-purple to brownish-purple cap", "Cream gills", "Stalk flushed pink or purple", "Mild taste and a shrimpy odor, especially with age", "In duff under conifers, especially Douglas-fir; fall and winter"] },
+    "Russula_rhodocephala": { "name": "Rosy russula", "badge": "inedible",
+      "features": ["Cap 4–10 cm, bright to dark red, fading pink", "White to pale yellow gills", "Pink to rose stalk", "Acrid taste; pale yellow to yellow spore print", "Under pine, fall to early spring"],
+      "note": "Formerly called Russula sanguinea." },
+    "Russula_silvicola": { "badge": "toxic",
+      "features": ["Cap 4–9 cm, dark rose-red to bright red, fading pink", "White gills; white spore print", "White stalk", "Acrid taste", "Hardwood and mixed forests, winter"],
+      "note": "Long misidentified as Russula emetica. Poisonous at least when raw." }
+  }
+}

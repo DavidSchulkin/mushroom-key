@@ -1,0 +1,120 @@
+{
+  "group": "Puffballs, morels, cups, jellies",
+  "nodes": {
+    "pf_start": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Cream to tan pear shape covered in small cone-shaped spines; pore on top when mature", "next": "sp:Lycoperdon_perlatum" },
+        { "text": "Small white ball (1.5–3.5 cm) attached by a tuft of threads, in sparse grass", "next": "sp:Bovista_plumbea" },
+        { "text": "Tall, covered in large pointed pyramid-shaped warts; Sierra conifers", "next": "sp:Calvatia_sculpta" },
+        { "text": "Outer skin splits into a star of leathery rays around a spore sac", "next": "sp:Astraeus_hygrometricus" },
+        { "text": "Lumpy, club-shaped, rooted; inside full of small pea-like grains", "next": "sp:Pisolithus_arhizus" },
+        { "text": "Egg in sand or mulch that opens into a slimy, foul-smelling stalk", "next": "sp:Phallus_hadriani" },
+        { "text": "None of these", "next": "end_puffballs" }
+      ]
+    },
+    "mo_true": {
+      "q": "Where is it growing, and what color?",
+      "options": [
+        { "text": "Burn areas, logged ground, campgrounds, dirt roads; dark ridges", "next": "sp:Morchella_elata" },
+        { "text": "Fresh wood chips, landscaping, disturbed ground in town", "next": "sp:Morchella_rufobrunnea" }
+      ]
+    },
+    "mo_false": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Bell-shaped cap attached only at the top of the stalk, hanging free like a thimble", "next": "sp:Verpa_conica" },
+        { "text": "Reddish-brown, brainlike, deeply wrinkled cap", "next": "sp:Gyromitra_esculenta" },
+        { "text": "Saddle-shaped, 2–4 lobed brown cap, smooth to bumpy, lobes raised", "next": "sp:Gyromitra_infula" },
+        { "text": "Short and stocky; convoluted yellow- to reddish-brown cap pressed to a thick stalk; near melting snow", "next": "sp:Gyromitra_montana" },
+        { "text": "Broad olive- to gray-brown lobed cap on a pinkish ribbed stalk", "next": "sp:Gyromitra_californica" },
+        { "text": "Gray to black saddle cap on a deeply ribbed, fluted stalk", "next": "ot_helvella" }
+      ]
+    },
+    "ot_helvella": {
+      "q": "What trees is it under?",
+      "options": [
+        { "text": "Oaks", "next": "sp:Helvella_dryophila" },
+        { "text": "Conifers (pine, Douglas-fir)", "next": "sp:Helvella_vespertina" }
+      ]
+    },
+    "ot_start": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "A cup or bowl", "next": "ot_cup" },
+        { "text": "Yellow-orange, shiny, brainlike jelly on hardwood", "next": "sp:Naematelia_aurantia" },
+        { "text": "Gray, saddle-shaped cap on a fluted stalk", "next": "ot_helvella" },
+        { "text": "None of these", "next": "end_other" }
+      ]
+    },
+    "ot_cup": {
+      "q": "Which cup?",
+      "options": [
+        { "text": "Bright orange, irregular cups 3–7 cm on bare soil along trails", "next": "sp:Aleuria_aurantia" },
+        { "text": "Scarlet inside, white outside, on fallen hardwood twigs", "detail": "Late winter and spring.", "next": "sp:Sarcoscypha_coccinea" },
+        { "text": "Hollow ball breaking out of the soil and splitting into a crown", "detail": "Mountain conifers in spring.", "next": "sp:Sarcosphaera_montana" },
+        { "text": "None of these", "next": "end_other" }
+      ]
+    }
+  },
+  "species": {
+    "Lycoperdon_perlatum": { "name": "Gem-studded puffball", "badge": "edible",
+      "features": ["Pear-shaped, 2–9 cm tall, white to pale brown", "Covered in cone-shaped spines that rub off, leaving scars", "Pore at the top when mature", "Well-developed sterile base", "Inside pure white and firm when young (eat only then)"],
+      "lookalikes": [{ "ref": "Amanita_phalloides", "tell": "A young Amanita button sliced in half shows a cap and gills outline." }] },
+    "Bovista_plumbea": { "name": "Tumbling puffball", "badge": "edible",
+      "features": ["Small round puffball 1.5–3.5 cm", "White when young, grayish with age", "Attached by a tuft of threads, no sterile base", "Disturbed areas, especially sparse grass"],
+      "note": "Edible when the inside is white, but small." },
+    "Calvatia_sculpta": { "name": "Sculpted puffball", "badge": "edible",
+      "features": ["Up to 14 cm tall, taller than wide", "Covered in large, pointed, pyramid-shaped warts", "Sterile base", "Conifer woods at high elevation in the Sierra, late spring to early summer"],
+      "note": "Eat only when the inside is still white." },
+    "Astraeus_hygrometricus": { "name": "Hygroscopic earthstar", "badge": "inedible",
+      "features": ["Round spore sac 2–4 cm", "Outer layer splits into 7–14 thick, leathery rays", "Rays close over the sac when dry, open when wet", "Open or disturbed woodland ground, late fall to mid-winter"] },
+    "Pisolithus_arhizus": { "name": "Dead man's foot", "badge": "inedible",
+      "features": ["Lumpy to club-shaped, 5–20 cm tall, with a deep-rooted fibrous base", "Inside full of small pea-like sacs that break down into cinnamon-brown spores", "Poor or disturbed soil near Monterey pine and live oak"],
+      "note": "Not recommended to eat." },
+    "Phallus_hadriani": { "name": "Stinkhorn", "badge": "inedible",
+      "features": ["Starts as a white egg tinged pink to lilac, up to 5 cm", "Breaks open into a spongy pale stalk with a slimy olive-gray head", "Foul odor", "Sandy soil, dunes, lawns, gardens, wood chips"],
+      "note": "Said to be edible in the egg stage; untried locally." },
+    "Morchella_elata": { "name": "Black morel", "badge": "edible",
+      "features": ["Conic cap 2–8 cm tall with ridges and cross-ribs forming pits", "Cap fused to the stalk; hollow throughout", "Burned forest, logged areas, campgrounds, dirt-road edges"],
+      "lookalikes": [{ "ref": "Gyromitra_esculenta", "tell": "Brainlike, wrinkled, no pits; chambered inside." }, { "ref": "Verpa_conica", "tell": "Cap attached only at the top of the stalk." }],
+      "note": "Always cook morels well. Some people have allergic reactions." },
+    "Morchella_rufobrunnea": { "name": "Blushing morel", "badge": "edible",
+      "features": ["Conic cap 2–7 cm tall with long vertical ridges and pits", "Pale when young", "Cap fused to the stalk; hollow throughout", "Fresh bark or wood-chip landscaping and disturbed ground"],
+      "lookalikes": [{ "ref": "Verpa_conica", "tell": "Cap attached only at the stalk top." }],
+      "note": "Always cook morels well." },
+    "Verpa_conica": { "name": "Thimble morel", "badge": "edible",
+      "features": ["Small conic to bell-shaped brown cap, 1.5–3.5 cm", "Smooth to shallowly folded, not pitted", "Cap attached only at the top of the stalk", "Pale stalk with pale ochre scales", "Along stream banks under hardwoods and conifers"],
+      "note": "Edible, of fair quality." },
+    "Gyromitra_esculenta": { "name": "Brain mushroom (false morel)", "badge": "deadly",
+      "features": ["Cap 5–11 cm, brainlike and deeply wrinkled", "Tan to deep reddish-brown", "Common in the Sierra, rare on the coast"],
+      "lookalikes": [{ "ref": "Morchella_elata", "tell": "Pitted honeycomb cap, hollow throughout." }],
+      "note": "Potentially deadly, especially raw." },
+    "Gyromitra_infula": { "name": "Saddle-shaped false morel", "badge": "deadly",
+      "features": ["Saddle-shaped cap with 2–4 lobes raised above the stalk", "Brown to reddish-brown, smooth to bumpy, not wrinkled", "On rotting wood, rich soil, disturbed or burned ground", "Late fall in the Sierra; winter and spring on the coast"],
+      "note": "Contains monomethylhydrazine. Potentially deadly, especially raw." },
+    "Gyromitra_montana": { "name": "Snow mushroom", "badge": "caution",
+      "features": ["Short and stocky", "Convoluted yellow-brown to reddish-brown cap, margin pressed against the stalk", "Thick stalk", "Under high-elevation conifers near melting snowbanks"],
+      "lookalikes": [{ "ref": "Gyromitra_esculenta", "tell": "Taller, more erect, reddish-brown and brainlike." }],
+      "note": "California Fungi lists it as edible but refers you to the cautions for Gyromitra esculenta." },
+    "Gyromitra_californica": { "badge": "toxic",
+      "features": ["Broad lobed cap 5–12 cm, olive- to gray-brown, free from the stalk", "Pinkish, ribbed stalk", "Humus or rotting wood in moist conifer woods", "Sparse in California"],
+      "note": "Toxic according to some accounts." },
+    "Helvella_dryophila": { "name": "Black elfin saddle (oak)", "badge": "caution",
+      "features": ["Gray to black saddle-shaped cap", "Deeply ribbed, fluted stalk", "Under oaks; late fall to early spring"],
+      "note": "Edible when cooked. Formerly lumped as Helvella lacunosa." },
+    "Helvella_vespertina": { "name": "Black elfin saddle (conifer)", "badge": "caution",
+      "features": ["Gray to black saddle-shaped cap", "Deeply ribbed, fluted stalk", "Under pine and Douglas-fir; fall to early winter"],
+      "note": "Edible when cooked. Formerly lumped as Helvella lacunosa." },
+    "Aleuria_aurantia": { "name": "Orange peel fungus", "badge": "edible",
+      "features": ["Bright orange cups 3–7 cm, irregular, often split on one side", "Paler, frosted outside", "Thin, brittle flesh", "Bare soil along trails, banks, and dirt roads; late fall to early spring"] },
+    "Sarcoscypha_coccinea": { "name": "Scarlet cup", "badge": "inedible",
+      "features": ["Cup 1–5 cm, brilliant scarlet inside", "White, fuzzy outside", "On buried or fallen hardwood branches, especially oak", "Late winter and spring"] },
+    "Sarcosphaera_montana": { "name": "Crown fungus", "badge": "caution",
+      "features": ["Hollow ball 2–10 cm that develops underground", "Breaks through the soil and splits open into a star or crown", "Under mountain conifers in spring"],
+      "note": "Arora notes it may concentrate arsenic from the soil." },
+    "Naematelia_aurantia": { "name": "Witch's butter", "badge": "edible",
+      "features": ["Clustered, brainlike folds 2–10 cm", "Yellow to yellow-orange, shiny when wet", "On downed hardwoods, parasitizing Stereum crust fungi"],
+      "note": "Edible but flavorless." }
+  }
+}

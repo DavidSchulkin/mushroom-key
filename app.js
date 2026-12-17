@@ -135,7 +135,11 @@ function linkify(text, used) {
 function openTerm(id) {
   const g = GLOSS_BY_ID[id];
   if (!g) return;
-  $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${g.fig ? FIG[g.fig] : ''}<p>${esc(g.def)}</p>${g.warn ? `<div class="danger-box">☠️ ${esc(g.warn)}</div>` : ''}`;
+  const ph = (typeof PHOTOS !== 'undefined') && PHOTOS[id];
+  const pic = ph
+    ? `<figure class="gphoto"><img src="${esc(ph.src)}" alt="${esc(g.term)}"><figcaption>${esc(ph.caption || '')}${ph.caption ? ' · ' : ''}Photo: ${esc(ph.credit)}, <a href="${esc(ph.url)}" target="_blank" rel="noopener">${esc(ph.license)}</a></figcaption></figure>`
+    : (g.fig ? FIG[g.fig] : '');
+  $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${pic}<p>${esc(g.def)}</p>${g.warn ? `<div class="warn">${esc(g.warn)}</div>` : ''}`;
   $('#sheet').hidden = false;
 }
 const closeTerm = () => { $('#sheet').hidden = true; };
@@ -159,7 +163,7 @@ function renderGlossary() {
     <input class="search" id="gq" type="search" placeholder="Search terms" value="${esc(glossQuery)}">
     <div class="group">${list.map(g => `
       <button class="row" data-g="${g.id}">
-        <span class="gthumb">${g.fig ? FIG[g.fig] : ''}</span>
+        <span class="gthumb">${(typeof PHOTOS !== 'undefined' && PHOTOS[g.id]) ? `<img src="${esc(PHOTOS[g.id].src)}" alt="" loading="lazy">` : (g.fig ? FIG[g.fig] : '')}</span>
         <div class="grow"><div>${esc(g.term)}</div><div class="detail">${esc(g.def.split('. ')[0].replace(/\.$/, ''))}.</div></div>
         <span class="chev">›</span>
       </button>`).join('') || '<div class="row"><div class="grow detail">No matches</div></div>'}
@@ -183,7 +187,7 @@ function renderIdentifyHome() {
         <span class="chev">›</span>
       </button>
       <button class="row" id="start-dc">
-        <div class="grow"><div>David/Claude key</div><div class="detail">Death cap gate first, then down to species for chanterelles, candy caps, hedgehogs and their lookalikes</div></div>
+        <div class="grow"><div>David/Claude key</div><div class="detail">Arora's key carried down to about 150 Northern California species</div></div>
         <span class="chev">›</span>
       </button>
     </div>
@@ -231,7 +235,7 @@ function crumbs() {
   return `<div class="crumbs">${walk.path.map(p => `<span class="crumb">${esc(p.choice)}</span>`).join('')}</div>`;
 }
 
-const LEVEL = { deadly: ['Deadly', 'deadly'], toxic: ['Toxic', 'toxic'], unknown: ['Not recommended', 'unknown'], learning: ['Edible', 'learning'] };
+const LEVEL = { deadly: ['Deadly', 'deadly'], toxic: ['Toxic', 'toxic'], inedible: ['Not edible', 'inedible'], caution: ['Experts only', 'caution'], edible: ['Edible', 'edible'] };
 
 function badgeHTML(key, b) {
   const d = key.badges?.[b];
@@ -250,8 +254,8 @@ function speciesHTML(key, id, e) {
         <label class="row check"><input type="checkbox" data-c="${i}" ${checks[i] ? 'checked' : ''}><div class="grow">${linkify(c, used)}</div></label>`).join('')}
       </div>
       <p class="footnote" id="checkmsg">${all
-        ? '✓ Every feature matches. Now rule out each lookalike below and compare with the book pages.'
-        : `${list.filter((_, i) => checks[i]).length} of ${list.length} checked. If any one doesn't fit, this isn't it.`}</p>`;
+        ? '✓ Every feature matches. Check the lookalikes and the book page.'
+        : `${list.filter((_, i) => checks[i]).length} of ${list.length} checked`}</p>`;
   }
   if (e.features?.length) {
     h += `<div class="section-h">How to recognize it</div>
@@ -260,7 +264,7 @@ function speciesHTML(key, id, e) {
   if (e.lookalikes?.length) {
     h += `<div class="section-h">Lookalikes to rule out</div>
       <div class="group">${e.lookalikes.map(l => {
-        const [lab, cls] = LEVEL[l.level] || LEVEL.unknown;
+        const [lab, cls] = LEVEL[l.level] || LEVEL.inedible;
         return `<div class="row look"><div class="grow">
           <div><b>${esc(l.name)}</b>${l.sci ? ` <i class="sci">${esc(l.sci)}</i>` : ''} <span class="lv lv-${cls}">${lab}</span></div>
           <div class="detail">${linkify(l.tell, used)}</div></div></div>`;
@@ -290,7 +294,7 @@ async function renderEnding(key, id, backFn, right) {
     <div class="result-name">${esc(e.name)}</div>
     ${e.sci ? `<div class="sci-line"><i>${esc(e.sci)}</i></div>` : ''}
     ${badge ? `<div class="badge-row">${badgeHTML(key, e.badge)}<span class="badge-desc">${esc(badge.desc)}</span></div>` : ''}
-    ${pages.length ? `<div class="sub">${kind === 'species' ? 'Book section: ' : ''}Pages ${e.pages[0]}–${e.pages[1]}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>` : ''}
+    ${pages.length ? `<div class="sub">${e.pages[0] === e.pages[1] ? `Page ${e.pages[0]}` : `Pages ${e.pages[0]}–${e.pages[1]}`}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>` : ''}
     ${e.danger ? `<div class="danger-box">☠️ ${esc(e.danger)}</div>` : ''}
     ${e.note ? `<div class="help">${esc(e.note)}</div>` : ''}
     ${kind === 'species' ? speciesHTML(key, id, e) : ''}
@@ -303,9 +307,7 @@ async function renderEnding(key, id, backFn, right) {
     <div class="dots">${have} of ${pages.length} pages loaded · swipe to browse, tap to zoom</div>
     ${have < pages.length ? `<button class="btn secondary" id="goload">Add book pages</button>` : ''}` : ''}
     ${sourcesHTML(key, e)}
-    ${kind === 'pending' ? '' : `<div class="warn">${kind === 'species'
-      ? 'This key is a study aid. Matching every feature still isn\u2019t a guarantee: confirm with the book, a spore print, and someone experienced before eating anything.'
-      : 'The key ends at a group, not a species. Confirm with the book pages, a spore print, and every lookalike before eating anything.'}</div>`}
+    ${kind === 'pending' ? '' : '<p class="footnote">Study aid only. Confirm with the book and a spore print before eating anything.</p>'}
     <button class="btn" id="newwalk">New identification</button>`;
   view.querySelectorAll('img[data-p]').forEach(async img => { img.src = await pageURL(+img.dataset.p); });
   view.querySelectorAll('.slide[data-p]').forEach(s => s.onclick = () => openViewer(pages, +s.dataset.p));

@@ -1,0 +1,78 @@
+{
+  "group": "Polypores, corals, and clubs",
+  "nodes": {
+    "pp_start": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Soft, fleshy shelves, bright yellow-orange with yellow pores", "next": "pp_sulphur" },
+        { "text": "Soft, tongue-like, dull red; bleeds reddish juice when cut", "detail": "On chinquapin, wax myrtle, rarely oak.", "next": "sp:Fistulina_hepatica" },
+        { "text": "On the ground with a stalk: bluish-gray cap, tiny white pores", "next": "sp:Albatrellus_flettii" },
+        { "text": "Lobed rosettes from conifer roots, greenish to rusty-brown pores", "next": "sp:Phaeolus_schweinitzii" },
+        { "text": "Thin, leathery, multicolored zoned shelves in rows", "detail": "On hardwood stumps and logs.", "next": "sp:Trametes_versicolor" },
+        { "text": "Hard, woody conk", "next": "pp_conk" },
+        { "text": "None of these", "next": "end_polypores" }
+      ]
+    },
+    "pp_sulphur": {
+      "q": "What wood is it on?",
+      "options": [
+        { "text": "Hardwood, especially eucalyptus; late summer to early fall", "next": "sp:Laetiporus_gilbertsonii" },
+        { "text": "Conifer: fir, redwood, pine", "next": "sp:Laetiporus_conifericola" }
+      ]
+    },
+    "pp_conk": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Dull gray-brown, bumpy top often dusted brown; white pores that darken instantly when scratched", "detail": "Often on California bay.", "next": "sp:Ganoderma_applanatum" },
+        { "text": "Shiny, lacquered mahogany cap with a stubby side stalk", "detail": "On dead conifers.", "next": "sp:Ganoderma_oregonense" },
+        { "text": "Dark brown to black hoof with a varnished orange-brown band at the edge", "detail": "On conifer logs and stumps.", "next": "sp:Fomitopsis_pinicola" },
+        { "text": "None of these", "next": "end_polypores" }
+      ]
+    },
+    "cr_start": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "A single club with a flat-topped or dented tip", "detail": "On conifer duff.", "next": "sp:Clavariadelphus_truncatus" },
+        { "text": "Rounded mass of flat, wavy, leaf-like branches, like a cauliflower", "detail": "At the base of conifers, especially pines.", "next": "sp:Sparassis_radicata" },
+        { "text": "Large white coral with wine-red branch tips", "next": "sp:Ramaria_botrytis" },
+        { "text": "Compact whitish coral with short cream-yellow tips; mountains in spring", "next": "sp:Ramaria_rasilispora_scatesiana" },
+        { "text": "None of these", "next": "end_coral" }
+      ]
+    }
+  },
+  "species": {
+    "Laetiporus_gilbertsonii": { "name": "Chicken of the woods", "badge": "caution",
+      "features": ["Overlapping fleshy shelves 7–55 cm, yellow with orange to reddish-orange bands", "Yellow pore surface", "White spore print", "On hardwood logs and stumps, especially eucalyptus", "Late summer to early fall, often before the rains"],
+      "note": "Prized, but occasionally causes stomach upset. Long called Laetiporus sulphureus." },
+    "Laetiporus_conifericola": { "name": "Chicken of the woods (conifer)", "badge": "caution", "pages": [184, 197],
+      "features": ["Bright orange to orange-yellow overlapping shelves", "Sulphur-yellow pores", "Only on conifers: red fir, redwood, pines", "Late summer through fall"],
+      "note": "Occasionally causes stomach upset." },
+    "Fistulina_hepatica": { "name": "Beefsteak fungus", "badge": "edible",
+      "features": ["Large, soft, fibrous fruitbody with a fuzzy-sticky dull red to reddish-brown cap", "White tubes bruising reddish-brown", "Cut flesh looks like raw beef and oozes reddish juice", "On chinquapin, wax myrtle, rarely oak; coastal forests fall to mid-winter"] },
+    "Albatrellus_flettii": { "name": "Blue-capped polypore", "badge": "edible",
+      "features": ["Nearly smooth bluish-gray cap", "Tiny white pores", "Central to side-attached white stalk", "On the ground under conifers, especially western hemlock", "Uncommon; north coast, fall to mid-winter"] },
+    "Phaeolus_schweinitzii": { "name": "Dyer's polypore", "badge": "toxic",
+      "features": ["Compound rosette of lobed caps up to 25 cm", "Greenish to rusty-brown pore layer", "Soft when fresh, tough with age", "On the ground from roots of conifers, especially pine and Douglas-fir"],
+      "note": "Possibly poisonous. Prized for dyeing yarn." },
+    "Trametes_versicolor": { "name": "Turkey tail", "badge": "inedible",
+      "features": ["Thin shelves up to 10 cm with fuzzy, multicolored zones", "Pore surface underneath (not smooth)", "Rows or overlapping shelves on hardwood stumps and logs", "Fall to spring, visible most of the year"],
+      "lookalikes": [{ "name": "False turkey tail", "sci": "Stereum", "level": "inedible", "tell": "Smooth underside with no pores." }],
+      "note": "Too tough to eat." },
+    "Ganoderma_applanatum": { "name": "Artist's conk", "badge": "inedible",
+      "features": ["Woody shelf 6–60 cm, dull gray to gray-brown, bumpy and zoned", "Often dusted brown with spores", "White pores that darken instantly when scratched", "On logs and living trees, especially California bay"] },
+    "Ganoderma_oregonense": { "name": "Varnished conk", "badge": "inedible",
+      "features": ["Smooth, lacquered mahogany to dark reddish-brown cap", "White to yellowish-white pores", "Stubby side stalk", "On dead conifer trees, stumps, and logs"] },
+    "Fomitopsis_pinicola": { "name": "Red-belted conk", "badge": "inedible",
+      "features": ["Hard hoof or bracket 5–25 cm", "Dark brown to black with a varnished orange-brown band at the margin", "Pale yellow spore print", "On conifer logs and stumps, all year"] },
+    "Clavariadelphus_truncatus": { "name": "Flat-topped club", "badge": "edible",
+      "features": ["Single club 4–13 cm tall with a flattened or dented top", "No ridges or cross-veins", "Pale yellowish-buff spore print", "On duff in conifer woods, late fall to mid-winter"],
+      "note": "Sweet taste." },
+    "Sparassis_radicata": { "name": "Cauliflower mushroom", "badge": "edible",
+      "features": ["Rounded mass up to 40 cm of flat, wavy, leaf-like branches", "White to pale yellow, edges browning with age", "White spore print", "Usually at the base of conifers, especially Bishop and Monterey pine", "Late fall to mid-winter"] },
+    "Ramaria_botrytis": { "name": "Pink-tipped coral", "badge": "edible",
+      "features": ["Large coral 8–22 cm tall from a thick fleshy base", "White to creamy branches", "Wine-red branch tips when young, fading with age", "Pale ochre spore deposit", "Mixed woods, fall to mid-winter"],
+      "note": "Edible for most people." },
+    "Ramaria_rasilispora_scatesiana": { "badge": "edible",
+      "features": ["Compact coral 7–15 cm with a thick whitish base", "Short cream-yellow tips", "Lines or arcs in mountain conifer duff", "Late spring"] }
+  }
+}
