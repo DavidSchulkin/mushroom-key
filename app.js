@@ -1,8 +1,8 @@
-/* Mushroom Key — phase 1: offline Arora quick key + book page gallery. */
+/* Mushroom Key: offline Arora quick key, David/Claude species key, and book page gallery. */
 'use strict';
 
 const BOOK_LAST_PAGE = 263;
-const KEYS = { arora: 'keys/arora.json' };
+const KEYS = { arora: 'keys/arora.json', dc: 'keys/dc.json' };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -69,6 +69,7 @@ async function loadKey(id) {
   return keyCache[id];
 }
 function pagesOf(ending) {
+  if (!ending.pages) return [];
   const [a, b] = ending.pages, out = [];
   for (let p = a; p <= b; p++) out.push(p);
   for (const p of ending.also || []) if (!out.includes(p)) out.push(p);
@@ -134,7 +135,11 @@ function linkify(text, used) {
 function openTerm(id) {
   const g = GLOSS_BY_ID[id];
   if (!g) return;
-  $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${g.fig ? FIG[g.fig] : ''}<p>${esc(g.def)}</p>${g.warn ? `<div class="danger-box">☠️ ${esc(g.warn)}</div>` : ''}`;
+  const ph = (typeof PHOTOS !== 'undefined') && PHOTOS[id];
+  const pic = ph
+    ? `<figure class="gphoto"><img src="${esc(ph.src)}" alt="${esc(g.term)}"><figcaption>${esc(ph.caption || '')}${ph.caption ? ' · ' : ''}Photo: ${esc(ph.credit)}, <a href="${esc(ph.url)}" target="_blank" rel="noopener">${esc(ph.license)}</a></figcaption></figure>`
+    : (g.fig ? FIG[g.fig] : '');
+  $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${pic}<p>${esc(g.def)}</p>${g.warn ? `<div class="warn">${esc(g.warn)}</div>` : ''}`;
   $('#sheet').hidden = false;
 }
 const closeTerm = () => { $('#sheet').hidden = true; };
@@ -158,7 +163,7 @@ function renderGlossary() {
     <input class="search" id="gq" type="search" placeholder="Search terms" value="${esc(glossQuery)}">
     <div class="group">${list.map(g => `
       <button class="row" data-g="${g.id}">
-        <span class="gthumb">${g.fig ? FIG[g.fig] : ''}</span>
+        <span class="gthumb">${(typeof PHOTOS !== 'undefined' && PHOTOS[g.id]) ? `<img src="${esc(PHOTOS[g.id].src)}" alt="" loading="lazy">` : (g.fig ? FIG[g.fig] : '')}</span>
         <div class="grow"><div>${esc(g.term)}</div><div class="detail">${esc(g.def.split('. ')[0].replace(/\.$/, ''))}.</div></div>
         <span class="chev">›</span>
       </button>`).join('') || '<div class="row"><div class="grow detail">No matches</div></div>'}
@@ -181,12 +186,14 @@ function renderIdentifyHome() {
         <div class="grow"><div>Arora quick key</div><div class="detail">Original key from the book, ends at the book's page range</div></div>
         <span class="chev">›</span>
       </button>
-      <div class="row disabled">
-        <div class="grow"><div>David/Claude key</div><div class="detail">Species-level key with lookalike checks. Coming in a later phase.</div></div>
-      </div>
+      <button class="row" id="start-dc">
+        <div class="grow"><div>David/Claude key</div><div class="detail">Arora's key carried down to about 150 Northern California species</div></div>
+        <span class="chev">›</span>
+      </button>
     </div>
     <p class="footnote">The key narrows things down. It never confirms a mushroom is safe to eat.</p>`;
   $('#start-arora').onclick = () => { walk = { key: 'arora', path: [], at: null }; saveWalk(); render(); };
+  $('#start-dc').onclick = () => { walk = { key: 'dc', path: [], at: null }; saveWalk(); render(); };
 }
 
 async function renderWalk() {
@@ -228,29 +235,86 @@ function crumbs() {
   return `<div class="crumbs">${walk.path.map(p => `<span class="crumb">${esc(p.choice)}</span>`).join('')}</div>`;
 }
 
+const LEVEL = { deadly: ['Deadly', 'deadly'], toxic: ['Toxic', 'toxic'], inedible: ['Not edible', 'inedible'], caution: ['Experts only', 'caution'], edible: ['Edible', 'edible'] };
+
+function badgeHTML(key, b) {
+  const d = key.badges?.[b];
+  return d ? `<span class="badge b-${b}">${esc(d.label)}</span>` : '';
+}
+
+function speciesHTML(key, id, e) {
+  const used = new Set();
+  const checks = (walk.checks ||= {})[id] ||= [];
+  const list = e.checklist || [];
+  const all = list.length && list.every((_, i) => checks[i]);
+  let h = '';
+  if (list.length) {
+    h += `<div class="section-h">Must have all of these</div>
+      <div class="group checklist">${list.map((c, i) => `
+        <label class="row check"><input type="checkbox" data-c="${i}" ${checks[i] ? 'checked' : ''}><div class="grow">${linkify(c, used)}</div></label>`).join('')}
+      </div>
+      <p class="footnote" id="checkmsg">${all
+        ? '✓ Every feature matches. Check the lookalikes and the book page.'
+        : `${list.filter((_, i) => checks[i]).length} of ${list.length} checked`}</p>`;
+  }
+  if (e.features?.length) {
+    h += `<div class="section-h">How to recognize it</div>
+      <div class="group">${e.features.map(f => `<div class="row"><div class="grow">${linkify(f, used)}</div></div>`).join('')}</div>`;
+  }
+  if (e.lookalikes?.length) {
+    h += `<div class="section-h">Lookalikes to rule out</div>
+      <div class="group">${e.lookalikes.map(l => {
+        const [lab, cls] = LEVEL[l.level] || LEVEL.inedible;
+        return `<div class="row look"><div class="grow">
+          <div><b>${esc(l.name)}</b>${l.sci ? ` <i class="sci">${esc(l.sci)}</i>` : ''} <span class="lv lv-${cls}">${lab}</span></div>
+          <div class="detail">${linkify(l.tell, used)}</div></div></div>`;
+      }).join('')}</div>`;
+  }
+  return h;
+}
+
+function sourcesHTML(key, e) {
+  if (!e.src?.length) return '';
+  return `<div class="section-h">Sources</div>
+    <div class="group">${e.src.map(sid => key.sources[sid]).filter(Boolean).map(s =>
+      `<a class="row src" href="${esc(s.u)}" target="_blank" rel="noopener"><div class="grow detail">${esc(s.t)}</div><span class="chev">↗</span></a>`).join('')}</div>`;
+}
+
 async function renderEnding(key, id, backFn, right) {
   const e = key.endings[id];
+  const kind = e.kind || 'group';
   const pages = pagesOf(e);
   setNav('Result', { label: 'Back', fn: backFn }, right);
   await refreshPageSet();
   const have = pages.filter(p => pageSet.has(p)).length;
+  const badge = e.badge && key.badges?.[e.badge];
   view.innerHTML = `
     ${crumbs(key)}
-    <div class="result-kicker">Go to</div>
+    <div class="result-kicker">${kind === 'species' ? 'Species' : kind === 'pending' ? 'Paused' : 'Go to'}</div>
     <div class="result-name">${esc(e.name)}</div>
-    <div class="sub">Pages ${e.pages[0]}–${e.pages[1]}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>
+    ${e.sci ? `<div class="sci-line"><i>${esc(e.sci)}</i></div>` : ''}
+    ${badge ? `<div class="badge-row">${badgeHTML(key, e.badge)}<span class="badge-desc">${esc(badge.desc)}</span></div>` : ''}
+    ${pages.length ? `<div class="sub">${e.pages[0] === e.pages[1] ? `Page ${e.pages[0]}` : `Pages ${e.pages[0]}–${e.pages[1]}`}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>` : ''}
     ${e.danger ? `<div class="danger-box">☠️ ${esc(e.danger)}</div>` : ''}
     ${e.note ? `<div class="help">${esc(e.note)}</div>` : ''}
+    ${kind === 'species' ? speciesHTML(key, id, e) : ''}
+    ${pages.length ? `
+    <div class="section-h">Book pages</div>
     <div class="carousel" id="car">${pages.map(p => pageSet.has(p)
       ? `<button class="slide" data-p="${p}"><img data-p="${p}" alt="Page ${p}"><span class="pn">p. ${p}</span></button>`
       : `<div class="slide missing">Page ${p}<br>not loaded yet</div>`).join('')}
     </div>
     <div class="dots">${have} of ${pages.length} pages loaded · swipe to browse, tap to zoom</div>
-    ${have < pages.length ? `<button class="btn secondary" id="goload">Add book pages</button>` : ''}
-    <div class="warn">The key ends at a group, not a species. Confirm with the book pages, a spore print, and every lookalike before eating anything.</div>
+    ${have < pages.length ? `<button class="btn secondary" id="goload">Add book pages</button>` : ''}` : ''}
+    ${sourcesHTML(key, e)}
+    ${kind === 'pending' ? '' : '<p class="footnote">Study aid only. Confirm with the book and a spore print before eating anything.</p>'}
     <button class="btn" id="newwalk">New identification</button>`;
   view.querySelectorAll('img[data-p]').forEach(async img => { img.src = await pageURL(+img.dataset.p); });
   view.querySelectorAll('.slide[data-p]').forEach(s => s.onclick = () => openViewer(pages, +s.dataset.p));
+  view.querySelectorAll('input[data-c]').forEach(cb => cb.onchange = () => {
+    walk.checks[id][+cb.dataset.c] = cb.checked; saveWalk();
+    const y = window.scrollY; renderEnding(key, id, backFn, right).then(() => window.scrollTo(0, y));
+  });
   $('#newwalk').onclick = () => { walk = { key: walk.key, path: [], at: null }; saveWalk(); render(); };
   $('#restart').onclick = $('#newwalk').onclick;
   const gl = $('#goload'); if (gl) gl.onclick = () => document.querySelector('[data-tab=pages]').click();
@@ -461,8 +525,8 @@ async function renderAbout() {
     <div class="section-h">Safety</div>
     <div class="group"><div class="row"><div class="grow detail">This app is a study aid. A key narrows a mushroom down to a group; it never confirms that one is safe to eat. Confirm every find with the book, a spore print, and every lookalike, and when in doubt, throw it out.</div></div></div>
     <div class="section-h">Source</div>
-    <div class="group"><div class="row"><div class="grow detail">Key adapted from the quick keys in David Arora's <i>All That the Rain Promises and More</i> (Ten Speed Press, 1991). Book page photos are your own and never leave this phone.</div></div></div>
-    <p class="footnote">Mushroom Key · phase 1</p>`;
+    <div class="group"><div class="row"><div class="grow detail">Key adapted from the quick keys in David Arora's <i>All That the Rain Promises and More</i> (Ten Speed Press, 1991). Species characters in the David/Claude key come from <i>California Fungi</i> (MykoWeb), MushroomExpert, and the Bay Area Mycological Society; each species card lists its sources. Book page photos are your own and never leave this phone.</div></div></div>
+    <p class="footnote">Mushroom Key · species key v1</p>`;
 }
 
 /* ---------- Boot ---------- */

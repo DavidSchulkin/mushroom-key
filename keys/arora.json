@@ -17,7 +17,6 @@
       "q": "Pale gills and a volva or cap patches?",
       "detail": "Mature gills white, pinkish, or yellow (not brown or black), AND the young mushroom was wrapped in a veil that left a volva at the stalk base (sack, scaly rings, or collar) and/or flakes or patches on the cap.",
       "help": "Dig the whole base out of the ground; the volva is often buried. Cut the mushroom in half top to bottom. Young buttons can look like puffballs; a cut button showing a cap-and-gills outline inside is a likely Amanita.",
-      "warn": "Death caps grow under Bay Area oaks. When in doubt, treat it as an Amanita.",
       "options": [
         { "text": "Yes, pale gills plus volva and/or cap patches", "next": "end_amanita" },
         { "text": "Not as above", "next": "g_veil" }
@@ -126,7 +125,6 @@
       "q": "Does it have a spore case?",
       "detail": "A round to oval case, solid inside when young and full of spore dust when old, with or without a stalk or rays, growing on the ground or on wood.",
       "help": "Cut it in half top to bottom. A young puffball is uniformly white inside. An outline of a cap and gills inside means an Amanita button, not a puffball.",
-      "warn": "Always slice puffball-like finds in half to rule out deadly Amanita buttons.",
       "options": [
         { "text": "Yes, a spore case", "next": "end_puffballs" },
         { "text": "No spore case, or underground, or on corn", "next": "ng_chant" }

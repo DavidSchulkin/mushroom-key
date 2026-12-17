@@ -1,0 +1,88 @@
+{
+  "group": "Agaricus",
+  "nodes": {
+    "ag_smell": {
+      "q": "Smell the base and scratch it. What happens?",
+      "help": "Crush a bit of the stalk base and cap edge between your fingers, then sniff. Phenol smells like ink, tar, or a hospital. Watch the scratched spot for a minute.",
+      "options": [
+        { "text": "Phenol (inky, medicinal) odor, and/or bright yellow bruising at the stalk base", "next": "ag_phenol" },
+        { "text": "Sweet almond or anise odor; may yellow slowly", "next": "ag_almond" },
+        { "text": "Cut flesh turns reddish, pinkish-orange, or reddish-brown", "next": "ag_red" },
+        { "text": "Nothing distinctive: mild odor, no staining", "next": "ag_mild" }
+      ]
+    },
+    "ag_phenol": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "White cap with a pale brown center; stains yellow fast", "detail": "Very common in parks, lawns, and woods.", "next": "sp:Agaricus_xanthodermus" },
+        { "text": "White margin shading to a gray-brown center; faint odor; slow pale yellowing; ring with a thick rim", "next": "sp:Agaricus_californicus" },
+        { "text": "Large; fine gray-brown scales; flesh slowly turns wine-colored", "detail": "Under conifers, early to mid-winter.", "next": "sp:Agaricus_deardorffensis" },
+        { "text": "Large; flat lilac-brown scales; thick felt-like ring; bulbous base", "next": "sp:Agaricus_hondensis" }
+      ]
+    },
+    "ag_almond": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Large cap with yellow-brown to brown scales", "detail": "Often along the coast in summer and fall.", "next": "sp:Agaricus_augustus" },
+        { "text": "Cream cap, smooth to cracking, in grass", "detail": "Arcs and rings in fields and pastures.", "next": "sp:Agaricus_fissuratus" },
+        { "text": "Stocky white to cream cap bruising tawny, under oaks", "next": "sp:Agaricus_moronii" }
+      ]
+    },
+    "ag_red": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Short, stocky, white; briny odor; in grass or sandy soil", "next": "sp:Agaricus_bernardii" },
+        { "text": "Modest size, brownish fibrous-scaly cap, in the woods", "next": "sp:Agaricus_arorae" },
+        { "text": "Very large, brown, under Monterey cypress", "next": "sp:Agaricus_lilaceps" }
+      ]
+    },
+    "ag_mild": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "White cap, short stalk tapering to a point, fragile ring; in grass", "next": "sp:Agaricus_campestris" },
+        { "text": "Stout, white, often dirty and half-buried; sheathing double ring", "detail": "Roadsides, paths, packed soil.", "next": "sp:Agaricus_bitorquis" },
+        { "text": "Small brown scaly cap, slight ring, on disturbed ground", "next": "sp:Agaricus_incultorum" }
+      ]
+    }
+  },
+  "species": {
+    "Agaricus_xanthodermus": { "name": "Yellow stainer", "badge": "toxic",
+      "features": ["White cap with a pale brown center, 5–17 cm", "Cap edge and stalk base bruise yellow quickly", "Phenol (inky) odor, stronger when cooked", "Free gills, pale to pink to blackish-brown; chocolate-brown spore print", "Parks, gardens, grass, and woods; most of the year, peak early fall to mid-winter"],
+      "note": "One of California's most common Agaricus. Causes stomach upset for most people." },
+    "Agaricus_californicus": { "name": "California agaricus", "badge": "toxic",
+      "features": ["Cap 4–11 cm, white at the margin shading to a gray-brown center", "Faint phenol odor; bruises pale yellow slowly", "Gills pallid, then bright pink, then blackish-brown", "Ring with a distinctive thickened rim", "Lawns, gardens, and under trees"],
+      "lookalikes": [{ "ref": "Agaricus_xanthodermus", "tell": "Bigger, stronger phenol odor, yellows faster." }] },
+    "Agaricus_deardorffensis": { "name": "Flat-top agaricus", "badge": "toxic",
+      "features": ["Cap 7–19 cm, white with fine gray-brown scales concentrated at the center", "Flesh slowly turns wine-colored when cut", "Phenol odor", "Gills whitish, then pink, then blackish-brown", "Disturbed ground under conifers, early to mid-winter"],
+      "lookalikes": [{ "ref": "Agaricus_augustus", "tell": "Tawny-brown scales and an almond odor." }] },
+    "Agaricus_hondensis": { "badge": "toxic",
+      "features": ["Cap 7–14 cm, white to gray-brown center with flat pinkish- to lilac-brown scales", "Faint phenol odor", "Thick felt-like ring", "Bulbous stalk base", "Mixed woods, late fall to early spring"] },
+    "Agaricus_augustus": { "name": "The prince", "badge": "edible",
+      "features": ["Large cap, 6–32 cm, with yellow-brown to brown scales", "Sweet almond or anise odor", "Free gills, pale then blackish-brown; chocolate-brown spore print", "Stalk smooth above the ring, scaly below", "Warm months, especially late summer; common along the coast after fog"],
+      "lookalikes": [{ "ref": "Agaricus_deardorffensis", "tell": "Gray-brown scales, phenol odor, flesh turns wine-colored." }] },
+    "Agaricus_fissuratus": { "name": "Horse mushroom", "badge": "edible",
+      "features": ["Cap 6–21 cm, cream, smooth to cracked in dry weather", "Sweet odor when fresh; yellows slowly", "Free gills, pale then blackish-brown", "Arcs and rings in grassy areas"],
+      "lookalikes": [{ "ref": "Agaricus_xanthodermus", "tell": "Phenol odor and fast yellow bruising." }],
+      "note": "Long called Agaricus arvensis in California." },
+    "Agaricus_moronii": { "badge": "edible",
+      "features": ["Cap 6–12 cm, white to cream, bruising tawny-brown", "Anise odor; bruises slowly but persistently yellow", "Stocky with a bulbous base", "Under oaks at low elevations (fall) or montane conifers (spring)"],
+      "lookalikes": [{ "ref": "Agaricus_xanthodermus", "tell": "Phenol odor; yellowing fades within minutes." }] },
+    "Agaricus_bernardii": { "badge": "edible",
+      "features": ["Short, stocky white cap, 7–16 cm, often with warts or cottony scales", "Flesh turns reddish-orange when cut", "Briny odor", "Sheathing veil forming a ring", "Grass and sandy soils, often near the coast"],
+      "lookalikes": [{ "ref": "Agaricus_bitorquis", "tell": "No briny odor; flesh doesn't redden." }] },
+    "Agaricus_arorae": { "badge": "inedible",
+      "features": ["Cap 3–8 cm, hazel- to medium-brown fibrils over a cream background", "Flesh reddens when cut", "Mixed woods, usually with hardwoods, early in the season"],
+      "note": "Edibility unknown." },
+    "Agaricus_lilaceps": { "name": "Cypress agaricus", "badge": "edible",
+      "features": ["Very large cap, 8–20 cm, light to chestnut-brown with fibrous scales", "Gills bruise reddish-brown slowly", "Thick stalk 3–5 cm, base discoloring reddish-brown", "Under Monterey cypress, mid to late winter"],
+      "note": "Uncommon; more frequent around Monterey Bay." },
+    "Agaricus_campestris": { "name": "Meadow mushroom", "badge": "edible",
+      "features": ["White cap, 5–10 cm", "Free pink gills becoming blackish-brown", "Short stalk tapering to a point; thin fragile ring", "No odor and no staining", "Grass, late summer (watered) to early fall"],
+      "lookalikes": [{ "ref": "Agaricus_xanthodermus", "tell": "Phenol odor and yellow bruising." }, { "ref": "Agaricus_californicus", "tell": "Faint phenol odor, slow yellowing." }] },
+    "Agaricus_bitorquis": { "name": "Torq", "badge": "edible",
+      "features": ["Stout white cap, 5–15 cm, often dirty and barely emerging from the soil", "Firm white flesh that doesn't change color", "Sheathing double ring", "Disturbed, packed soil: roadsides, paths, vacant lots"],
+      "lookalikes": [{ "ref": "Agaricus_bernardii", "tell": "Briny odor; flesh turns pink to reddish." }] },
+    "Agaricus_incultorum": { "badge": "edible",
+      "features": ["Cap 2.5–6 cm, brown to gray-brown with flat scales, shaggy near the margin", "Gills dingy pink becoming blackish-brown", "Inconspicuous ring", "Disturbed ground: paths, sparse grass, vacant lots; early fall to mid-winter"] }
+  }
+}

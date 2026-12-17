@@ -1,0 +1,5728 @@
+{
+ "id": "dc",
+ "title": "David/Claude key",
+ "subtitle": "Arora's quick key carried down to species for Northern California",
+ "start": "root",
+ "badges": {
+  "target": {
+   "label": "Target edible",
+   "desc": "One of the species you harvest."
+  },
+  "edible": {
+   "label": "Edible",
+   "desc": "Rated edible by the sources below."
+  },
+  "caution": {
+   "label": "Experts only",
+   "desc": "Edible per the sources, but easy to confuse with something dangerous."
+  },
+  "inedible": {
+   "label": "Not edible",
+   "desc": "Bitter, tough, unknown, or not recommended."
+  },
+  "toxic": {
+   "label": "Toxic",
+   "desc": "Causes poisoning."
+  },
+  "deadly": {
+   "label": "Deadly",
+   "desc": "Can kill."
+  }
+ },
+ "nodes": {
+  "ag_smell": {
+   "q": "Smell the base and scratch it. What happens?",
+   "help": "Crush a bit of the stalk base and cap edge between your fingers, then sniff. Phenol smells like ink, tar, or a hospital. Watch the scratched spot for a minute.",
+   "options": [
+    {
+     "text": "Phenol (inky, medicinal) odor, and/or bright yellow bruising at the stalk base",
+     "next": "ag_phenol"
+    },
+    {
+     "text": "Sweet almond or anise odor; may yellow slowly",
+     "next": "ag_almond"
+    },
+    {
+     "text": "Cut flesh turns reddish, pinkish-orange, or reddish-brown",
+     "next": "ag_red"
+    },
+    {
+     "text": "Nothing distinctive: mild odor, no staining",
+     "next": "ag_mild"
+    }
+   ]
+  },
+  "ag_phenol": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "White cap with a pale brown center; stains yellow fast",
+     "detail": "Very common in parks, lawns, and woods.",
+     "next": "sp_Agaricus_xanthodermus"
+    },
+    {
+     "text": "White margin shading to a gray-brown center; faint odor; slow pale yellowing; ring with a thick rim",
+     "next": "sp_Agaricus_californicus"
+    },
+    {
+     "text": "Large; fine gray-brown scales; flesh slowly turns wine-colored",
+     "detail": "Under conifers, early to mid-winter.",
+     "next": "sp_Agaricus_deardorffensis"
+    },
+    {
+     "text": "Large; flat lilac-brown scales; thick felt-like ring; bulbous base",
+     "next": "sp_Agaricus_hondensis"
+    }
+   ]
+  },
+  "ag_almond": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Large cap with yellow-brown to brown scales",
+     "detail": "Often along the coast in summer and fall.",
+     "next": "sp_Agaricus_augustus"
+    },
+    {
+     "text": "Cream cap, smooth to cracking, in grass",
+     "detail": "Arcs and rings in fields and pastures.",
+     "next": "sp_Agaricus_fissuratus"
+    },
+    {
+     "text": "Stocky white to cream cap bruising tawny, under oaks",
+     "next": "sp_Agaricus_moronii"
+    }
+   ]
+  },
+  "ag_red": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Short, stocky, white; briny odor; in grass or sandy soil",
+     "next": "sp_Agaricus_bernardii"
+    },
+    {
+     "text": "Modest size, brownish fibrous-scaly cap, in the woods",
+     "next": "sp_Agaricus_arorae"
+    },
+    {
+     "text": "Very large, brown, under Monterey cypress",
+     "next": "sp_Agaricus_lilaceps"
+    }
+   ]
+  },
+  "ag_mild": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "White cap, short stalk tapering to a point, fragile ring; in grass",
+     "next": "sp_Agaricus_campestris"
+    },
+    {
+     "text": "Stout, white, often dirty and half-buried; sheathing double ring",
+     "detail": "Roadsides, paths, packed soil.",
+     "next": "sp_Agaricus_bitorquis"
+    },
+    {
+     "text": "Small brown scaly cap, slight ring, on disturbed ground",
+     "next": "sp_Agaricus_incultorum"
+    }
+   ]
+  },
+  "am_ring": {
+   "q": "Is there a ring on the stalk?",
+   "help": "Look for a skirt or band on the upper stalk. On older specimens it can collapse against the stalk or wash off; check a younger one.",
+   "options": [
+    {
+     "text": "Yes, a ring or skirt",
+     "next": "am_ringcap"
+    },
+    {
+     "text": "No ring",
+     "detail": "Cap margin usually grooved (striate).",
+     "next": "am_noring"
+    }
+   ]
+  },
+  "am_ringcap": {
+   "q": "What does the cap look like?",
+   "options": [
+    {
+     "text": "Red to orange with white or yellowish warts",
+     "detail": "Large; volva of 2–3 concentric rings at a bulbous base. Under pine.",
+     "next": "sp_Amanita_muscaria"
+    },
+    {
+     "text": "Smooth olive, yellowish-green, or yellowish-brown",
+     "detail": "Margin usually not grooved; thin white sack at the base. Under oak, fall.",
+     "next": "sp_Amanita_phalloides"
+    },
+    {
+     "text": "Smooth white to cream",
+     "detail": "Not grooved; fragile ring; thin white sack. Under coast live oak, late winter to spring.",
+     "next": "sp_Amanita_ocreata"
+    },
+    {
+     "text": "Orange-brown with a thick white patch; grooved margin",
+     "detail": "Large; hollow stalk; thick white cup.",
+     "next": "sp_Amanita_calyptroderma"
+    },
+    {
+     "text": "Buff-yellow to brown with pointed white warts; grooved margin",
+     "detail": "Under pine, midwinter to spring.",
+     "next": "sp_Amanita_pantherina"
+    },
+    {
+     "text": "Yellow cap with white warts",
+     "next": "sp_Amanita_gemmata"
+    },
+    {
+     "text": "Brown with yellowish warts; ring with a yellow edge",
+     "next": "sp_Amanita_augusta"
+    },
+    {
+     "text": "Pale, unevenly pinkish-buff with white to pinkish warts",
+     "detail": "Scaly or collar-like volva. Under oak, late winter to spring.",
+     "next": "sp_Amanita_novinupta"
+    }
+   ]
+  },
+  "am_noring": {
+   "q": "What does the cap look like?",
+   "options": [
+    {
+     "text": "Pinkish-buff to orange-buff with a cottony white patch",
+     "detail": "Spring, under coast live oak.",
+     "next": "sp_Amanita_velosa"
+    },
+    {
+     "text": "Gray to brown (a grisette)",
+     "next": "am_grisette"
+    },
+    {
+     "text": "Gray to white cap, free gills turning salmon-pink; white sack at the base",
+     "detail": "Salmon-pink spore print. Compost, lawns, fields, and chip beds.",
+     "next": "sp_Volvopluteus_gloiocephalus"
+    }
+   ]
+  },
+  "am_grisette": {
+   "q": "What is the volva like?",
+   "help": "Dig out the base carefully; the volva type is what separates the grisettes.",
+   "options": [
+    {
+     "text": "Thick white sack; large dark-brown, deeply grooved cap",
+     "next": "sp_Amanita_pachycolea"
+    },
+    {
+     "text": "Thin white sack flaring gradually; smaller grayish cap",
+     "next": "sp_Amanita_vaginata"
+    },
+    {
+     "text": "Sack fused to the stalk except for a flaring rim",
+     "detail": "Volva bruises reddish-brown.",
+     "next": "sp_Amanita_constricta"
+    },
+    {
+     "text": "Volva crumbling into gray-edged patches and a short collar",
+     "detail": "Stalk zoned with gray fibrils.",
+     "next": "sp_Amanita_protecta"
+    }
+   ]
+  },
+  "root": {
+   "q": "Does it have gills?",
+   "help": "Gills are thin radiating blades on the underside of the cap. Ridges, pores, spines, or a smooth surface count as no gills. Blunt, shallow, forked ridges (chanterelles) count as primitive gills: answer Yes.",
+   "options": [
+    {
+     "text": "Yes, gills under the cap",
+     "next": "g_amanita"
+    },
+    {
+     "text": "No gills",
+     "next": "ng_start"
+    }
+   ]
+  },
+  "g_amanita": {
+   "q": "Pale gills and a volva or cap patches?",
+   "detail": "Mature gills white, pinkish, or yellow (not brown or black), AND the young mushroom was wrapped in a veil that left a volva at the stalk base (sack, scaly rings, or collar) and/or flakes or patches on the cap.",
+   "help": "Dig the whole base out of the ground; the volva is often buried. Scaly rings or a collar at the base also count as a volva.",
+   "options": [
+    {
+     "text": "Yes, pale gills plus volva and/or cap patches",
+     "next": "am_ring"
+    },
+    {
+     "text": "Not as above",
+     "next": "g_veil"
+    }
+   ]
+  },
+  "g_veil": {
+   "q": "Do the young gills have a veil that forms a ring?",
+   "help": "Look at a young specimen if you can. A ring is a skirt or band left on the stalk. Check older ones for a ring zone or torn veil remnants on the cap edge.",
+   "options": [
+    {
+     "text": "No ring",
+     "detail": "No veil over the young gills, or only a thin veil that soon disappears without forming a ring.",
+     "next": "g_brittle"
+    },
+    {
+     "text": "Ring on the stalk",
+     "detail": "The young gills are covered by a veil that usually forms a ring on the stalk.",
+     "next": "g_ring_spores"
+    }
+   ]
+  },
+  "g_brittle": {
+   "q": "Does the stalk snap like chalk?",
+   "help": "Break the stalk. Chalk-like means a clean, crumbly break with no fibers. A stalk that bends before it breaks is fibrous.",
+   "options": [
+    {
+     "text": "Snaps cleanly like chalk",
+     "detail": "Brittle; may exude milk or juice when cut.",
+     "next": "mc_latex"
+    },
+    {
+     "text": "Fibrous break",
+     "detail": "Shows at least some fibers when broken, or bends instead of snapping.",
+     "next": "g_spores_noring"
+    }
+   ]
+  },
+  "g_gilltype": {
+   "q": "Are the gills primitive or bladelike?",
+   "help": "Primitive gills are thick, blunt ridges that fork or are linked by cross-veins. Bladelike gills are thin with a sharp edge, like knife blades.",
+   "options": [
+    {
+     "text": "Primitive, running down the stalk",
+     "detail": "Fairly thick, blunt, usually forked or cross-veined, and running down the stalk.",
+     "next": "ch_gate"
+    },
+    {
+     "text": "Thin-edged and bladelike",
+     "detail": "May or may not run down the stalk.",
+     "next": "ln_start"
+    }
+   ]
+  },
+  "g_gilltype_np": {
+   "q": "Are the gills primitive or bladelike?",
+   "help": "Primitive gills are thick, blunt ridges that fork or are linked by cross-veins. Bladelike gills are thin with a sharp edge, like knife blades.",
+   "options": [
+    {
+     "text": "Primitive, running down the stalk",
+     "detail": "Fairly thick, blunt, usually forked or cross-veined, and running down the stalk.",
+     "next": "ch_gate"
+    },
+    {
+     "text": "Thin-edged and bladelike",
+     "next": "end_pending"
+    }
+   ],
+   "detail": "No spore print yet: you can go on if the gills are primitive. Bladelike gills need the print."
+  },
+  "g_spores_noring": {
+   "q": "What color is the spore print?",
+   "help": "Set the cap gills-down on a carrier with a white and a black insert, cover it, and wait a few hours or overnight.",
+   "options": [
+    {
+     "text": "Light: white, pinkish, yellowish, or lilac",
+     "detail": "Mature gills usually pale or brightly colored.",
+     "next": "g_gilltype"
+    },
+    {
+     "text": "Dark: rusty-orange, cinnamon, brown, or black",
+     "detail": "Mature gills usually brightly colored or brown to black.",
+     "next": "dk_color"
+    },
+    {
+     "text": "I haven't made a spore print yet",
+     "next": "g_gilltype_np"
+    }
+   ]
+  },
+  "g_ring_spores": {
+   "q": "Chocolate-brown spores and free gills?",
+   "help": "Free gills stop short of the stalk instead of attaching to it. A spore print settles the color.",
+   "options": [
+    {
+     "text": "Yes, chocolate-brown and free",
+     "detail": "Spores chocolate-brown; mature gills deep chocolate-brown (white or pink when young) and free from the stalk.",
+     "next": "ag_smell"
+    },
+    {
+     "text": "Different colors, or gills attached",
+     "next": "g_ring_color"
+    }
+   ]
+  },
+  "g_ring_color": {
+   "q": "What color is the spore print?",
+   "help": "Set the cap gills-down on a carrier with a white and a black insert, cover it, and wait a few hours or overnight.",
+   "options": [
+    {
+     "text": "White (or in one case greenish)",
+     "detail": "Mature gills white, yellow, or greenish.",
+     "next": "lr_start"
+    },
+    {
+     "text": "Rusty-orange to brown or black",
+     "next": "dk_color"
+    },
+    {
+     "text": "I haven't made a spore print yet",
+     "next": "end_pending"
+    }
+   ]
+  },
+  "ch_gate": {
+   "q": "Where is it growing, and what's underneath?",
+   "detail": "Look at where it grows and at the underside.",
+   "help": "Chanterelles grow from soil or moss and have blunt, shallow ridges, often forked and cross-veined. Jack-o'-lanterns grow in clusters from stumps or buried roots and have true, thin gills. False chanterelles grow on wood chips and debris and have thin, crowded gills that fork repeatedly.",
+   "options": [
+    {
+     "text": "Clustered at a stump or from buried roots, with thin true gills",
+     "detail": "Dull orange to orange-brown, often with olive tones.",
+     "next": "end_omphalotus"
+    },
+    {
+     "text": "On wood chips or woody debris, with thin, crowded, repeatedly forked bright orange gills",
+     "next": "end_hygrophoropsis"
+    },
+    {
+     "text": "On soil or moss, with blunt, shallow ridges and firm flesh",
+     "detail": "Or a nearly smooth underside.",
+     "next": "ch_shape"
+    }
+   ]
+  },
+  "ng_start": {
+   "q": "Is the underside a layer of pores?",
+   "help": "Pores are the mouths of tightly packed tubes, like a sponge. A hand lens sometimes helps.",
+   "options": [
+    {
+     "text": "Yes, a layer of pores",
+     "next": "ng_pores"
+    },
+    {
+     "text": "No tubes or pores",
+     "next": "ng_spines"
+    }
+   ]
+  },
+  "ng_pores": {
+   "q": "Fleshy and centered, or tough and shelf-like?",
+   "options": [
+    {
+     "text": "Fleshy cap, central stalk, soft spongy pores",
+     "next": "bo_start"
+    },
+    {
+     "text": "Tough, woody, or shelf-like",
+     "detail": "Tough or woody, or growing like a shelf or bracket on wood, or on the ground with an off-center stalk and a tough tube layer.",
+     "next": "pp_start"
+    }
+   ]
+  },
+  "ng_spines": {
+   "q": "Does it have downward-pointing spines?",
+   "help": "Spines or teeth hang down like little icicles, with or without a distinct cap and stalk.",
+   "options": [
+    {
+     "text": "Yes, spines or teeth",
+     "next": "th_start"
+    },
+    {
+     "text": "No spines",
+     "next": "ng_morel"
+    }
+   ]
+  },
+  "th_start": {
+   "q": "What kind of tooth fungus is it?",
+   "options": [
+    {
+     "text": "On the ground, with a cap and stalk; soft cream to orange spines under the cap; brittle flesh",
+     "next": "th_hydnum"
+    },
+    {
+     "text": "On wood: a white to cream mass of hanging spines, no cap",
+     "next": "th_hericium"
+    },
+    {
+     "text": "Large cap with coarse dark brown to blackish upturned scales; brown spines",
+     "next": "sp_Sarcodon_imbricatus"
+    },
+    {
+     "text": "White cap oozing red droplets (dark brown and knobby when old); tough flesh",
+     "next": "sp_Hydnellum_peckii"
+    },
+    {
+     "text": "Translucent, rubbery, jellylike tongue with gray spines; on conifer wood",
+     "next": "sp_Pseudohydnum_gelatinosum"
+    },
+    {
+     "text": "Something else",
+     "detail": "Tough, corky, or leathery flesh, or a crust on wood.",
+     "next": "end_teeth"
+    }
+   ]
+  },
+  "th_hydnum": {
+   "q": "How big is the cap, and does it have a navel?",
+   "help": "Look straight down on the cap. Hydnum oregonense usually has a small dent or navel in the center.",
+   "options": [
+    {
+     "text": "Small cap (about 2.5–5 cm) with a dent or navel in the center; slender stalk",
+     "next": "end_hydnum_oreg"
+    },
+    {
+     "text": "Larger cap (up to 12 cm), no central navel; stout stalk",
+     "next": "end_hydnum_rep"
+    }
+   ]
+  },
+  "th_hericium": {
+   "q": "Branched or one clump?",
+   "options": [
+    {
+     "text": "One unbranched clump with long spines (up to 5–6 cm), on hardwood",
+     "next": "end_hericium_erin"
+    },
+    {
+     "text": "Branched, with dense clusters of short spines (0.5–1 cm), on a conifer stump or log",
+     "next": "end_hericium_abiet"
+    },
+    {
+     "text": "Loosely branched, short spines along the branches, on hardwood",
+     "next": "end_teeth"
+    }
+   ]
+  },
+  "ng_morel": {
+   "q": "Brainlike, saddle, thimble, or honeycomb cap?",
+   "detail": "Cap brainlike, saddle-shaped, thimble-like, or honeycombed with pits and ridges, and no sack at the stalk base.",
+   "options": [
+    {
+     "text": "Yes, and no sack at the base",
+     "next": "mo_cut"
+    },
+    {
+     "text": "Different shape, no stalk, or a sack at the base",
+     "next": "ng_club"
+    }
+   ]
+  },
+  "mo_cut": {
+   "q": "Slice it lengthwise. What's inside?",
+   "help": "Cut from the cap tip straight down through the stalk base.",
+   "options": [
+    {
+     "text": "Pitted honeycomb cap attached to the stalk, hollow from cap tip to stalk base",
+     "next": "mo_true"
+    },
+    {
+     "text": "Anything else",
+     "detail": "Cap brainlike, wavy, or saddle-shaped without pits; cap hanging free from the stalk like a skirt; or stalk solid, stuffed, or chambered inside.",
+     "next": "mo_false"
+    }
+   ]
+  },
+  "ng_club": {
+   "q": "Club-shaped or coral-like?",
+   "detail": "Upright and club-shaped (unbranched) or coral-like (branched), with smooth to slightly wrinkled surfaces and no well-defined cap.",
+   "options": [
+    {
+     "text": "Yes, club or coral",
+     "next": "cr_start"
+    },
+    {
+     "text": "Neither",
+     "next": "ng_sporecase"
+    }
+   ]
+  },
+  "ng_sporecase": {
+   "q": "Does it have a spore case?",
+   "detail": "A round to oval case, solid inside when young and full of spore dust when old, with or without a stalk or rays, growing on the ground or on wood.",
+   "options": [
+    {
+     "text": "Yes, a spore case",
+     "next": "ng_slice"
+    },
+    {
+     "text": "No spore case, or underground, or on corn",
+     "next": "ng_chant"
+    }
+   ]
+  },
+  "ng_slice": {
+   "q": "Slice it in half. What's inside?",
+   "detail": "Cut from top to bottom through the middle.",
+   "options": [
+    {
+     "text": "The outline of a cap, gills, and stalk",
+     "next": "am_ring"
+    },
+    {
+     "text": "Uniform inside, with no outline of a cap or gills",
+     "next": "pf_start"
+    }
+   ]
+  },
+  "ng_chant": {
+   "q": "Cap and stalk with a wrinkled or veined underside?",
+   "detail": "Cap and stalk not jellylike, growing on the ground, with a wrinkled or veined underside (or in one case a trumpet-shaped cap with a smooth underside).",
+   "options": [
+    {
+     "text": "Yes",
+     "next": "ch_shape"
+    },
+    {
+     "text": "Not as above",
+     "next": "ot_start"
+    }
+   ]
+  },
+  "ch_shape": {
+   "q": "Which looks like yours?",
+   "help": "Check the color of the whole mushroom, and look into the top of the cap for a hollow center.",
+   "options": [
+    {
+     "text": "Yellow to orange, fleshy, with a solid stalk",
+     "next": "ch_gold"
+    },
+    {
+     "text": "Whitish to cream all over, bruising yellow-brown",
+     "next": "end_subalbidus"
+    },
+    {
+     "text": "Small dark gray to black funnel, with a smooth to slightly wrinkled gray underside",
+     "next": "end_black_trumpet"
+    },
+    {
+     "text": "Small brown trumpet with a hollow center; buff ridges; slender buff stalk, grooved or hollow",
+     "next": "end_yellowfoot"
+    },
+    {
+     "text": "Orange vase with a scaly cap and a hollow center that runs down into the stalk",
+     "next": "end_turbinellus"
+    },
+    {
+     "text": "Clustered club- to vase-shaped caps with a lilac to purplish wrinkled underside",
+     "detail": "Under conifers.",
+     "next": "sp_Gomphus_clavatus"
+    },
+    {
+     "text": "Dense clusters of blue-black to purplish fan-shaped caps",
+     "detail": "Northwest corner of the state, spruce and fir.",
+     "next": "sp_Polyozellus_multiplex"
+    },
+    {
+     "text": "None of these",
+     "next": "end_chanterelles"
+    }
+   ]
+  },
+  "ch_gold": {
+   "q": "What tree is it under, and how does the cap look?",
+   "help": "Chanterelles live in partnership with trees, so the nearest trees are a strong clue. Look at young caps for a pinkish frosting.",
+   "options": [
+    {
+     "text": "Under oak (mainly coast live oak); evenly yellow, chunky, often large",
+     "next": "end_californicus"
+    },
+    {
+     "text": "Under conifers; yellow-orange to salmon cap that grays with age; paler ridges, often pink-tinged",
+     "detail": "Sitka spruce, Douglas-fir, or hemlock, from Marin County north.",
+     "next": "end_formosus"
+    },
+    {
+     "text": "Under conifers; young caps with a pinkish-buff frosting; bright peachy-orange ridges",
+     "next": "end_roseocanus"
+    },
+    {
+     "text": "Can't tell",
+     "next": "end_cantharellus"
+    }
+   ]
+  },
+  "bo_start": {
+   "q": "Which fits best?",
+   "help": "Press the pores with a thumb and wait a minute to see if they turn blue. Cut the stalk lengthwise too.",
+   "options": [
+    {
+     "text": "Red to orange-red pores",
+     "next": "bo_red"
+    },
+    {
+     "text": "Stalk covered in small dark scabers (rough black dots)",
+     "next": "bo_leccinum"
+    },
+    {
+     "text": "Slimy or sticky cap; often a ring or dotted glands on the stalk",
+     "detail": "The slippery jacks (Suillus), mostly with pines or Douglas-fir.",
+     "next": "bo_suillus"
+    },
+    {
+     "text": "Whitish to yellow pores that don't bruise blue; white net on the upper stalk",
+     "next": "bo_king"
+    },
+    {
+     "text": "Yellow pores that bruise blue, or a red stalk",
+     "next": "bo_blue"
+    },
+    {
+     "text": "None of these",
+     "next": "end_boletes"
+    }
+   ]
+  },
+  "bo_red": {
+   "q": "What is the stalk like?",
+   "options": [
+    {
+     "text": "Massive, abruptly bulbous base; pale gray to olive-buff cap",
+     "detail": "Under oaks, especially coast live oak.",
+     "next": "sp_Rubroboletus_eastwoodiae"
+    },
+    {
+     "text": "Club-shaped, gradually narrowing; coarse red net",
+     "detail": "Mixed coastal forest north of San Francisco.",
+     "next": "sp_Rubroboletus_pulcherrimus"
+    }
+   ]
+  },
+  "bo_leccinum": {
+   "q": "What tree is it under?",
+   "options": [
+    {
+     "text": "Madrone or manzanita; red to reddish-brown sticky cap",
+     "next": "sp_Leccinum_manzanitae"
+    },
+    {
+     "text": "Birch (planted, in town); tan to olive-brown cap",
+     "next": "sp_Leccinum_scabrum"
+    }
+   ]
+  },
+  "bo_suillus": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Cap white, then olive-gray, then rusty-brown; milky droplets on young pores; glandular dots on stalk",
+     "detail": "Under Monterey pine; pungent odor.",
+     "next": "sp_Suillus_pungens"
+    },
+    {
+     "text": "Dark brown to vinaceous-brown slimy cap; short white stalk without glands",
+     "detail": "Under pines.",
+     "next": "sp_Suillus_brevipes"
+    },
+    {
+     "text": "Dry, fibrous-scaly reddish-brown cap; stalk base blues when cut",
+     "detail": "Under Douglas-fir.",
+     "next": "sp_Suillus_lakei"
+    },
+    {
+     "text": "Sticky tawny cap streaked with peach fibrils; stalk base blues",
+     "detail": "Under Douglas-fir.",
+     "next": "sp_Suillus_caerulescens"
+    },
+    {
+     "text": "Pale yellow to buff cap with grayish scales; slowly bruises blue",
+     "detail": "Usually with beach (shore) pine on the coast north of San Francisco.",
+     "next": "sp_Suillus_tomentosus"
+    },
+    {
+     "text": "Small, drab buff to olive-gray cap, often streaked rusty; sticky brownish ring",
+     "detail": "With beach pine.",
+     "next": "sp_Suillus_umbonatus"
+    }
+   ]
+  },
+  "bo_king": {
+   "q": "Where is it, and what's the cap like?",
+   "options": [
+    {
+     "text": "Under pine (Bishop, Monterey); brown to reddish-brown cap; club-shaped stalk",
+     "next": "sp_Boletus_edulis"
+    },
+    {
+     "text": "Mixed hardwood/conifer woods; cap with a whitish bloom when young, then dark brown",
+     "next": "sp_Boletus_regineus"
+    }
+   ]
+  },
+  "bo_blue": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Cream to yellow-brown cap with rusty tints; yellow netted stalk; pores blue fast",
+     "detail": "Under oaks and tanoak.",
+     "next": "sp_Butyriboletus_persolidus"
+    },
+    {
+     "text": "Buff, suede-like cap; stalk yellow above, red below, no net",
+     "detail": "Tastes bitter.",
+     "next": "sp_Caloboletus_rubripes"
+    },
+    {
+     "text": "Dark brown to blackish velvety cap; reddish stalk",
+     "detail": "Under Douglas-fir and redwood.",
+     "next": "sp_Xerocomellus_atropurpureus"
+    },
+    {
+     "text": "Maroon, shaggy cap; on mossy conifer logs or stumps",
+     "detail": "Pores don't blue. Mendocino County north.",
+     "next": "sp_Aureoboletus_mirabilis"
+    }
+   ]
+  },
+  "ln_start": {
+   "q": "Where and how is it growing?",
+   "options": [
+    {
+     "text": "On wood: logs, stumps, trunks, or buried wood",
+     "next": "ln_wood"
+    },
+    {
+     "text": "Thick, waxy, well-spaced gills; bright or slimy cap",
+     "next": "ln_waxy"
+    },
+    {
+     "text": "Purple to lilac gills",
+     "next": "ln_purple"
+    },
+    {
+     "text": "In lawns, pastures, or disturbed ground",
+     "next": "ln_grass"
+    },
+    {
+     "text": "On the ground in the woods",
+     "next": "ln_ground"
+    }
+   ]
+  },
+  "ln_wood": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Fan-shaped white to gray-brown shelves, short side stalk or none",
+     "detail": "Gills run down to the stalk.",
+     "next": "sp_Pleurotus_ostreatus"
+    },
+    {
+     "text": "Small sticky orange-brown cap, dark velvety stalk; clustered",
+     "detail": "On hardwood stumps or dying bush lupine.",
+     "next": "sp_Flammulina_velutipes"
+    },
+    {
+     "text": "Brown cap, free white gills turning pink",
+     "detail": "Pink spore print.",
+     "next": "sp_Pluteus_cervinus"
+    },
+    {
+     "text": "Yellow cap and stalk covered in purple-red fibers; yellow gills",
+     "detail": "On conifer wood.",
+     "next": "sp_Tricholomopsis_rutilans"
+    },
+    {
+     "text": "Large, tough, with ragged-edged gills; at conifer stumps",
+     "detail": "Mostly in the Sierra in summer.",
+     "next": "sp_Neolentinus_ponderosus"
+    },
+    {
+     "text": "Orange clusters at the base of hardwoods, with olive tones",
+     "next": "end_omphalotus"
+    },
+    {
+     "text": "None of these",
+     "next": "end_light_noring"
+    }
+   ]
+  },
+  "ln_waxy": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Pointed conic cap, red to yellow; everything bruises black",
+     "next": "sp_Hygrocybe_conica"
+    },
+    {
+     "text": "Large scarlet to orange shiny cap",
+     "detail": "Under redwood and hardwoods in winter.",
+     "next": "sp_Hygrocybe_punicea"
+    },
+    {
+     "text": "Slimy green cap and stalk (fading to pink, yellow, or orange)",
+     "next": "sp_Gliophorus_psittacinus"
+    },
+    {
+     "text": "Slimy white cap and slimy white stalk",
+     "next": "sp_Hygrophorus_eburneus"
+    },
+    {
+     "text": "Stocky white cap, dry stalk, half-buried; mountain conifers in spring",
+     "next": "sp_Hygrophorus_subalpinus"
+    },
+    {
+     "text": "None of these",
+     "next": "end_light_noring"
+    }
+   ]
+  },
+  "ln_purple": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Smooth violet cap fading tan; close lilac gills; lilac fuzz at the base",
+     "detail": "Pinkish-buff spore print. Parks and woods, often in rings.",
+     "next": "sp_Clitocybe_nuda"
+    },
+    {
+     "text": "Fibrous to scaly dark purple cap; thick, widely spaced bright purple gills",
+     "detail": "White spore print. Mostly under pine.",
+     "next": "sp_Laccaria_a-o"
+    }
+   ]
+  },
+  "ln_grass": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Small tan cap with a broad bump; well-spaced gills; tough, wiry stalk; in rings",
+     "next": "sp_Marasmius_oreades"
+    },
+    {
+     "text": "Dense clumps of gray-brown caps on hard-packed ground",
+     "next": "sp_Lyophyllum_decastes"
+    },
+    {
+     "text": "Free white gills, smooth white cap, ring on the stalk",
+     "next": "sp_Leucocoprinus_leucothites"
+    },
+    {
+     "text": "None of these",
+     "next": "end_light_noring"
+    }
+   ]
+  },
+  "ln_ground": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Yellow sticky cap, notched yellow gills, pale yellow stalk",
+     "detail": "Sandy soil under coastal pines.",
+     "next": "sp_Tricholoma_equestre"
+    },
+    {
+     "text": "Large gray cap, foul odor like a rodent cage",
+     "next": "sp_Clitocybe_nebularis"
+    },
+    {
+     "text": "Blue-green to gray-green, strong anise odor",
+     "next": "sp_Clitocybe_odora"
+    },
+    {
+     "text": "Large dull cream cap from dense white mycelium",
+     "next": "sp_Leucopaxillus_albissimus"
+    },
+    {
+     "text": "Reddish-brown cap, white gills, very bitter; dense white mycelium",
+     "next": "sp_Leucopaxillus_gentianeus"
+    },
+    {
+     "text": "Pointed umbo, root-like stalk deep in the soil, under redwood",
+     "next": "sp_Caulorhiza_umbonata"
+    },
+    {
+     "text": "Orange cap, crowded, repeatedly forked orange gills",
+     "next": "end_hygrophoropsis"
+    },
+    {
+     "text": "None of these",
+     "next": "end_light_noring"
+    }
+   ]
+  },
+  "lr_start": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Clusters on wood or roots; honey to reddish-brown cap; tough stalk",
+     "next": "sp_Armillaria_mellea"
+    },
+    {
+     "text": "Large white cap staining orange-brown; sheathing cottony veil; spicy odor",
+     "detail": "Under tanoak, madrone, and pine.",
+     "next": "sp_Tricholoma_murrillianum"
+    },
+    {
+     "text": "Small yellow-brown scaly cap, free gills, shaggy stalk",
+     "next": "sp_Lepiota_magnispora"
+    },
+    {
+     "text": "Small bright yellow bell-shaped cap, often in potted plants",
+     "next": "sp_Leucocoprinus_birnbaumii"
+    },
+    {
+     "text": "Smooth white cap, free white gills, slender stalk; in grass",
+     "next": "sp_Leucocoprinus_leucothites"
+    },
+    {
+     "text": "None of these",
+     "next": "end_light_ring"
+    }
+   ]
+  },
+  "dk_color": {
+   "q": "Which spore print color?",
+   "options": [
+    {
+     "text": "Black",
+     "next": "dk_black"
+    },
+    {
+     "text": "Purple-brown to purple-black",
+     "next": "dk_purple"
+    },
+    {
+     "text": "Rusty, orange-brown, or brown",
+     "next": "dk_rusty"
+    }
+   ]
+  },
+  "dk_black": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Tall white column of shaggy scales; gills melt into black ink",
+     "next": "sp_Coprinus_comatus"
+    },
+    {
+     "text": "Gray-brown egg-shaped cap in clusters; gills melt into ink",
+     "next": "sp_Coprinopsis_atramentaria"
+    },
+    {
+     "text": "Hundreds of tiny pleated caps on woody debris",
+     "next": "sp_Coprinellus_disseminatus"
+    },
+    {
+     "text": "Small bell-shaped cap with white fringe; mottled gray gills; on dung",
+     "next": "sp_Panaeolus_papilionaceus"
+    },
+    {
+     "text": "Thick decurrent gills; orange-brown to wine-colored; under pine",
+     "detail": "The pine spikes.",
+     "next": "dk_chroo"
+    },
+    {
+     "text": "Slimy cap, thick white waxy gills running down the stalk; under Douglas-fir",
+     "next": "sp_Gomphidius_subroseus"
+    },
+    {
+     "text": "None of these",
+     "next": "end_dark"
+    }
+   ]
+  },
+  "dk_chroo": {
+   "q": "What color is the cap?",
+   "help": "California Fungi says the two are subtle and often confused; young to nearly mature caps are easiest.",
+   "options": [
+    {
+     "text": "Grayish tones: gray-brown to wine-gray-brown",
+     "next": "sp_Chroogomphus_ochraceus"
+    },
+    {
+     "text": "Wine-red to orange-brown, shiny when dry",
+     "next": "sp_Chroogomphus_vinicolor"
+    }
+   ]
+  },
+  "dk_purple": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Dense clusters on wood; yellow cap; sulphur-green gills; bitter",
+     "next": "sp_Hypholoma_fasciculare"
+    },
+    {
+     "text": "Yellow to straw cap with white veil bits at the edge; shaggy white stalk",
+     "detail": "Deep humus under coastal conifers.",
+     "next": "sp_Stropharia_ambigua"
+    },
+    {
+     "text": "Small yellowish hemispheric sticky cap on dung",
+     "next": "sp_Protostropharia_semiglobata"
+    },
+    {
+     "text": "Wavy brown cap fading yellow-buff; white stalk bruising blue; wood chips",
+     "next": "sp_Psilocybe_cyanescens"
+    },
+    {
+     "text": "None of these",
+     "next": "end_dark"
+    }
+   ]
+  },
+  "dk_rusty": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Small sticky brown cap on rotting wood, with a ring",
+     "next": "sp_Galerina_marginata"
+    },
+    {
+     "text": "Massive orange clusters on stumps; ring; very bitter",
+     "next": "sp_Gymnopilus_ventricosus"
+    },
+    {
+     "text": "Sticky yellow to tawny scaly caps clustered on trunks",
+     "next": "sp_Pholiota_aurivella"
+    },
+    {
+     "text": "Cream to buff sticky cap; gills bead with droplets when young",
+     "detail": "Under live oak and pine, often in rings.",
+     "next": "sp_Hebeloma_crustuliniforme"
+    },
+    {
+     "text": "Inrolled margin; decurrent gills that peel off and bruise brown",
+     "next": "sp_Paxillus_involutus"
+    },
+    {
+     "text": "Creamy-brown cap with a frosty sheen; white stalk with a membranous ring",
+     "next": "sp_Cortinarius_caperatus"
+    },
+    {
+     "text": "None of these",
+     "next": "end_dark"
+    }
+   ]
+  },
+  "mc_latex": {
+   "q": "What comes out when you cut the gills?",
+   "detail": "Cut across the gills of a fresh specimen with a knife tip and watch for a few seconds.",
+   "help": "Old or dried-out milk caps may not bleed. Try the freshest one. Dab the latex on a white tissue and wait a minute to see whether it turns yellow.",
+   "options": [
+    {
+     "text": "Thin, watery latex like whey or skim milk",
+     "detail": "Clear to pale white, thin, and it doesn't change color.",
+     "next": "mc_candy"
+    },
+    {
+     "text": "Opaque milky white latex that turns yellow",
+     "detail": "Or stains a tissue yellow.",
+     "next": "sp_Lactarius_xanthogalactus"
+    },
+    {
+     "text": "Opaque milky white latex that stays white",
+     "next": "mc_white"
+    },
+    {
+     "text": "Dark red latex",
+     "next": "sp_Lactarius_rubrilacteus"
+    },
+    {
+     "text": "Carrot-orange latex",
+     "next": "sp_Lactarius_deliciosus"
+    },
+    {
+     "text": "Nothing, even on a fresh one",
+     "detail": "Brittle with no latex: a Russula.",
+     "next": "rs_start"
+    }
+   ]
+  },
+  "mc_candy": {
+   "q": "Check the cap surface and the stalk",
+   "detail": "Rub the cap lightly with a finger and snap the stalk.",
+   "help": "A dry cap that feels finely bumpy is typical of candy caps. A smooth, shiny, or sticky cap points to other Lactarius. A stalk that bends instead of snapping is not a Lactarius at all.",
+   "options": [
+    {
+     "text": "Dry, finely bumpy brownish-orange cap; stalk snaps; often hollow when old",
+     "detail": "Small (cap about 1.5–4.5 cm). Under conifers, oaks, or mixed woods.",
+     "next": "end_rubidus"
+    },
+    {
+     "text": "Dry, brick-red cap; stalk solid with orange hairs at the base; under oak",
+     "detail": "Usually larger and redder, with weaker maple odor.",
+     "next": "end_rufulus"
+    },
+    {
+     "text": "Smooth, shiny, or sticky cap, or the stalk bends",
+     "next": "end_not_candy"
+    }
+   ]
+  },
+  "mc_white": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Evenly brick-red cap; very acrid taste",
+     "detail": "Under pine or Sitka spruce, coast north of San Francisco.",
+     "next": "sp_Lactarius_rufus"
+    },
+    {
+     "text": "Pale, sticky cap with a densely bearded margin",
+     "detail": "Under planted birches.",
+     "next": "sp_Lactarius_pubescens"
+    },
+    {
+     "text": "None of these",
+     "next": "end_milkcaps"
+    }
+   ]
+  },
+  "rs_start": {
+   "q": "Which Russula fits best?",
+   "help": "Russula taste test: chew a crumb of cap, then spit it out. Many red Russulas are acrid (burning).",
+   "options": [
+    {
+     "text": "Large, stocky, all white; doesn't stain",
+     "detail": "Often abundant in coastal forests, late fall.",
+     "next": "sp_Russula_brevipes"
+    },
+    {
+     "text": "Purple-red to brownish-purple cap; pink-flushed stalk; shrimp odor",
+     "detail": "Under conifers, especially Douglas-fir.",
+     "next": "sp_Russula_xerampelina"
+    },
+    {
+     "text": "Red cap and rosy-pink stalk; acrid",
+     "detail": "Under pine.",
+     "next": "sp_Russula_rhodocephala"
+    },
+    {
+     "text": "Red to rose cap and white stalk; acrid",
+     "detail": "Hardwood and mixed forests, winter.",
+     "next": "sp_Russula_silvicola"
+    },
+    {
+     "text": "None of these",
+     "next": "end_milkcaps"
+    }
+   ]
+  },
+  "pp_start": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Soft, fleshy shelves, bright yellow-orange with yellow pores",
+     "next": "pp_sulphur"
+    },
+    {
+     "text": "Soft, tongue-like, dull red; bleeds reddish juice when cut",
+     "detail": "On chinquapin, wax myrtle, rarely oak.",
+     "next": "sp_Fistulina_hepatica"
+    },
+    {
+     "text": "On the ground with a stalk: bluish-gray cap, tiny white pores",
+     "next": "sp_Albatrellus_flettii"
+    },
+    {
+     "text": "Lobed rosettes from conifer roots, greenish to rusty-brown pores",
+     "next": "sp_Phaeolus_schweinitzii"
+    },
+    {
+     "text": "Thin, leathery, multicolored zoned shelves in rows",
+     "detail": "On hardwood stumps and logs.",
+     "next": "sp_Trametes_versicolor"
+    },
+    {
+     "text": "Hard, woody conk",
+     "next": "pp_conk"
+    },
+    {
+     "text": "None of these",
+     "next": "end_polypores"
+    }
+   ]
+  },
+  "pp_sulphur": {
+   "q": "What wood is it on?",
+   "options": [
+    {
+     "text": "Hardwood, especially eucalyptus; late summer to early fall",
+     "next": "sp_Laetiporus_gilbertsonii"
+    },
+    {
+     "text": "Conifer: fir, redwood, pine",
+     "next": "sp_Laetiporus_conifericola"
+    }
+   ]
+  },
+  "pp_conk": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Dull gray-brown, bumpy top often dusted brown; white pores that darken instantly when scratched",
+     "detail": "Often on California bay.",
+     "next": "sp_Ganoderma_applanatum"
+    },
+    {
+     "text": "Shiny, lacquered mahogany cap with a stubby side stalk",
+     "detail": "On dead conifers.",
+     "next": "sp_Ganoderma_oregonense"
+    },
+    {
+     "text": "Dark brown to black hoof with a varnished orange-brown band at the edge",
+     "detail": "On conifer logs and stumps.",
+     "next": "sp_Fomitopsis_pinicola"
+    },
+    {
+     "text": "None of these",
+     "next": "end_polypores"
+    }
+   ]
+  },
+  "cr_start": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "A single club with a flat-topped or dented tip",
+     "detail": "On conifer duff.",
+     "next": "sp_Clavariadelphus_truncatus"
+    },
+    {
+     "text": "Rounded mass of flat, wavy, leaf-like branches, like a cauliflower",
+     "detail": "At the base of conifers, especially pines.",
+     "next": "sp_Sparassis_radicata"
+    },
+    {
+     "text": "Large white coral with wine-red branch tips",
+     "next": "sp_Ramaria_botrytis"
+    },
+    {
+     "text": "Compact whitish coral with short cream-yellow tips; mountains in spring",
+     "next": "sp_Ramaria_rasilispora_scatesiana"
+    },
+    {
+     "text": "None of these",
+     "next": "end_coral"
+    }
+   ]
+  },
+  "pf_start": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Cream to tan pear shape covered in small cone-shaped spines; pore on top when mature",
+     "next": "sp_Lycoperdon_perlatum"
+    },
+    {
+     "text": "Small white ball (1.5–3.5 cm) attached by a tuft of threads, in sparse grass",
+     "next": "sp_Bovista_plumbea"
+    },
+    {
+     "text": "Tall, covered in large pointed pyramid-shaped warts; Sierra conifers",
+     "next": "sp_Calvatia_sculpta"
+    },
+    {
+     "text": "Outer skin splits into a star of leathery rays around a spore sac",
+     "next": "sp_Astraeus_hygrometricus"
+    },
+    {
+     "text": "Lumpy, club-shaped, rooted; inside full of small pea-like grains",
+     "next": "sp_Pisolithus_arhizus"
+    },
+    {
+     "text": "Egg in sand or mulch that opens into a slimy, foul-smelling stalk",
+     "next": "sp_Phallus_hadriani"
+    },
+    {
+     "text": "None of these",
+     "next": "end_puffballs"
+    }
+   ]
+  },
+  "mo_true": {
+   "q": "Where is it growing, and what color?",
+   "options": [
+    {
+     "text": "Burn areas, logged ground, campgrounds, dirt roads; dark ridges",
+     "next": "sp_Morchella_elata"
+    },
+    {
+     "text": "Fresh wood chips, landscaping, disturbed ground in town",
+     "next": "sp_Morchella_rufobrunnea"
+    }
+   ]
+  },
+  "mo_false": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "Bell-shaped cap attached only at the top of the stalk, hanging free like a thimble",
+     "next": "sp_Verpa_conica"
+    },
+    {
+     "text": "Reddish-brown, brainlike, deeply wrinkled cap",
+     "next": "sp_Gyromitra_esculenta"
+    },
+    {
+     "text": "Saddle-shaped, 2–4 lobed brown cap, smooth to bumpy, lobes raised",
+     "next": "sp_Gyromitra_infula"
+    },
+    {
+     "text": "Short and stocky; convoluted yellow- to reddish-brown cap pressed to a thick stalk; near melting snow",
+     "next": "sp_Gyromitra_montana"
+    },
+    {
+     "text": "Broad olive- to gray-brown lobed cap on a pinkish ribbed stalk",
+     "next": "sp_Gyromitra_californica"
+    },
+    {
+     "text": "Gray to black saddle cap on a deeply ribbed, fluted stalk",
+     "next": "ot_helvella"
+    }
+   ]
+  },
+  "ot_helvella": {
+   "q": "What trees is it under?",
+   "options": [
+    {
+     "text": "Oaks",
+     "next": "sp_Helvella_dryophila"
+    },
+    {
+     "text": "Conifers (pine, Douglas-fir)",
+     "next": "sp_Helvella_vespertina"
+    }
+   ]
+  },
+  "ot_start": {
+   "q": "Which fits best?",
+   "options": [
+    {
+     "text": "A cup or bowl",
+     "next": "ot_cup"
+    },
+    {
+     "text": "Yellow-orange, shiny, brainlike jelly on hardwood",
+     "next": "sp_Naematelia_aurantia"
+    },
+    {
+     "text": "Gray, saddle-shaped cap on a fluted stalk",
+     "next": "ot_helvella"
+    },
+    {
+     "text": "None of these",
+     "next": "end_other"
+    }
+   ]
+  },
+  "ot_cup": {
+   "q": "Which cup?",
+   "options": [
+    {
+     "text": "Bright orange, irregular cups 3–7 cm on bare soil along trails",
+     "next": "sp_Aleuria_aurantia"
+    },
+    {
+     "text": "Scarlet inside, white outside, on fallen hardwood twigs",
+     "detail": "Late winter and spring.",
+     "next": "sp_Sarcoscypha_coccinea"
+    },
+    {
+     "text": "Hollow ball breaking out of the soil and splitting into a crown",
+     "detail": "Mountain conifers in spring.",
+     "next": "sp_Sarcosphaera_montana"
+    },
+    {
+     "text": "None of these",
+     "next": "end_other"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "bams": {
+   "t": "Bay Area Mycological Society: Candy Cap",
+   "u": "https://bayareamushrooms.org/mushroommonth/candy_cap.html"
+  },
+  "caf_Agaricus_arorae": {
+   "t": "California Fungi: Agaricus arorae",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_arorae.html"
+  },
+  "caf_Agaricus_augustus": {
+   "t": "California Fungi: Agaricus augustus",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_augustus.html"
+  },
+  "caf_Agaricus_bernardii": {
+   "t": "California Fungi: Agaricus bernardii",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_bernardii.html"
+  },
+  "caf_Agaricus_bitorquis": {
+   "t": "California Fungi: Agaricus bitorquis",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_bitorquis.html"
+  },
+  "caf_Agaricus_californicus": {
+   "t": "California Fungi: Agaricus californicus",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_californicus.html"
+  },
+  "caf_Agaricus_campestris": {
+   "t": "California Fungi: Agaricus campestris",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_campestris.html"
+  },
+  "caf_Agaricus_deardorffensis": {
+   "t": "California Fungi: Agaricus deardorffensis",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_deardorffensis.html"
+  },
+  "caf_Agaricus_fissuratus": {
+   "t": "California Fungi: Agaricus fissuratus",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_fissuratus.html"
+  },
+  "caf_Agaricus_hondensis": {
+   "t": "California Fungi: Agaricus hondensis",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_hondensis.html"
+  },
+  "caf_Agaricus_incultorum": {
+   "t": "California Fungi: Agaricus incultorum",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_incultorum.html"
+  },
+  "caf_Agaricus_lilaceps": {
+   "t": "California Fungi: Agaricus lilaceps",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_lilaceps.html"
+  },
+  "caf_Agaricus_moronii": {
+   "t": "California Fungi: Agaricus moronii",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_moronii.html"
+  },
+  "caf_Agaricus_xanthodermus": {
+   "t": "California Fungi: Agaricus xanthodermus",
+   "u": "https://www.mykoweb.com/CAF/species/Agaricus_xanthodermus.html"
+  },
+  "caf_Albatrellus_flettii": {
+   "t": "California Fungi: Albatrellus flettii",
+   "u": "https://www.mykoweb.com/CAF/species/Albatrellus_flettii.html"
+  },
+  "caf_Aleuria_aurantia": {
+   "t": "California Fungi: Aleuria aurantia",
+   "u": "https://www.mykoweb.com/CAF/species/Aleuria_aurantia.html"
+  },
+  "caf_Amanita_augusta": {
+   "t": "California Fungi: Amanita augusta",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_augusta.html"
+  },
+  "caf_Amanita_calyptroderma": {
+   "t": "California Fungi: Amanita calyptroderma",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_calyptroderma.html"
+  },
+  "caf_Amanita_constricta": {
+   "t": "California Fungi: Amanita constricta",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_constricta.html"
+  },
+  "caf_Amanita_gemmata": {
+   "t": "California Fungi: Amanita gemmata",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_gemmata.html"
+  },
+  "caf_Amanita_muscaria": {
+   "t": "California Fungi: Amanita muscaria",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_muscaria.html"
+  },
+  "caf_Amanita_novinupta": {
+   "t": "California Fungi: Amanita novinupta",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_novinupta.html"
+  },
+  "caf_Amanita_ocreata": {
+   "t": "California Fungi: Amanita ocreata",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_ocreata.html"
+  },
+  "caf_Amanita_pachycolea": {
+   "t": "California Fungi: Amanita pachycolea",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_pachycolea.html"
+  },
+  "caf_Amanita_pantherina": {
+   "t": "California Fungi: Amanita pantherina",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_pantherina.html"
+  },
+  "caf_Amanita_phalloides": {
+   "t": "California Fungi: Amanita phalloides",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_phalloides.html"
+  },
+  "caf_Amanita_protecta": {
+   "t": "California Fungi: Amanita protecta",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_protecta.html"
+  },
+  "caf_Amanita_vaginata": {
+   "t": "California Fungi: Amanita vaginata",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_vaginata.html"
+  },
+  "caf_Amanita_velosa": {
+   "t": "California Fungi: Amanita velosa",
+   "u": "https://www.mykoweb.com/CAF/species/Amanita_velosa.html"
+  },
+  "caf_Armillaria_mellea": {
+   "t": "California Fungi: Armillaria mellea",
+   "u": "https://www.mykoweb.com/CAF/species/Armillaria_mellea.html"
+  },
+  "caf_Astraeus_hygrometricus": {
+   "t": "California Fungi: Astraeus hygrometricus",
+   "u": "https://www.mykoweb.com/CAF/species/Astraeus_hygrometricus.html"
+  },
+  "caf_Aureoboletus_mirabilis": {
+   "t": "California Fungi: Aureoboletus mirabilis",
+   "u": "https://www.mykoweb.com/CAF/species/Aureoboletus_mirabilis.html"
+  },
+  "caf_Boletus_edulis": {
+   "t": "California Fungi: Boletus edulis",
+   "u": "https://www.mykoweb.com/CAF/species/Boletus_edulis.html"
+  },
+  "caf_Boletus_regineus": {
+   "t": "California Fungi: Boletus regineus",
+   "u": "https://www.mykoweb.com/CAF/species/Boletus_regineus.html"
+  },
+  "caf_Bovista_plumbea": {
+   "t": "California Fungi: Bovista plumbea",
+   "u": "https://www.mykoweb.com/CAF/species/Bovista_plumbea.html"
+  },
+  "caf_Butyriboletus_persolidus": {
+   "t": "California Fungi: Butyriboletus persolidus",
+   "u": "https://www.mykoweb.com/CAF/species/Butyriboletus_persolidus.html"
+  },
+  "caf_Caloboletus_rubripes": {
+   "t": "California Fungi: Caloboletus rubripes",
+   "u": "https://www.mykoweb.com/CAF/species/Caloboletus_rubripes.html"
+  },
+  "caf_Calvatia_sculpta": {
+   "t": "California Fungi: Calvatia sculpta",
+   "u": "https://www.mykoweb.com/CAF/species/Calvatia_sculpta.html"
+  },
+  "caf_Caulorhiza_umbonata": {
+   "t": "California Fungi: Caulorhiza umbonata",
+   "u": "https://www.mykoweb.com/CAF/species/Caulorhiza_umbonata.html"
+  },
+  "caf_Chroogomphus_ochraceus": {
+   "t": "California Fungi: Chroogomphus ochraceus",
+   "u": "https://www.mykoweb.com/CAF/species/Chroogomphus_ochraceus.html"
+  },
+  "caf_Chroogomphus_vinicolor": {
+   "t": "California Fungi: Chroogomphus vinicolor",
+   "u": "https://www.mykoweb.com/CAF/species/Chroogomphus_vinicolor.html"
+  },
+  "caf_Clavariadelphus_truncatus": {
+   "t": "California Fungi: Clavariadelphus truncatus",
+   "u": "https://www.mykoweb.com/CAF/species/Clavariadelphus_truncatus.html"
+  },
+  "caf_Clitocybe_nebularis": {
+   "t": "California Fungi: Clitocybe nebularis",
+   "u": "https://www.mykoweb.com/CAF/species/Clitocybe_nebularis.html"
+  },
+  "caf_Clitocybe_nuda": {
+   "t": "California Fungi: Clitocybe nuda",
+   "u": "https://www.mykoweb.com/CAF/species/Clitocybe_nuda.html"
+  },
+  "caf_Clitocybe_odora": {
+   "t": "California Fungi: Clitocybe odora",
+   "u": "https://www.mykoweb.com/CAF/species/Clitocybe_odora.html"
+  },
+  "caf_Coprinellus_disseminatus": {
+   "t": "California Fungi: Coprinellus disseminatus",
+   "u": "https://www.mykoweb.com/CAF/species/Coprinellus_disseminatus.html"
+  },
+  "caf_Coprinopsis_atramentaria": {
+   "t": "California Fungi: Coprinopsis atramentaria",
+   "u": "https://www.mykoweb.com/CAF/species/Coprinopsis_atramentaria.html"
+  },
+  "caf_Coprinus_comatus": {
+   "t": "California Fungi: Coprinus comatus",
+   "u": "https://www.mykoweb.com/CAF/species/Coprinus_comatus.html"
+  },
+  "caf_Cortinarius_caperatus": {
+   "t": "California Fungi: Cortinarius caperatus",
+   "u": "https://www.mykoweb.com/CAF/species/Cortinarius_caperatus.html"
+  },
+  "caf_Fistulina_hepatica": {
+   "t": "California Fungi: Fistulina hepatica",
+   "u": "https://www.mykoweb.com/CAF/species/Fistulina_hepatica.html"
+  },
+  "caf_Flammulina_velutipes": {
+   "t": "California Fungi: Flammulina velutipes",
+   "u": "https://www.mykoweb.com/CAF/species/Flammulina_velutipes.html"
+  },
+  "caf_Fomitopsis_pinicola": {
+   "t": "California Fungi: Fomitopsis pinicola",
+   "u": "https://www.mykoweb.com/CAF/species/Fomitopsis_pinicola.html"
+  },
+  "caf_Galerina_marginata": {
+   "t": "California Fungi: Galerina marginata",
+   "u": "https://www.mykoweb.com/CAF/species/Galerina_marginata.html"
+  },
+  "caf_Ganoderma_applanatum": {
+   "t": "California Fungi: Ganoderma applanatum",
+   "u": "https://www.mykoweb.com/CAF/species/Ganoderma_applanatum.html"
+  },
+  "caf_Ganoderma_oregonense": {
+   "t": "California Fungi: Ganoderma oregonense",
+   "u": "https://www.mykoweb.com/CAF/species/Ganoderma_oregonense.html"
+  },
+  "caf_Gliophorus_psittacinus": {
+   "t": "California Fungi: Gliophorus psittacinus",
+   "u": "https://www.mykoweb.com/CAF/species/Gliophorus_psittacinus.html"
+  },
+  "caf_Gomphidius_subroseus": {
+   "t": "California Fungi: Gomphidius subroseus",
+   "u": "https://www.mykoweb.com/CAF/species/Gomphidius_subroseus.html"
+  },
+  "caf_Gomphus_clavatus": {
+   "t": "California Fungi: Gomphus clavatus",
+   "u": "https://www.mykoweb.com/CAF/species/Gomphus_clavatus.html"
+  },
+  "caf_Gymnopilus_ventricosus": {
+   "t": "California Fungi: Gymnopilus ventricosus",
+   "u": "https://www.mykoweb.com/CAF/species/Gymnopilus_ventricosus.html"
+  },
+  "caf_Gyromitra_californica": {
+   "t": "California Fungi: Gyromitra californica",
+   "u": "https://www.mykoweb.com/CAF/species/Gyromitra_californica.html"
+  },
+  "caf_Gyromitra_esculenta": {
+   "t": "California Fungi: Gyromitra esculenta",
+   "u": "https://www.mykoweb.com/CAF/species/Gyromitra_esculenta.html"
+  },
+  "caf_Gyromitra_infula": {
+   "t": "California Fungi: Gyromitra infula",
+   "u": "https://www.mykoweb.com/CAF/species/Gyromitra_infula.html"
+  },
+  "caf_Gyromitra_montana": {
+   "t": "California Fungi: Gyromitra montana",
+   "u": "https://www.mykoweb.com/CAF/species/Gyromitra_montana.html"
+  },
+  "caf_Hebeloma_crustuliniforme": {
+   "t": "California Fungi: Hebeloma crustuliniforme",
+   "u": "https://www.mykoweb.com/CAF/species/Hebeloma_crustuliniforme.html"
+  },
+  "caf_Helvella_dryophila": {
+   "t": "California Fungi: Helvella dryophila",
+   "u": "https://www.mykoweb.com/CAF/species/Helvella_dryophila.html"
+  },
+  "caf_Helvella_vespertina": {
+   "t": "California Fungi: Helvella vespertina",
+   "u": "https://www.mykoweb.com/CAF/species/Helvella_vespertina.html"
+  },
+  "caf_Hydnellum_peckii": {
+   "t": "California Fungi: Hydnellum peckii",
+   "u": "https://www.mykoweb.com/CAF/species/Hydnellum_peckii.html"
+  },
+  "caf_Hygrocybe_conica": {
+   "t": "California Fungi: Hygrocybe conica",
+   "u": "https://www.mykoweb.com/CAF/species/Hygrocybe_conica.html"
+  },
+  "caf_Hygrocybe_punicea": {
+   "t": "California Fungi: Hygrocybe punicea",
+   "u": "https://www.mykoweb.com/CAF/species/Hygrocybe_punicea.html"
+  },
+  "caf_Hygrophorus_eburneus": {
+   "t": "California Fungi: Hygrophorus eburneus",
+   "u": "https://www.mykoweb.com/CAF/species/Hygrophorus_eburneus.html"
+  },
+  "caf_Hygrophorus_subalpinus": {
+   "t": "California Fungi: Hygrophorus subalpinus",
+   "u": "https://www.mykoweb.com/CAF/species/Hygrophorus_subalpinus.html"
+  },
+  "caf_Hypholoma_fasciculare": {
+   "t": "California Fungi: Hypholoma fasciculare",
+   "u": "https://www.mykoweb.com/CAF/species/Hypholoma_fasciculare.html"
+  },
+  "caf_Laccaria_a-o": {
+   "t": "California Fungi: Laccaria amethysteo-occidentalis",
+   "u": "https://www.mykoweb.com/CAF/species/Laccaria_a-o.html"
+  },
+  "caf_Lactarius_deliciosus": {
+   "t": "California Fungi: Lactarius deliciosus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_deliciosus.html"
+  },
+  "caf_Lactarius_pubescens": {
+   "t": "California Fungi: Lactarius pubescens",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_pubescens.html"
+  },
+  "caf_Lactarius_rubrilacteus": {
+   "t": "California Fungi: Lactarius rubrilacteus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_rubrilacteus.html"
+  },
+  "caf_Lactarius_rufus": {
+   "t": "California Fungi: Lactarius rufus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_rufus.html"
+  },
+  "caf_Lactarius_xanthogalactus": {
+   "t": "California Fungi: Lactarius xanthogalactus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_xanthogalactus.html"
+  },
+  "caf_Laetiporus_conifericola": {
+   "t": "California Fungi: Laetiporus conifericola",
+   "u": "https://www.mykoweb.com/CAF/species/Laetiporus_conifericola.html"
+  },
+  "caf_Laetiporus_gilbertsonii": {
+   "t": "California Fungi: Laetiporus gilbertsonii",
+   "u": "https://www.mykoweb.com/CAF/species/Laetiporus_gilbertsonii.html"
+  },
+  "caf_Leccinum_manzanitae": {
+   "t": "California Fungi: Leccinum manzanitae",
+   "u": "https://www.mykoweb.com/CAF/species/Leccinum_manzanitae.html"
+  },
+  "caf_Leccinum_scabrum": {
+   "t": "California Fungi: Leccinum scabrum",
+   "u": "https://www.mykoweb.com/CAF/species/Leccinum_scabrum.html"
+  },
+  "caf_Lepiota_magnispora": {
+   "t": "California Fungi: Lepiota magnispora",
+   "u": "https://www.mykoweb.com/CAF/species/Lepiota_magnispora.html"
+  },
+  "caf_Leucocoprinus_birnbaumii": {
+   "t": "California Fungi: Leucocoprinus birnbaumii",
+   "u": "https://www.mykoweb.com/CAF/species/Leucocoprinus_birnbaumii.html"
+  },
+  "caf_Leucocoprinus_leucothites": {
+   "t": "California Fungi: Leucocoprinus leucothites",
+   "u": "https://www.mykoweb.com/CAF/species/Leucocoprinus_leucothites.html"
+  },
+  "caf_Leucopaxillus_albissimus": {
+   "t": "California Fungi: Leucopaxillus albissimus",
+   "u": "https://www.mykoweb.com/CAF/species/Leucopaxillus_albissimus.html"
+  },
+  "caf_Leucopaxillus_gentianeus": {
+   "t": "California Fungi: Leucopaxillus gentianeus",
+   "u": "https://www.mykoweb.com/CAF/species/Leucopaxillus_gentianeus.html"
+  },
+  "caf_Lycoperdon_perlatum": {
+   "t": "California Fungi: Lycoperdon perlatum",
+   "u": "https://www.mykoweb.com/CAF/species/Lycoperdon_perlatum.html"
+  },
+  "caf_Lyophyllum_decastes": {
+   "t": "California Fungi: Lyophyllum decastes",
+   "u": "https://www.mykoweb.com/CAF/species/Lyophyllum_decastes.html"
+  },
+  "caf_Marasmius_oreades": {
+   "t": "California Fungi: Marasmius oreades",
+   "u": "https://www.mykoweb.com/CAF/species/Marasmius_oreades.html"
+  },
+  "caf_Morchella_elata": {
+   "t": "California Fungi: Morchella elata",
+   "u": "https://www.mykoweb.com/CAF/species/Morchella_elata.html"
+  },
+  "caf_Morchella_rufobrunnea": {
+   "t": "California Fungi: Morchella rufobrunnea",
+   "u": "https://www.mykoweb.com/CAF/species/Morchella_rufobrunnea.html"
+  },
+  "caf_Naematelia_aurantia": {
+   "t": "California Fungi: Naematelia aurantia",
+   "u": "https://www.mykoweb.com/CAF/species/Naematelia_aurantia.html"
+  },
+  "caf_Neolentinus_ponderosus": {
+   "t": "California Fungi: Neolentinus ponderosus",
+   "u": "https://www.mykoweb.com/CAF/species/Neolentinus_ponderosus.html"
+  },
+  "caf_Panaeolus_papilionaceus": {
+   "t": "California Fungi: Panaeolus papilionaceus",
+   "u": "https://www.mykoweb.com/CAF/species/Panaeolus_papilionaceus.html"
+  },
+  "caf_Paxillus_involutus": {
+   "t": "California Fungi: Paxillus involutus",
+   "u": "https://www.mykoweb.com/CAF/species/Paxillus_involutus.html"
+  },
+  "caf_Phaeolus_schweinitzii": {
+   "t": "California Fungi: Phaeolus schweinitzii",
+   "u": "https://www.mykoweb.com/CAF/species/Phaeolus_schweinitzii.html"
+  },
+  "caf_Phallus_hadriani": {
+   "t": "California Fungi: Phallus hadriani",
+   "u": "https://www.mykoweb.com/CAF/species/Phallus_hadriani.html"
+  },
+  "caf_Pholiota_aurivella": {
+   "t": "California Fungi: Pholiota aurivella",
+   "u": "https://www.mykoweb.com/CAF/species/Pholiota_aurivella.html"
+  },
+  "caf_Pisolithus_arhizus": {
+   "t": "California Fungi: Pisolithus arhizus",
+   "u": "https://www.mykoweb.com/CAF/species/Pisolithus_arhizus.html"
+  },
+  "caf_Pleurotus_ostreatus": {
+   "t": "California Fungi: Pleurotus ostreatus",
+   "u": "https://www.mykoweb.com/CAF/species/Pleurotus_ostreatus.html"
+  },
+  "caf_Pluteus_cervinus": {
+   "t": "California Fungi: Pluteus cervinus",
+   "u": "https://www.mykoweb.com/CAF/species/Pluteus_cervinus.html"
+  },
+  "caf_Polyozellus_multiplex": {
+   "t": "California Fungi: Polyozellus multiplex",
+   "u": "https://www.mykoweb.com/CAF/species/Polyozellus_multiplex.html"
+  },
+  "caf_Protostropharia_semiglobata": {
+   "t": "California Fungi: Protostropharia semiglobata",
+   "u": "https://www.mykoweb.com/CAF/species/Protostropharia_semiglobata.html"
+  },
+  "caf_Pseudohydnum_gelatinosum": {
+   "t": "California Fungi: Pseudohydnum gelatinosum",
+   "u": "https://www.mykoweb.com/CAF/species/Pseudohydnum_gelatinosum.html"
+  },
+  "caf_Psilocybe_cyanescens": {
+   "t": "California Fungi: Psilocybe cyanescens",
+   "u": "https://www.mykoweb.com/CAF/species/Psilocybe_cyanescens.html"
+  },
+  "caf_Ramaria_botrytis": {
+   "t": "California Fungi: Ramaria botrytis",
+   "u": "https://www.mykoweb.com/CAF/species/Ramaria_botrytis.html"
+  },
+  "caf_Ramaria_rasilispora_scatesiana": {
+   "t": "California Fungi: Ramaria rasilispora scatesiana",
+   "u": "https://www.mykoweb.com/CAF/species/Ramaria_rasilispora_scatesiana.html"
+  },
+  "caf_Rubroboletus_eastwoodiae": {
+   "t": "California Fungi: Rubroboletus eastwoodiae",
+   "u": "https://www.mykoweb.com/CAF/species/Rubroboletus_eastwoodiae.html"
+  },
+  "caf_Rubroboletus_pulcherrimus": {
+   "t": "California Fungi: Rubroboletus pulcherrimus",
+   "u": "https://www.mykoweb.com/CAF/species/Rubroboletus_pulcherrimus.html"
+  },
+  "caf_Russula_brevipes": {
+   "t": "California Fungi: Russula brevipes",
+   "u": "https://www.mykoweb.com/CAF/species/Russula_brevipes.html"
+  },
+  "caf_Russula_rhodocephala": {
+   "t": "California Fungi: Russula rhodocephala",
+   "u": "https://www.mykoweb.com/CAF/species/Russula_rhodocephala.html"
+  },
+  "caf_Russula_silvicola": {
+   "t": "California Fungi: Russula silvicola",
+   "u": "https://www.mykoweb.com/CAF/species/Russula_silvicola.html"
+  },
+  "caf_Russula_xerampelina": {
+   "t": "California Fungi: Russula xerampelina",
+   "u": "https://www.mykoweb.com/CAF/species/Russula_xerampelina.html"
+  },
+  "caf_Sarcodon_imbricatus": {
+   "t": "California Fungi: Sarcodon imbricatus",
+   "u": "https://www.mykoweb.com/CAF/species/Sarcodon_imbricatus.html"
+  },
+  "caf_Sarcoscypha_coccinea": {
+   "t": "California Fungi: Sarcoscypha coccinea",
+   "u": "https://www.mykoweb.com/CAF/species/Sarcoscypha_coccinea.html"
+  },
+  "caf_Sarcosphaera_montana": {
+   "t": "California Fungi: Sarcosphaera montana",
+   "u": "https://www.mykoweb.com/CAF/species/Sarcosphaera_montana.html"
+  },
+  "caf_Sparassis_radicata": {
+   "t": "California Fungi: Sparassis radicata",
+   "u": "https://www.mykoweb.com/CAF/species/Sparassis_radicata.html"
+  },
+  "caf_Stropharia_ambigua": {
+   "t": "California Fungi: Stropharia ambigua",
+   "u": "https://www.mykoweb.com/CAF/species/Stropharia_ambigua.html"
+  },
+  "caf_Suillus_brevipes": {
+   "t": "California Fungi: Suillus brevipes",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_brevipes.html"
+  },
+  "caf_Suillus_caerulescens": {
+   "t": "California Fungi: Suillus caerulescens",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_caerulescens.html"
+  },
+  "caf_Suillus_lakei": {
+   "t": "California Fungi: Suillus lakei",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_lakei.html"
+  },
+  "caf_Suillus_pungens": {
+   "t": "California Fungi: Suillus pungens",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_pungens.html"
+  },
+  "caf_Suillus_tomentosus": {
+   "t": "California Fungi: Suillus tomentosus",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_tomentosus.html"
+  },
+  "caf_Suillus_umbonatus": {
+   "t": "California Fungi: Suillus umbonatus",
+   "u": "https://www.mykoweb.com/CAF/species/Suillus_umbonatus.html"
+  },
+  "caf_Trametes_versicolor": {
+   "t": "California Fungi: Trametes versicolor",
+   "u": "https://www.mykoweb.com/CAF/species/Trametes_versicolor.html"
+  },
+  "caf_Tricholoma_equestre": {
+   "t": "California Fungi: Tricholoma equestre",
+   "u": "https://www.mykoweb.com/CAF/species/Tricholoma_equestre.html"
+  },
+  "caf_Tricholoma_murrillianum": {
+   "t": "California Fungi: Tricholoma murrillianum",
+   "u": "https://www.mykoweb.com/CAF/species/Tricholoma_murrillianum.html"
+  },
+  "caf_Tricholomopsis_rutilans": {
+   "t": "California Fungi: Tricholomopsis rutilans",
+   "u": "https://www.mykoweb.com/CAF/species/Tricholomopsis_rutilans.html"
+  },
+  "caf_Verpa_conica": {
+   "t": "California Fungi: Verpa conica",
+   "u": "https://www.mykoweb.com/CAF/species/Verpa_conica.html"
+  },
+  "caf_Volvopluteus_gloiocephalus": {
+   "t": "California Fungi: Volvopluteus gloiocephalus",
+   "u": "https://www.mykoweb.com/CAF/species/Volvopluteus_gloiocephalus.html"
+  },
+  "caf_Xerocomellus_atropurpureus": {
+   "t": "California Fungi: Xerocomellus atropurpureus",
+   "u": "https://www.mykoweb.com/CAF/species/Xerocomellus_atropurpureus.html"
+  },
+  "candy": {
+   "t": "MykoWeb: The Candy Cap complex",
+   "u": "https://www.mykoweb.com/articles/CandyCapComplex.html"
+  },
+  "ccal": {
+   "t": "California Fungi: Cantharellus californicus",
+   "u": "https://www.mykoweb.com/CAF/species/Cantharellus_californicus.html"
+  },
+  "ccorn": {
+   "t": "California Fungi: Craterellus calicornucopioides",
+   "u": "https://mykoweb.com/CAF/species/Craterellus_calicornucopioides.html"
+  },
+  "cfor": {
+   "t": "California Fungi: Cantharellus formosus",
+   "u": "https://www.mykoweb.com/CAF/species/Cantharellus_formosus.html"
+  },
+  "cros": {
+   "t": "California Fungi: Cantharellus roseocanus",
+   "u": "https://www.mykoweb.com/CAF/species/Cantharellus_roseocanus.html"
+  },
+  "csub": {
+   "t": "California Fungi: Cantharellus subalbidus",
+   "u": "https://mykoweb.com/CAF/species/Cantharellus_subalbidus.html"
+  },
+  "ctub": {
+   "t": "California Fungi: Craterellus tubaeformis",
+   "u": "https://www.mykoweb.com/CAF/species/Craterellus_tubaeformis.html"
+  },
+  "gal": {
+   "t": "California Fungi: Galerina marginata",
+   "u": "https://www.mykoweb.com/CAF/species/Galerina_marginata.html"
+  },
+  "habi": {
+   "t": "California Fungi: Hericium abietis",
+   "u": "https://mykoweb.com/CAF/species/Hericium_abietis.html"
+  },
+  "heri": {
+   "t": "California Fungi: Hericium erinaceus",
+   "u": "https://mykoweb.com/CAF/species/Hericium_erinaceus.html"
+  },
+  "hore": {
+   "t": "California Fungi: Hydnum oregonense",
+   "u": "https://www.mykoweb.com/CAF/species/Hydnum_oregonense.html"
+  },
+  "horeME": {
+   "t": "MushroomExpert: Hydnum oregonense",
+   "u": "https://mushroomexpert.com/hydnum_oregonense.html"
+  },
+  "hpeck": {
+   "t": "California Fungi: Hydnellum peckii",
+   "u": "https://mykoweb.com/CAF/species/Hydnellum_peckii.html"
+  },
+  "hrep": {
+   "t": "California Fungi: Hydnum repandum",
+   "u": "https://www.mykoweb.com/CAF/species/Hydnum_repandum.html"
+  },
+  "hygr": {
+   "t": "California Fungi: Hygrophoropsis aurantiaca",
+   "u": "https://mykoweb.com/CAF/species/Hygrophoropsis_aurantiaca.html"
+  },
+  "lrub": {
+   "t": "California Fungi: Lactarius rubidus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_rubidus.html"
+  },
+  "lruf": {
+   "t": "California Fungi: Lactarius rufulus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_rufulus.html"
+  },
+  "lrufus": {
+   "t": "California Fungi: Lactarius rufus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_rufus.html"
+  },
+  "lxan": {
+   "t": "California Fungi: Lactarius xanthogalactus",
+   "u": "https://www.mykoweb.com/CAF/species/Lactarius_xanthogalactus.html"
+  },
+  "omph": {
+   "t": "California Fungi: Omphalotus olivascens",
+   "u": "https://mykoweb.com/CAF/species/Omphalotus_olivascens.html"
+  },
+  "turb": {
+   "t": "California Fungi: Turbinellus floccosus",
+   "u": "https://mykoweb.com/CAF/species/Turbinellus_floccosus.html"
+  }
+ },
+ "endings": {
+  "end_pending": {
+   "kind": "pending",
+   "name": "Spore print needed",
+   "note": "This step needs the spore print color. Set a cap gills-down on your carrier, cover it, and check it in a few hours or overnight. The app keeps your place: open Identify later and you'll be back on this result. Tap Back to return to the spore print question."
+  },
+  "end_californicus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "California chanterelle",
+   "sci": "Cantharellus californicus",
+   "pages": [
+    1,
+    13
+   ],
+   "checklist": [
+    "Growing from soil or duff, not from wood (it may be clustered or in rings)",
+    "Blunt, shallow ridges that fork and cross-vein and run down the stalk; no thin true gills",
+    "Cap yellow to golden-yellow, dry; 3–11 cm, peg- to vase-shaped",
+    "Flesh thick, firm, yellowish; faintly fruity odor",
+    "Pale yellow spore print",
+    "Under oak, mainly coast live oak (less often tanoak or bay); fall to early spring"
+   ],
+   "lookalikes": [
+    {
+     "name": "Western jack-o'-lantern",
+     "sci": "Omphalotus olivascens",
+     "level": "toxic",
+     "tell": "True thin gills; clustered at stumps or buried roots; olive tones with age; glows faintly in the dark. Severe vomiting."
+    },
+    {
+     "name": "Woolly chanterelle",
+     "sci": "Turbinellus floccosus",
+     "level": "toxic",
+     "tell": "Vase-shaped with a hollow center surrounded by orange scales. Can cause stomach upset."
+    },
+    {
+     "name": "False chanterelle",
+     "sci": "Hygrophoropsis aurantiaca",
+     "level": "inedible",
+     "tell": "Thin flesh; bright orange, repeatedly forked true gills; on wood chips or woody debris."
+    }
+   ],
+   "src": [
+    "ccal",
+    "omph"
+   ]
+  },
+  "end_formosus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Pacific golden chanterelle",
+   "sci": "Cantharellus formosus",
+   "pages": [
+    1,
+    13
+   ],
+   "checklist": [
+    "Growing from moss or duff, not from wood",
+    "Blunt, forked ridges running down the stalk, often pink-tinged",
+    "Cap yellow-orange to salmon, graying to brown with age; slender stalk",
+    "Pleasant fruity odor; flesh bruises yellow to ochre",
+    "Under conifers: Sitka spruce, Douglas-fir, or western hemlock",
+    "Coast from Marin County north; early fall to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "name": "Western jack-o'-lantern",
+     "sci": "Omphalotus olivascens",
+     "level": "toxic",
+     "tell": "Thin plate-like gills, olive tones, in clusters on wood."
+    },
+    {
+     "name": "Rainbow chanterelle",
+     "sci": "Cantharellus roseocanus",
+     "level": "edible",
+     "tell": "Same habitat, but young caps have a pinkish-buff frosting and the ridges are brighter orange."
+    },
+    {
+     "name": "False chanterelle",
+     "sci": "Hygrophoropsis aurantiaca",
+     "level": "inedible",
+     "tell": "Repeatedly forked true gills; on wood debris."
+    }
+   ],
+   "src": [
+    "cfor",
+    "cros",
+    "omph"
+   ]
+  },
+  "end_roseocanus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Rainbow chanterelle",
+   "sci": "Cantharellus roseocanus",
+   "pages": [
+    1,
+    13
+   ],
+   "checklist": [
+    "Growing from mossy soil or litter, not from wood",
+    "Blunt, forked ridges running down the stalk, peachy to bright orange",
+    "Young caps covered with a pinkish-buff frosting (bloom)",
+    "Under conifers such as Sitka spruce, hemlock, or fir; North Coast",
+    "Fall through mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "name": "Pacific golden chanterelle",
+     "sci": "Cantharellus formosus",
+     "level": "edible",
+     "tell": "No pink frosting on the cap; paler ridges; caps gray-brown with age. Also edible."
+    },
+    {
+     "name": "Western jack-o'-lantern",
+     "sci": "Omphalotus olivascens",
+     "level": "toxic",
+     "tell": "Thin true gills, olive tones, clustered on wood."
+    }
+   ],
+   "src": [
+    "cros",
+    "cfor"
+   ]
+  },
+  "end_cantharellus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Golden chanterelle (species unsure)",
+   "sci": "Cantharellus californicus, formosus, or roseocanus",
+   "pages": [
+    1,
+    13
+   ],
+   "checklist": [
+    "Growing from soil, moss, or duff, not from wood",
+    "Blunt, shallow ridges that fork and run down the stalk; no thin true gills",
+    "Yellow to orange cap; firm, solid flesh",
+    "Pale spore print (pale yellow to whitish)",
+    "Not in a tight cluster at a stump or roots"
+   ],
+   "lookalikes": [
+    {
+     "name": "Western jack-o'-lantern",
+     "sci": "Omphalotus olivascens",
+     "level": "toxic",
+     "tell": "True thin gills; clustered at stumps or buried roots; olive tones."
+    },
+    {
+     "name": "False chanterelle",
+     "sci": "Hygrophoropsis aurantiaca",
+     "level": "inedible",
+     "tell": "Repeatedly forked true gills; on wood chips."
+    },
+    {
+     "name": "Woolly chanterelle",
+     "sci": "Turbinellus floccosus",
+     "level": "toxic",
+     "tell": "Scaly cap with a hollow center."
+    }
+   ],
+   "note": "Oak points to California chanterelle; Sitka spruce, Douglas-fir, or hemlock points to the Pacific golden or rainbow chanterelle.",
+   "src": [
+    "ccal",
+    "cfor",
+    "cros"
+   ]
+  },
+  "end_subalbidus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "White chanterelle",
+   "sci": "Cantharellus subalbidus",
+   "pages": [
+    5,
+    5
+   ],
+   "checklist": [
+    "Whitish to cream cap, 5–10 cm, bruising yellowish-brown to tawny",
+    "Blunt, forked, net-like ridges running far down the stalk",
+    "Thick, firm, whitish flesh; mild odor",
+    "White spore print",
+    "In litter under pine, Douglas-fir, and madrone; late fall to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "name": "Matsutake",
+     "sci": "Tricholoma magnivelare",
+     "level": "edible",
+     "tell": "Also bruises tawny, but has true gills that don't run down the stalk, a veil, and a strong spicy odor."
+    },
+    {
+     "name": "Leucopaxillus albissimus",
+     "sci": "",
+     "level": "inedible",
+     "tell": "Large and white with true gills, growing from dense white mycelium, often with redwood or eucalyptus."
+    }
+   ],
+   "src": [
+    "csub"
+   ]
+  },
+  "end_black_trumpet": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Black trumpet",
+   "sci": "Craterellus calicornucopioides",
+   "pages": [
+    10,
+    10
+   ],
+   "checklist": [
+    "Funnel-shaped, 2–7 cm across, with a wavy margin",
+    "Dark gray to blackish when moist, paler when dry",
+    "Underside smooth to slightly wrinkled and pale gray (no gills)",
+    "Pale buff spore print",
+    "Scattered to clustered under tanoak and madrone, also live oak; midwinter to spring"
+   ],
+   "lookalikes": [],
+   "note": "California Fungi lists no lookalikes and recognizes it by its small, dark funnel shape and clustered growth.",
+   "src": [
+    "ccorn"
+   ]
+  },
+  "end_yellowfoot": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Yellowfoot (winter chanterelle)",
+   "sci": "Craterellus tubaeformis (West Coast name may change)",
+   "pages": [
+    6,
+    6
+   ],
+   "checklist": [
+    "Cap 2–4 cm, brown to yellowish-brown, trumpet-shaped with a depressed or hollow center",
+    "Buff-brown blunt ridges, widely spaced and cross-veined, running down the stalk",
+    "Buff-brown stalk, smooth, flattened or grooved, sometimes hollow",
+    "Pale buff to white spore print",
+    "On soil, moss, and rotten wood in conifer woods; peak January–February"
+   ],
+   "lookalikes": [],
+   "note": "Small brown mushrooms on rotten wood include deadly Galerina, which has true gills, a ring, and a rusty-brown spore print.",
+   "src": [
+    "ctub",
+    "gal"
+   ]
+  },
+  "end_turbinellus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Woolly (scaly) chanterelle",
+   "sci": "Turbinellus floccosus",
+   "pages": [
+    8,
+    8
+   ],
+   "danger": "Some people get stomach upset from it. Not a chanterelle; do not eat.",
+   "features": [
+    "Cylindrical when young, becoming vase- or funnel-shaped, up to 15 cm",
+    "Yellow-orange to reddish-orange cap, coarsely scaly, especially in the center",
+    "Stout stalk hollow nearly to the base",
+    "Wrinkled or ridged yellow underside fading to cream-buff",
+    "Mixed woods; late fall to early winter"
+   ],
+   "src": [
+    "turb"
+   ]
+  },
+  "end_omphalotus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Western jack-o'-lantern",
+   "sci": "Omphalotus olivascens",
+   "pages": [
+    40,
+    40
+   ],
+   "danger": "Causes severe vomiting and diarrhea. Not a chanterelle.",
+   "features": [
+    "Clustered at the base of hardwood stumps or from buried roots",
+    "Cap 6–18 cm, dull orange to orange-brown, developing olive tones",
+    "True gills running down the stalk",
+    "Thin, pliant orange flesh",
+    "Glows faint green after several minutes in a fully dark room",
+    "Most common with oaks and eucalyptus; late fall to mid-winter"
+   ],
+   "note": "Arora points chanterelle hunters to this page.",
+   "src": [
+    "omph"
+   ]
+  },
+  "end_hygrophoropsis": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "False chanterelle",
+   "sci": "Hygrophoropsis aurantiaca",
+   "pages": [
+    43,
+    43
+   ],
+   "danger": "Edibility is disputed; California Fungi doesn't recommend eating it.",
+   "features": [
+    "Cap 2.5–7 cm, orange to orange-brown, dry and finely velvety",
+    "Narrow, crowded true gills that fork repeatedly, brighter orange than the cap",
+    "Thin flesh",
+    "White spore print",
+    "On woody debris, wood chips, and mulch, especially in Bay Area parks"
+   ],
+   "src": [
+    "hygr"
+   ]
+  },
+  "end_rubidus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Candy cap",
+   "sci": "Lactarius rubidus",
+   "pages": [
+    22,
+    22
+   ],
+   "checklist": [
+    "Stalk snaps cleanly like chalk (a stalk that bends rules it out)",
+    "Thin, watery, whey-like latex that doesn't change color or stain a tissue yellow",
+    "Cap dry and finely bumpy, never shiny or sticky; rusty- to brownish-orange; 1.5–4.5 cm",
+    "Faintly sweet when fresh; strong maple-syrup odor once dried",
+    "A tiny taste of the flesh is mild, not peppery (spit it out)",
+    "Cream-buff spore print",
+    "On duff, moss, or rotting wood under conifers, oaks, or mixed woods; mid to late winter"
+   ],
+   "lookalikes": [
+    {
+     "name": "Deadly galerina",
+     "sci": "Galerina marginata / autumnalis",
+     "level": "deadly",
+     "tell": "Can grow on the same logs. Sticky smooth cap, rusty-brown spore print, a ring, no latex, and a stalk that bends instead of snapping."
+    },
+    {
+     "name": "Yellow-staining milk cap",
+     "sci": "Lactarius xanthogalactus",
+     "level": "toxic",
+     "tell": "Zoned cap; opaque white latex that turns yellow quickly; usually peppery."
+    },
+    {
+     "name": "Red hot milk cap",
+     "sci": "Lactarius rufus",
+     "level": "toxic",
+     "tell": "Brick-red; opaque white latex; strongly acrid. Under pine or Sitka spruce north of San Francisco."
+    },
+    {
+     "name": "Other red-brown Lactarius",
+     "sci": "L. subviscidus, L. luculentus and others",
+     "level": "inedible",
+     "tell": "Sticky or shiny caps, opaque or color-changing latex, or acrid taste."
+    }
+   ],
+   "note": "Pick with your fingers, snap each stalk, and check the latex on every one. Candy caps are often dried before cooking, which also confirms the maple smell.",
+   "src": [
+    "lrub",
+    "candy",
+    "bams",
+    "lxan",
+    "lrufus",
+    "gal"
+   ]
+  },
+  "end_rufulus": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Rufous candy cap",
+   "sci": "Lactarius rufulus",
+   "pages": [
+    14,
+    32
+   ],
+   "checklist": [
+    "Stalk snaps cleanly like chalk",
+    "Thin, watery, whey-like latex that doesn't change color",
+    "Cap dry, brick-red to reddish-orange, often larger than L. rubidus",
+    "Stalk solid, with spiky orange hairs at the base",
+    "Weaker maple odor than L. rubidus once dried",
+    "In duff under coast live oak; common south of the Bay Area, uncommon north"
+   ],
+   "lookalikes": [
+    {
+     "name": "Red hot milk cap",
+     "sci": "Lactarius rufus",
+     "level": "toxic",
+     "tell": "Similar size and color, but opaque white latex, strongly acrid taste, and under pine or spruce, not oak."
+    },
+    {
+     "name": "Yellow-staining milk cap",
+     "sci": "Lactarius xanthogalactus",
+     "level": "toxic",
+     "tell": "Zoned cap; latex turns yellow."
+    },
+    {
+     "name": "Deadly galerina",
+     "sci": "Galerina marginata",
+     "level": "deadly",
+     "tell": "Rusty-brown spores, a ring, no latex, stalk bends instead of snapping."
+    }
+   ],
+   "src": [
+    "lruf",
+    "lrufus",
+    "candy",
+    "bams",
+    "gal"
+   ]
+  },
+  "end_not_candy": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Not a candy cap",
+   "sci": "",
+   "pages": [
+    14,
+    32
+   ],
+   "danger": "A stalk that bends instead of snapping means it isn't a milk cap at all. Small brown mushrooms on wood with a ring and rusty-brown spores may be deadly Galerina.",
+   "features": [
+    "Candy caps have a dry, finely bumpy cap and a stalk that snaps",
+    "Sticky or shiny caps point to other Lactarius, some of them acrid or poisonous"
+   ],
+   "src": [
+    "candy",
+    "gal"
+   ]
+  },
+  "end_hydnum_rep": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Hedgehog",
+   "sci": "Hydnum \"repandum\" group (California name unsettled)",
+   "pages": [
+    203,
+    203
+   ],
+   "checklist": [
+    "Soft, brittle cream spines under the cap (no gills, no pores)",
+    "Cap 2–12 cm, cream to buff-orange, dry, with no central navel",
+    "Thick, pale, brittle flesh; mild odor",
+    "Bruises orange-brown",
+    "White spore print",
+    "On the ground under conifers (often Bishop pine or Douglas-fir); mid-winter to early spring"
+   ],
+   "lookalikes": [
+    {
+     "name": "Chanterelles",
+     "sci": "Cantharellus",
+     "level": "edible",
+     "tell": "Similar color, but ridges instead of spines under the cap."
+    },
+    {
+     "name": "Bleeding tooth",
+     "sci": "Hydnellum peckii",
+     "level": "inedible",
+     "tell": "Young cap white with red droplets, later dark brown and knobby. Inedible and very acrid."
+    }
+   ],
+   "note": "California Fungi says true Hydnum repandum isn't known from California; two or three species hide under this name. All are hedgehogs. Can be bitter unless well cooked.",
+   "src": [
+    "hrep",
+    "hore",
+    "hpeck"
+   ]
+  },
+  "end_hydnum_oreg": {
+   "kind": "species",
+   "badge": "target",
+   "name": "Belly-button hedgehog",
+   "sci": "Hydnum oregonense",
+   "pages": [
+    202,
+    202
+   ],
+   "checklist": [
+    "Soft cream-buff spines under the cap (no gills, no pores)",
+    "Small cap, about 2.5–5 cm, dull pale orange to tawny, with a dent or navel in the center",
+    "Slender stalk, paler than the cap",
+    "Brittle whitish flesh that slowly turns orange when cut",
+    "White spore print",
+    "Mixed woods with tanoak and madrone, or with Douglas-fir and other conifers; mid-winter to early spring"
+   ],
+   "lookalikes": [
+    {
+     "name": "Larger hedgehogs",
+     "sci": "Hydnum \"repandum\" group",
+     "level": "edible",
+     "tell": "Bigger and stouter, without a navel. Also edible."
+    },
+    {
+     "name": "Chanterelles",
+     "sci": "Cantharellus",
+     "level": "edible",
+     "tell": "Ridges instead of spines."
+    }
+   ],
+   "note": "Long called Hydnum umbilicatum in California.",
+   "src": [
+    "hore",
+    "horeME"
+   ]
+  },
+  "end_hericium_erin": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Lion's mane",
+   "sci": "Hericium erinaceus",
+   "pages": [
+    200,
+    200
+   ],
+   "checklist": [
+    "One unbranched rounded clump of hanging spines",
+    "Spines long, up to 5–6 cm, slender and pointed",
+    "White when fresh, yellowing with age",
+    "From branch scars of living hardwoods or on fallen hardwood logs",
+    "Late fall to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "name": "Bear's head",
+     "sci": "Hericium abietis",
+     "level": "edible",
+     "tell": "Branched with short spines; on conifers. Also edible."
+    }
+   ],
+   "note": "Best when young and the spines are still white to cream.",
+   "src": [
+    "heri",
+    "habi"
+   ]
+  },
+  "end_hericium_abiet": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Bear's head tooth",
+   "sci": "Hericium abietis",
+   "pages": [
+    199,
+    199
+   ],
+   "checklist": [
+    "Compact, branched body with dense clusters of hanging spines at the branch tips",
+    "Spines short, about 0.5–1 cm",
+    "Off-white, cream, pale pinkish, or ochre",
+    "On conifer stumps or logs; often fruits on the same log year after year",
+    "Shortly after the fall rains begin, into mid-season"
+   ],
+   "lookalikes": [
+    {
+     "name": "Lion's mane",
+     "sci": "Hericium erinaceus",
+     "level": "edible",
+     "tell": "Unbranched, long spines, on hardwoods."
+    }
+   ],
+   "src": [
+    "habi",
+    "heri"
+   ]
+  },
+  "end_chanterelles": {
+   "kind": "group",
+   "name": "Chanterelles",
+   "pages": [
+    1,
+    13
+   ],
+   "also": [
+    43
+   ],
+   "note": "Not one of the species built so far. Check the book pages, including page 43 for gilled lookalikes."
+  },
+  "end_milkcaps": {
+   "kind": "group",
+   "name": "Milk Caps and Russulas",
+   "pages": [
+    14,
+    32
+   ]
+  },
+  "end_dark": {
+   "kind": "group",
+   "name": "Miscellaneous Dark-spored Gilled Mushrooms",
+   "pages": [
+    124,
+    151
+   ]
+  },
+  "end_light_noring": {
+   "kind": "group",
+   "name": "Miscellaneous Light-spored Gilled Mushrooms without a Ring",
+   "pages": [
+    33,
+    62
+   ]
+  },
+  "end_light_ring": {
+   "kind": "group",
+   "name": "Miscellaneous Light-spored Gilled Mushrooms with a Ring",
+   "pages": [
+    81,
+    99
+   ]
+  },
+  "end_boletes": {
+   "kind": "group",
+   "name": "Boletes",
+   "pages": [
+    152,
+    183
+   ]
+  },
+  "end_polypores": {
+   "kind": "group",
+   "name": "Polypores",
+   "pages": [
+    184,
+    197
+   ]
+  },
+  "end_teeth": {
+   "kind": "group",
+   "name": "Teeth Fungi",
+   "pages": [
+    198,
+    207
+   ]
+  },
+  "end_coral": {
+   "kind": "group",
+   "name": "Coral and Club Fungi",
+   "pages": [
+    208,
+    214
+   ]
+  },
+  "end_puffballs": {
+   "kind": "group",
+   "name": "Puffballs and Earthstars",
+   "pages": [
+    215,
+    227
+   ]
+  },
+  "end_other": {
+   "kind": "group",
+   "name": "Other Mushrooms",
+   "pages": [
+    240,
+    251
+   ]
+  },
+  "sp_Agaricus_xanthodermus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Yellow stainer",
+   "sci": "Agaricus xanthodermus",
+   "pages": [
+    110,
+    110
+   ],
+   "features": [
+    "White cap with a pale brown center, 5–17 cm",
+    "Cap edge and stalk base bruise yellow quickly",
+    "Phenol (inky) odor, stronger when cooked",
+    "Free gills, pale to pink to blackish-brown; chocolate-brown spore print",
+    "Parks, gardens, grass, and woods; most of the year, peak early fall to mid-winter"
+   ],
+   "note": "One of California's most common Agaricus. Causes stomach upset for most people.",
+   "src": [
+    "caf_Agaricus_xanthodermus"
+   ]
+  },
+  "sp_Agaricus_californicus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "California agaricus",
+   "sci": "Agaricus californicus",
+   "pages": [
+    111,
+    111
+   ],
+   "features": [
+    "Cap 4–11 cm, white at the margin shading to a gray-brown center",
+    "Faint phenol odor; bruises pale yellow slowly",
+    "Gills pallid, then bright pink, then blackish-brown",
+    "Ring with a distinctive thickened rim",
+    "Lawns, gardens, and under trees"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Bigger, stronger phenol odor, yellows faster.",
+     "name": "Yellow stainer",
+     "sci": "Agaricus xanthodermus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_californicus"
+   ]
+  },
+  "sp_Agaricus_deardorffensis": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Flat-top agaricus",
+   "sci": "Agaricus deardorffensis",
+   "pages": [
+    108,
+    108
+   ],
+   "features": [
+    "Cap 7–19 cm, white with fine gray-brown scales concentrated at the center",
+    "Flesh slowly turns wine-colored when cut",
+    "Phenol odor",
+    "Gills whitish, then pink, then blackish-brown",
+    "Disturbed ground under conifers, early to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Tawny-brown scales and an almond odor.",
+     "name": "The prince",
+     "sci": "Agaricus augustus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_deardorffensis"
+   ]
+  },
+  "sp_Agaricus_hondensis": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Agaricus hondensis",
+   "sci": "Agaricus hondensis",
+   "pages": [
+    114,
+    114
+   ],
+   "features": [
+    "Cap 7–14 cm, white to gray-brown center with flat pinkish- to lilac-brown scales",
+    "Faint phenol odor",
+    "Thick felt-like ring",
+    "Bulbous stalk base",
+    "Mixed woods, late fall to early spring"
+   ],
+   "src": [
+    "caf_Agaricus_hondensis"
+   ]
+  },
+  "sp_Agaricus_augustus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "The prince",
+   "sci": "Agaricus augustus",
+   "pages": [
+    106,
+    106
+   ],
+   "checklist": [
+    "Large cap, 6–32 cm, with yellow-brown to brown scales",
+    "Sweet almond or anise odor",
+    "Free gills, pale then blackish-brown; chocolate-brown spore print",
+    "Stalk smooth above the ring, scaly below",
+    "Warm months, especially late summer; common along the coast after fog"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Gray-brown scales, phenol odor, flesh turns wine-colored.",
+     "name": "Flat-top agaricus",
+     "sci": "Agaricus deardorffensis",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_augustus"
+   ]
+  },
+  "sp_Agaricus_fissuratus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Horse mushroom",
+   "sci": "Agaricus fissuratus",
+   "pages": [
+    104,
+    104
+   ],
+   "checklist": [
+    "Cap 6–21 cm, cream, smooth to cracked in dry weather",
+    "Sweet odor when fresh; yellows slowly",
+    "Free gills, pale then blackish-brown",
+    "Arcs and rings in grassy areas"
+   ],
+   "note": "Long called Agaricus arvensis in California.",
+   "lookalikes": [
+    {
+     "tell": "Phenol odor and fast yellow bruising.",
+     "name": "Yellow stainer",
+     "sci": "Agaricus xanthodermus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_fissuratus"
+   ]
+  },
+  "sp_Agaricus_moronii": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Agaricus moronii",
+   "sci": "Agaricus moronii",
+   "pages": [
+    100,
+    100
+   ],
+   "checklist": [
+    "Cap 6–12 cm, white to cream, bruising tawny-brown",
+    "Anise odor; bruises slowly but persistently yellow",
+    "Stocky with a bulbous base",
+    "Under oaks at low elevations (fall) or montane conifers (spring)"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Phenol odor; yellowing fades within minutes.",
+     "name": "Yellow stainer",
+     "sci": "Agaricus xanthodermus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_moronii"
+   ]
+  },
+  "sp_Agaricus_bernardii": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Agaricus bernardii",
+   "sci": "Agaricus bernardii",
+   "pages": [
+    119,
+    119
+   ],
+   "checklist": [
+    "Short, stocky white cap, 7–16 cm, often with warts or cottony scales",
+    "Flesh turns reddish-orange when cut",
+    "Briny odor",
+    "Sheathing veil forming a ring",
+    "Grass and sandy soils, often near the coast"
+   ],
+   "lookalikes": [
+    {
+     "tell": "No briny odor; flesh doesn't redden.",
+     "name": "Torq",
+     "sci": "Agaricus bitorquis",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_bernardii"
+   ]
+  },
+  "sp_Agaricus_arorae": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Agaricus arorae",
+   "sci": "Agaricus arorae",
+   "pages": [
+    117,
+    117
+   ],
+   "checklist": [
+    "Cap 3–8 cm, hazel- to medium-brown fibrils over a cream background",
+    "Flesh reddens when cut",
+    "Mixed woods, usually with hardwoods, early in the season"
+   ],
+   "note": "Edibility unknown.",
+   "src": [
+    "caf_Agaricus_arorae"
+   ]
+  },
+  "sp_Agaricus_lilaceps": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Cypress agaricus",
+   "sci": "Agaricus lilaceps",
+   "pages": [
+    118,
+    118
+   ],
+   "checklist": [
+    "Very large cap, 8–20 cm, light to chestnut-brown with fibrous scales",
+    "Gills bruise reddish-brown slowly",
+    "Thick stalk 3–5 cm, base discoloring reddish-brown",
+    "Under Monterey cypress, mid to late winter"
+   ],
+   "note": "Uncommon; more frequent around Monterey Bay.",
+   "src": [
+    "caf_Agaricus_lilaceps"
+   ]
+  },
+  "sp_Agaricus_campestris": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Meadow mushroom",
+   "sci": "Agaricus campestris",
+   "pages": [
+    113,
+    113
+   ],
+   "checklist": [
+    "White cap, 5–10 cm",
+    "Free pink gills becoming blackish-brown",
+    "Short stalk tapering to a point; thin fragile ring",
+    "No odor and no staining",
+    "Grass, late summer (watered) to early fall"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Phenol odor and yellow bruising.",
+     "name": "Yellow stainer",
+     "sci": "Agaricus xanthodermus",
+     "level": "toxic"
+    },
+    {
+     "tell": "Faint phenol odor, slow yellowing.",
+     "name": "California agaricus",
+     "sci": "Agaricus californicus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_campestris"
+   ]
+  },
+  "sp_Agaricus_bitorquis": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Torq",
+   "sci": "Agaricus bitorquis",
+   "pages": [
+    121,
+    121
+   ],
+   "checklist": [
+    "Stout white cap, 5–15 cm, often dirty and barely emerging from the soil",
+    "Firm white flesh that doesn't change color",
+    "Sheathing double ring",
+    "Disturbed, packed soil: roadsides, paths, vacant lots"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Briny odor; flesh turns pink to reddish.",
+     "name": "Agaricus bernardii",
+     "sci": "",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Agaricus_bitorquis"
+   ]
+  },
+  "sp_Agaricus_incultorum": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Agaricus incultorum",
+   "sci": "Agaricus incultorum",
+   "pages": [
+    112,
+    112
+   ],
+   "checklist": [
+    "Cap 2.5–6 cm, brown to gray-brown with flat scales, shaggy near the margin",
+    "Gills dingy pink becoming blackish-brown",
+    "Inconspicuous ring",
+    "Disturbed ground: paths, sparse grass, vacant lots; early fall to mid-winter"
+   ],
+   "src": [
+    "caf_Agaricus_incultorum"
+   ]
+  },
+  "sp_Amanita_phalloides": {
+   "kind": "species",
+   "badge": "deadly",
+   "name": "Death cap",
+   "sci": "Amanita phalloides",
+   "pages": [
+    64,
+    65
+   ],
+   "features": [
+    "Cap 3.5–15 cm, smooth, yellowish-green to yellowish-brown, sometimes with a thin white patch",
+    "Margin usually not grooved",
+    "Free white gills becoming cream; white spore print",
+    "Solid stalk with a hanging ring",
+    "Thin white sack-like volva, often at a bulbous base",
+    "Under coast live oak; mostly fall, also summer under watered or fog-drip oaks"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Orange-brown, grooved margin, hollow stalk, thick volva. The differences fade with age.",
+     "name": "Coccora",
+     "sci": "Amanita calyptroderma",
+     "level": "caution"
+    },
+    {
+     "tell": "Cream-colored; fruits in spring rather than fall.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Amanita_phalloides"
+   ]
+  },
+  "sp_Amanita_ocreata": {
+   "kind": "species",
+   "badge": "deadly",
+   "name": "Western destroying angel",
+   "sci": "Amanita ocreata",
+   "pages": [
+    66,
+    66
+   ],
+   "features": [
+    "Cap 5–13 cm, white to cream, smooth, not grooved",
+    "White to cream gills; white spore print",
+    "Fragile ragged ring, often collapsed against the stalk",
+    "Bulbous base in a thin white sack",
+    "Under coast live oak, late winter to spring"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Pinkish-buff with a cottony patch, grooved margin, no ring.",
+     "name": "Spring amanita",
+     "sci": "Amanita velosa",
+     "level": "caution"
+    },
+    {
+     "name": "Volvariella speciosa",
+     "sci": "Volvopluteus gloiocephalus",
+     "level": "edible",
+     "tell": "No ring and salmon-pink spores."
+    }
+   ],
+   "src": [
+    "caf_Amanita_ocreata"
+   ]
+  },
+  "sp_Amanita_muscaria": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Fly agaric",
+   "sci": "Amanita muscaria",
+   "pages": [
+    77,
+    77
+   ],
+   "features": [
+    "Cap 6–39 cm, red, with white (or yellowish) warts; grooved margin",
+    "White gills; white spore print",
+    "Skirt-like ring",
+    "Volva of 2–3 concentric rings on a bulbous base",
+    "Mostly under Monterey and Bishop pine, early winter"
+   ],
+   "note": "Often fruits in the same pine habitat as the king bolete.",
+   "src": [
+    "caf_Amanita_muscaria"
+   ]
+  },
+  "sp_Amanita_pantherina": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Panther amanita",
+   "sci": "Amanita pantherina",
+   "pages": [
+    78,
+    78
+   ],
+   "features": [
+    "Cap 4–15 cm, buff-yellow to dark brown, with pointed white warts; grooved margin",
+    "White gills; white spore print",
+    "Skirt-like ring",
+    "Bulb at the stalk base",
+    "Under pine (often Monterey pine in parks), midwinter to spring"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Yellower cap.",
+     "name": "Gemmed amanita",
+     "sci": "Amanita gemmata",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Amanita_pantherina"
+   ]
+  },
+  "sp_Amanita_gemmata": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Gemmed amanita",
+   "sci": "Amanita gemmata",
+   "pages": [
+    79,
+    79
+   ],
+   "features": [
+    "Yellow cap with white warts",
+    "Common in conifer and mixed forests throughout California"
+   ],
+   "note": "A species complex. California Fungi refers to Amanitaceae.org and California Mushrooms for a full description.",
+   "src": [
+    "caf_Amanita_gemmata"
+   ]
+  },
+  "sp_Amanita_calyptroderma": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Coccora",
+   "sci": "Amanita calyptroderma",
+   "pages": [
+    68,
+    68
+   ],
+   "checklist": [
+    "Cap 8–25 cm, orange-brown (sometimes yellow or white), sticky, with a thick white patch",
+    "Margin conspicuously grooved",
+    "White to cream gills; white spore print",
+    "Hollow to stuffed stalk with a fragile hanging ring",
+    "Thick white sack-like cup standing up from the base",
+    "Mixed woods, late fall to early winter"
+   ],
+   "note": "California Fungi says only collectors with years of local experience should eat it.",
+   "lookalikes": [
+    {
+     "tell": "Smooth olive cap, ungrooved margin, solid stalk, thin volva.",
+     "name": "Death cap",
+     "sci": "Amanita phalloides",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Amanita_calyptroderma"
+   ]
+  },
+  "sp_Amanita_augusta": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Amanita augusta",
+   "sci": "Amanita augusta",
+   "pages": [
+    80,
+    80
+   ],
+   "checklist": [
+    "Cap 4–12 cm, light brown to buff-brown with yellowish to buff warts",
+    "White gills tinged yellow near the margin; white spore print",
+    "Fragile skirt-like ring, often with a yellow edge",
+    "Yellowish to gray warts in rings on the basal bulb",
+    "Mixed woods, late fall to mid-winter"
+   ],
+   "note": "Long called Amanita franchetii in California.",
+   "src": [
+    "caf_Amanita_augusta"
+   ]
+  },
+  "sp_Amanita_novinupta": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Amanita novinupta",
+   "sci": "Amanita novinupta",
+   "pages": [
+    75,
+    75
+   ],
+   "checklist": [
+    "Cap 5–14 cm, pale, blotched pinkish-buff, with white to pinkish warts",
+    "Margin not grooved",
+    "Milky-white gills; white spore print",
+    "Ring present; scaly or collar-like volva",
+    "Under oaks, especially coast live oak, late winter to spring"
+   ],
+   "note": "Formerly called Amanita rubescens locally.",
+   "lookalikes": [
+    {
+     "tell": "Cottony patch, no ring.",
+     "name": "Spring amanita",
+     "sci": "Amanita velosa",
+     "level": "caution"
+    },
+    {
+     "tell": "Can fruit alongside; cream-colored.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Amanita_novinupta"
+   ]
+  },
+  "sp_Amanita_velosa": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Spring amanita",
+   "sci": "Amanita velosa",
+   "pages": [
+    71,
+    71
+   ],
+   "checklist": [
+    "Cap 5–11 cm, pinkish-buff to orange-buff, with a cottony white patch",
+    "Margin conspicuously grooved",
+    "White gills; white spore print",
+    "No ring (a faint zone at most)",
+    "Spring, under coast live oak"
+   ],
+   "lookalikes": [
+    {
+     "tell": "White to cream, may turn pale buff with age; has a ring and an ungrooved margin.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    },
+    {
+     "tell": "Warts rather than a cottony patch, and a ring.",
+     "name": "Amanita novinupta",
+     "sci": "",
+     "level": "caution"
+    }
+   ],
+   "src": [
+    "caf_Amanita_velosa"
+   ]
+  },
+  "sp_Amanita_pachycolea": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Western grisette",
+   "sci": "Amanita pachycolea",
+   "pages": [
+    72,
+    72
+   ],
+   "checklist": [
+    "Cap 8–18 cm, dark brown fading lighter, deeply grooved margin",
+    "White gills with brown edges; white spore print",
+    "No ring",
+    "Thick white membranous sack, can stain rusty",
+    "Mixed woods, mid-fall to mid-winter"
+   ],
+   "src": [
+    "caf_Amanita_pachycolea"
+   ]
+  },
+  "sp_Amanita_vaginata": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Grisette",
+   "sci": "Amanita vaginata",
+   "pages": [
+    73,
+    73
+   ],
+   "checklist": [
+    "Cap 5.5–10 cm, grayish, grooved margin; white patches that fade ochre",
+    "White gills; white spore print",
+    "No ring; stalk not bulbous",
+    "Thin white sack flaring gradually from the base",
+    "Mixed woods, late fall to mid-winter"
+   ],
+   "src": [
+    "caf_Amanita_vaginata"
+   ]
+  },
+  "sp_Amanita_constricta": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Amanita constricta",
+   "sci": "Amanita constricta",
+   "pages": [
+    73,
+    73
+   ],
+   "checklist": [
+    "Cap 6–12 cm, gray to brownish-gray, grooved margin; veil patches bruising reddish-brown",
+    "Whitish to pale gray gills; white spore print",
+    "No ring",
+    "Volva fused to the stalk except for a flaring rim",
+    "Under oaks or tanoak, after fall rains to mid-winter"
+   ],
+   "src": [
+    "caf_Amanita_constricta"
+   ]
+  },
+  "sp_Amanita_protecta": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Amanita protecta",
+   "sci": "Amanita protecta",
+   "pages": [
+    73,
+    73
+   ],
+   "checklist": [
+    "Cap 4–14 cm, pale gray-brown, grooved margin",
+    "White gills with gray-brown edges; white spore print",
+    "No ring; stalk zoned with gray fibrils",
+    "Volva crumbles into gray-edged patches and a short collar",
+    "Under coast live oak and Monterey pine, mid to late winter"
+   ],
+   "src": [
+    "caf_Amanita_protecta"
+   ]
+  },
+  "sp_Volvopluteus_gloiocephalus": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Big sheath mushroom",
+   "sci": "Volvopluteus gloiocephalus",
+   "pages": [
+    74,
+    74
+   ],
+   "checklist": [
+    "Cap 6–14 cm, white to grayish, sticky when moist, usually with a bump",
+    "Free gills, white becoming salmon-colored",
+    "White membranous sack at the base; no ring",
+    "Salmon-pink spore print",
+    "Disturbed ground: fields, compost, lawns, chip beds"
+   ],
+   "note": "Edible, of variable quality, but easily mistaken for an Amanita. A spore print settles it.",
+   "lookalikes": [
+    {
+     "tell": "White spores, has a ring.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Volvopluteus_gloiocephalus"
+   ]
+  },
+  "sp_Gomphus_clavatus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Pig's ears",
+   "sci": "Gomphus clavatus",
+   "pages": [
+    7,
+    7
+   ],
+   "checklist": [
+    "Club-shaped at first, opening into a lopsided vase up to 10 cm",
+    "Wrinkled, ridged underside, lilac when young",
+    "Short solid stalk, often fused with neighbors",
+    "Clusters and arcs under conifers, late fall to mid-winter"
+   ],
+   "note": "Often mediocre locally; often has fly larvae.",
+   "lookalikes": [
+    {
+     "tell": "Orange scaly cap, not lilac underneath.",
+     "name": "Woolly (scaly) chanterelle",
+     "sci": "Turbinellus floccosus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Gomphus_clavatus"
+   ]
+  },
+  "sp_Polyozellus_multiplex": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Blue chanterelle",
+   "sci": "Polyozellus multiplex",
+   "pages": [
+    12,
+    12
+   ],
+   "checklist": [
+    "Dense clusters of blue to purplish caps",
+    "Wrinkled underside",
+    "On the ground under spruce and fir",
+    "In California only in the northwest corner of the state"
+   ],
+   "note": "Edible but mediocre. A species complex; not a true chanterelle.",
+   "src": [
+    "caf_Polyozellus_multiplex"
+   ]
+  },
+  "sp_Sarcodon_imbricatus": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Hawk's wing",
+   "sci": "Sarcodon imbricatus",
+   "pages": [
+    205,
+    205
+   ],
+   "checklist": [
+    "Cap 5–25 cm with coarse, upturned dark brown to blackish scales",
+    "Brown spines 0.5–1 cm",
+    "Brown spore print",
+    "Mixed woods, after fall rains through mid-winter"
+   ],
+   "note": "Edible only when young and not bitter; mountain collections are better than coastal ones.",
+   "src": [
+    "caf_Sarcodon_imbricatus"
+   ]
+  },
+  "sp_Hydnellum_peckii": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Bleeding tooth",
+   "sci": "Hydnellum peckii",
+   "pages": [
+    206,
+    206
+   ],
+   "checklist": [
+    "Young cap white, oozing deep red droplets",
+    "Older caps dark brown to reddish-brown and knobby",
+    "Spines underneath",
+    "Very acrid"
+   ],
+   "src": [
+    "caf_Hydnellum_peckii"
+   ]
+  },
+  "sp_Pseudohydnum_gelatinosum": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Toothed jelly fungus",
+   "sci": "Pseudohydnum gelatinosum",
+   "pages": [
+    201,
+    201
+   ],
+   "checklist": [
+    "Translucent, rubbery, fan- to tongue-shaped, 2–5 cm",
+    "Whitish to gray, browning with age",
+    "Tiny gray spines underneath",
+    "Short side stalk",
+    "On conifer logs and stumps, late fall to mid-winter"
+   ],
+   "note": "Edible, even raw, but bland.",
+   "src": [
+    "caf_Pseudohydnum_gelatinosum"
+   ]
+  },
+  "sp_Boletus_edulis": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "King bolete (porcini)",
+   "sci": "Boletus edulis",
+   "pages": [
+    152,
+    158
+   ],
+   "checklist": [
+    "Cap 7–25 cm, yellow-brown to reddish-brown, smooth to wrinkled",
+    "Pores small, whitish, then yellow, then yellowish-green; no blue bruising",
+    "Thick, club-shaped stalk with a white net at the top",
+    "Olive-brown spore print",
+    "Mainly under Bishop and Monterey pine; big flushes after the first soaking fall rains"
+   ],
+   "note": "Fly agarics often fruit in the same pine habitat.",
+   "lookalikes": [
+    {
+     "tell": "Suede-like cap, pores bruise blue, red lower stalk with no net, bitter.",
+     "name": "Red-stemmed bitter bolete",
+     "sci": "Caloboletus rubripes",
+     "level": "inedible"
+    },
+    {
+     "tell": "Mixed woods, darker cap with a whitish bloom when young.",
+     "name": "Queen bolete",
+     "sci": "Boletus regineus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Boletus_edulis"
+   ]
+  },
+  "sp_Boletus_regineus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Queen bolete",
+   "sci": "Boletus regineus",
+   "pages": [
+    159,
+    159
+   ],
+   "checklist": [
+    "Cap 7–14 cm, whitish bloom when young, then medium to dark brown",
+    "Pores whitish to yellow to olive; no blue bruising",
+    "Stalk netted at the top, more equal at maturity",
+    "Dull olive-brown spore print",
+    "Mixed hardwood/conifer woods, shortly after fall rains"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Mostly with pine; cap margin slightly overlaps the pores.",
+     "name": "King bolete (porcini)",
+     "sci": "Boletus edulis",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Boletus_regineus"
+   ]
+  },
+  "sp_Butyriboletus_persolidus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Butter bolete",
+   "sci": "Butyriboletus persolidus",
+   "pages": [
+    163,
+    163
+   ],
+   "checklist": [
+    "Cap 7–14 cm, cream to yellow-brown with rusty to reddish tints",
+    "Pale to lemon-yellow pores that bruise blue",
+    "Stalk yellow, netted on the upper half, often club-shaped",
+    "Under oaks and tanoak, shortly after fall rains"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Red lower stalk without a net; bitter.",
+     "name": "Red-stemmed bitter bolete",
+     "sci": "Caloboletus rubripes",
+     "level": "inedible"
+    }
+   ],
+   "src": [
+    "caf_Butyriboletus_persolidus"
+   ]
+  },
+  "sp_Caloboletus_rubripes": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Red-stemmed bitter bolete",
+   "sci": "Caloboletus rubripes",
+   "pages": [
+    162,
+    162
+   ],
+   "checklist": [
+    "Cap 6–16 cm, buff-brown, suede-like, cracking in dry weather",
+    "Cream-yellow pores that bruise blue instantly",
+    "Stalk yellow at the top, red to reddish-purple below, no net",
+    "Bitter taste",
+    "Mixed woods, Coast Ranges and Sierra, after fall rains"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Pores don't blue; white netted stalk; mild taste.",
+     "name": "King bolete (porcini)",
+     "sci": "Boletus edulis",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Caloboletus_rubripes"
+   ]
+  },
+  "sp_Xerocomellus_atropurpureus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Xerocomellus atropurpureus",
+   "sci": "Xerocomellus atropurpureus",
+   "pages": [
+    165,
+    165
+   ],
+   "checklist": [
+    "Cap 4–11 cm, brown to blackish-brown, velvety, with a whitish bloom when young",
+    "Pores pale to yellowish-green, often bruising blue",
+    "Reddish stalk over yellow, yellow at the base",
+    "Olive-brown spore print",
+    "Under conifers, especially Douglas-fir and redwood; early fall to mid-winter"
+   ],
+   "note": "Long called Boletus zelleri. Often has fly larvae.",
+   "src": [
+    "caf_Xerocomellus_atropurpureus"
+   ]
+  },
+  "sp_Aureoboletus_mirabilis": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Admirable bolete",
+   "sci": "Aureoboletus mirabilis",
+   "pages": [
+    164,
+    164
+   ],
+   "checklist": [
+    "Cap 7–14 cm, maroon to dark reddish-brown, coarsely matted or scaly",
+    "Cream-yellow to yellowish-green pores, not bluing",
+    "Stalk strongly netted at the top",
+    "Often on mossy conifer logs and stumps, especially hemlock",
+    "Coast from Mendocino County north, after fall rains"
+   ],
+   "src": [
+    "caf_Aureoboletus_mirabilis"
+   ]
+  },
+  "sp_Rubroboletus_eastwoodiae": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Satan's bolete",
+   "sci": "Rubroboletus eastwoodiae",
+   "pages": [
+    168,
+    168
+   ],
+   "features": [
+    "Cap 10–22 cm, pale gray to olive-buff, pinkish at the margin with age",
+    "Dark red pores fading reddish-orange",
+    "Massive, abruptly bulbous stalk with pink to wine-red net above",
+    "Nearly every part bruises blue",
+    "Under oaks, especially coast live oak, late fall to early winter"
+   ],
+   "src": [
+    "caf_Rubroboletus_eastwoodiae"
+   ]
+  },
+  "sp_Rubroboletus_pulcherrimus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Rubroboletus pulcherrimus",
+   "sci": "Rubroboletus pulcherrimus",
+   "pages": [
+    167,
+    167
+   ],
+   "features": [
+    "Cap 9–17 cm, uneven, matted",
+    "Dull red pores bruising blue",
+    "Club-shaped stalk with coarse red net on the upper two-thirds",
+    "Mixed coastal forest north of San Francisco"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Abruptly bulbous, short and squat.",
+     "name": "Satan's bolete",
+     "sci": "Rubroboletus eastwoodiae",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Rubroboletus_pulcherrimus"
+   ]
+  },
+  "sp_Leccinum_manzanitae": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Manzanita bolete",
+   "sci": "Leccinum manzanitae",
+   "pages": [
+    174,
+    174
+   ],
+   "checklist": [
+    "Cap 5–18 cm, dark red to reddish-brown, sticky, pitted with flat fibers",
+    "Pores pale to olive, staining dark brown",
+    "Club-shaped white stalk with small black scabers",
+    "Flesh darkens when cut (best seen in young ones)",
+    "Under madrone and manzanita, fall to mid-winter"
+   ],
+   "note": "Many people prefer it dried.",
+   "src": [
+    "caf_Leccinum_manzanitae"
+   ]
+  },
+  "sp_Leccinum_scabrum": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Birch bolete",
+   "sci": "Leccinum scabrum",
+   "pages": [
+    169,
+    169
+   ],
+   "checklist": [
+    "Cap 5–14 cm, dull tan to medium or olive-brown",
+    "Cream-buff pores",
+    "Stalk with black scabers",
+    "Flesh doesn't blue (or only faintly)",
+    "Only under planted birches in town"
+   ],
+   "src": [
+    "caf_Leccinum_scabrum"
+   ]
+  },
+  "sp_Suillus_pungens": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Slippery jack",
+   "sci": "Suillus pungens",
+   "pages": [
+    176,
+    176
+   ],
+   "checklist": [
+    "Slimy cap 5–13 cm, white, then olive-gray, then rusty and yellow-brown",
+    "White to cream pores that weep milky droplets when young",
+    "Stalk dotted with glands that darken",
+    "Pungent odor",
+    "Abundant under Monterey pine"
+   ],
+   "note": "Soft texture; often has fly larvae. Often grows with the pine spike (Chroogomphus vinicolor).",
+   "src": [
+    "caf_Suillus_pungens"
+   ]
+  },
+  "sp_Suillus_brevipes": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Short-stemmed slippery jack",
+   "sci": "Suillus brevipes",
+   "pages": [
+    175,
+    175
+   ],
+   "checklist": [
+    "Slimy cap 3.5–10 cm, dark brown to vinaceous-brown, fading cinnamon",
+    "Dull yellow pores",
+    "Short white stalk, usually without glands",
+    "Brown spore print",
+    "Under pines, after fall rains to mid-winter"
+   ],
+   "src": [
+    "caf_Suillus_brevipes"
+   ]
+  },
+  "sp_Suillus_lakei": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Western painted suillus",
+   "sci": "Suillus lakei",
+   "pages": [
+    183,
+    183
+   ],
+   "checklist": [
+    "Cap 4–12 cm, dry and fibrous-scaly, reddish-brown over yellow",
+    "Buff-tan pores bruising brown",
+    "Yellow stalk with reddish fibers; base blues when cut",
+    "Under Douglas-fir, late fall to mid-winter"
+   ],
+   "src": [
+    "caf_Suillus_lakei"
+   ]
+  },
+  "sp_Suillus_caerulescens": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Fat jack",
+   "sci": "Suillus caerulescens",
+   "pages": [
+    180,
+    180
+   ],
+   "checklist": [
+    "Sticky cap 6–13 cm, tawny at the center, streaked with peach fibers",
+    "Yellow-brown pores",
+    "Stout stalk, netted and yellow at the top; base blues",
+    "Under Douglas-fir, late fall to mid-winter"
+   ],
+   "src": [
+    "caf_Suillus_caerulescens"
+   ]
+  },
+  "sp_Suillus_tomentosus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Woolly-capped suillus",
+   "sci": "Suillus tomentosus",
+   "pages": [
+    178,
+    178
+   ],
+   "checklist": [
+    "Cap 5–11 cm, pale yellow to buff, sticky, with grayish scales",
+    "Brown to ochre pores, bruising blue slowly",
+    "Coast north of San Francisco, usually with beach pine",
+    "After fall rains to mid-winter"
+   ],
+   "src": [
+    "caf_Suillus_tomentosus"
+   ]
+  },
+  "sp_Suillus_umbonatus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Suillus umbonatus",
+   "sci": "Suillus umbonatus",
+   "pages": [
+    179,
+    179
+   ],
+   "checklist": [
+    "Small sticky cap 2–8 cm, buff to pale olive-gray, often streaked rusty",
+    "Dull ochre, elongated pores radiating from the stalk",
+    "Sticky brownish ring",
+    "With beach pine in conifer woods"
+   ],
+   "note": "Probably edible but untried.",
+   "src": [
+    "caf_Suillus_umbonatus"
+   ]
+  },
+  "sp_Pleurotus_ostreatus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Oyster mushroom",
+   "sci": "Pleurotus ostreatus",
+   "pages": [
+    35,
+    35
+   ],
+   "checklist": [
+    "Fan-shaped cap 5–25 cm, white to grayish-brown",
+    "White gills running down to the base",
+    "Short side stalk or none, hairy at the base",
+    "White spore print",
+    "Overlapping shelves on hardwood logs and stumps, early fall to mid-winter"
+   ],
+   "note": "A few people are allergic to it.",
+   "src": [
+    "caf_Pleurotus_ostreatus"
+   ]
+  },
+  "sp_Flammulina_velutipes": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Velvet foot",
+   "sci": "Flammulina velutipes",
+   "pages": [
+    37,
+    37
+   ],
+   "checklist": [
+    "Small cap 1–3 cm, sticky, reddish- to yellow-brown, paler edge",
+    "White to cream gills",
+    "Stalk velvety and blackish-brown from the base up",
+    "White spore print",
+    "Clustered on hardwood stumps and logs; on the coast, at the base of dying bush lupine"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Ring on the stalk and rusty-brown spore print.",
+     "name": "Deadly galerina",
+     "sci": "Galerina marginata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Flammulina_velutipes"
+   ]
+  },
+  "sp_Pluteus_cervinus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Deer mushroom",
+   "sci": "Pluteus cervinus",
+   "pages": [
+    38,
+    38
+   ],
+   "checklist": [
+    "Cap 5–13 cm, dark brown to gray-brown, smooth",
+    "Free gills, white becoming pink",
+    "Salmon-pink spore print",
+    "On logs, buried wood, sawdust, or chips"
+   ],
+   "note": "Mediocre eating.",
+   "src": [
+    "caf_Pluteus_cervinus"
+   ]
+  },
+  "sp_Tricholomopsis_rutilans": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Plums and custard",
+   "sci": "Tricholomopsis rutilans",
+   "pages": [
+    42,
+    42
+   ],
+   "checklist": [
+    "Cap 3–12 cm, yellow covered with dark red to purple-red fibers",
+    "Yellow gills",
+    "Yellow stalk with reddish fibers",
+    "White spore print",
+    "On conifer stumps and logs, late fall to mid-winter"
+   ],
+   "note": "Mediocre eating.",
+   "src": [
+    "caf_Tricholomopsis_rutilans"
+   ]
+  },
+  "sp_Neolentinus_ponderosus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Neolentinus ponderosus",
+   "sci": "Neolentinus ponderosus",
+   "pages": [
+    39,
+    39
+   ],
+   "checklist": [
+    "Large cap 7–30 cm, buff with brownish scales",
+    "Cream gills with ragged, saw-toothed edges",
+    "Thick, tough stalk",
+    "At conifer stumps and logs, common in the Sierra in summer"
+   ],
+   "note": "Tough: slice thin or parboil.",
+   "src": [
+    "caf_Neolentinus_ponderosus"
+   ]
+  },
+  "sp_Hygrocybe_conica": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Witch's hat",
+   "sci": "Hygrocybe conica",
+   "pages": [
+    44,
+    44
+   ],
+   "checklist": [
+    "Sharply conic cap 2–9 cm, red, orange, yellow, or yellowish-green",
+    "Waxy gills",
+    "All parts bruise and age black",
+    "White spore print",
+    "Under conifers, often Monterey cypress and redwood"
+   ],
+   "src": [
+    "caf_Hygrocybe_conica"
+   ]
+  },
+  "sp_Hygrocybe_punicea": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Scarlet waxy cap",
+   "sci": "Hygrocybe punicea",
+   "pages": [
+    45,
+    45
+   ],
+   "checklist": [
+    "Cap 4–12 cm, shiny, slick",
+    "Waxy, well-spaced reddish-orange to yellow gills",
+    "Stalk strongly streaked lengthwise",
+    "White spore print",
+    "Under coast redwood and hardwoods in winter"
+   ],
+   "note": "Some people are adversely affected by it.",
+   "src": [
+    "caf_Hygrocybe_punicea"
+   ]
+  },
+  "sp_Gliophorus_psittacinus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Parrot mushroom",
+   "sci": "Gliophorus psittacinus",
+   "pages": [
+    46,
+    46
+   ],
+   "checklist": [
+    "Small slimy cap 1.5–4 cm, green when young, turning pink, yellow, or orange",
+    "Gills greenish at first",
+    "Slimy, hollow stalk",
+    "Damp soil and moss, mostly under redwood"
+   ],
+   "note": "Edible but small and slimy.",
+   "src": [
+    "caf_Gliophorus_psittacinus"
+   ]
+  },
+  "sp_Hygrophorus_eburneus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Ivory waxy cap",
+   "sci": "Hygrophorus eburneus",
+   "pages": [
+    47,
+    47
+   ],
+   "checklist": [
+    "Slimy white cap 2.5–7 cm",
+    "Waxy white gills running down the stalk",
+    "Slimy white stalk",
+    "Mixed woods, early to mid-winter"
+   ],
+   "src": [
+    "caf_Hygrophorus_eburneus"
+   ]
+  },
+  "sp_Hygrophorus_subalpinus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Subalpine waxy cap",
+   "sci": "Hygrophorus subalpinus",
+   "pages": [
+    48,
+    48
+   ],
+   "checklist": [
+    "Stocky white cap 6–12 cm, often half-buried",
+    "Waxy white gills, often running down the stalk",
+    "Thick white stalk, often bulbous, with a thin veil remnant low on it",
+    "Mountain conifer duff, spring to mid-summer"
+   ],
+   "src": [
+    "caf_Hygrophorus_subalpinus"
+   ]
+  },
+  "sp_Clitocybe_nuda": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Blewit",
+   "sci": "Clitocybe nuda",
+   "pages": [
+    54,
+    54
+   ],
+   "checklist": [
+    "Cap 4–14 cm, smooth, violet to lilac fading tan",
+    "Close violet to lilac gills fading tan",
+    "Lilac to purple fuzz at the stalk base",
+    "Pale pinkish-buff spore print",
+    "Parks and woods, often in rings; late fall to mid-winter"
+   ],
+   "note": "Probably the Bay Area's most common edible.",
+   "lookalikes": [
+    {
+     "name": "Purple Cortinarius",
+     "sci": "Cortinarius",
+     "level": "toxic",
+     "tell": "Cobwebby veil and rusty-brown spore print. Always take a print."
+    }
+   ],
+   "src": [
+    "caf_Clitocybe_nuda"
+   ]
+  },
+  "sp_Laccaria_a-o": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Laccaria amethysteo-occidentalis",
+   "sci": "Laccaria amethysteo-occidentalis",
+   "pages": [
+    57,
+    57
+   ],
+   "checklist": [
+    "Cap 1–6.5 cm, dark purple to brownish-purple, fibrous to scaly",
+    "Thick, widely spaced bright purple gills",
+    "White spore print",
+    "Mostly under pine"
+   ],
+   "src": [
+    "caf_Laccaria_a-o"
+   ]
+  },
+  "sp_Marasmius_oreades": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Fairy ring mushroom",
+   "sci": "Marasmius oreades",
+   "pages": [
+    51,
+    51
+   ],
+   "checklist": [
+    "Small tan cap 1.5–4 cm with a broad bump",
+    "Well-spaced cream to buff gills, barely attached",
+    "Tough, wiry stalk",
+    "White spore print",
+    "Rings and arcs in lawns and pastures"
+   ],
+   "note": "Discard the tough stalks.",
+   "lookalikes": [
+    {
+     "name": "Sweating mushroom",
+     "sci": "Clitocybe dealbata",
+     "level": "toxic",
+     "tell": "White to grayish cap without a bump; crowded gills running slightly down the stalk."
+    }
+   ],
+   "src": [
+    "caf_Marasmius_oreades"
+   ]
+  },
+  "sp_Lyophyllum_decastes": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Fried chicken mushroom",
+   "sci": "Lyophyllum decastes",
+   "pages": [
+    62,
+    62
+   ],
+   "checklist": [
+    "Dense clumps of gray to gray-brown caps 4–14 cm",
+    "White gills",
+    "White stalks",
+    "White spore print",
+    "Disturbed ground: lawns, trails, dirt lots"
+   ],
+   "note": "Little is known about the edibility of the local forms.",
+   "lookalikes": [
+    {
+     "tell": "Grows on wood with a ring.",
+     "name": "Honey mushroom",
+     "sci": "Armillaria mellea",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Lyophyllum_decastes"
+   ]
+  },
+  "sp_Tricholoma_equestre": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Man on horseback",
+   "sci": "Tricholoma equestre",
+   "pages": [
+    61,
+    61
+   ],
+   "checklist": [
+    "Cap 5–13 cm, yellow, sticky, brownish and scaly at the center",
+    "Notched yellow gills",
+    "Pale yellow stalk",
+    "White spore print",
+    "Sandy soil under coastal pines, late fall to mid-winter"
+   ],
+   "note": "California Fungi rates it edible and choice. Reports from Europe link it to rhabdomyolysis; check current guidance before eating.",
+   "src": [
+    "caf_Tricholoma_equestre"
+   ]
+  },
+  "sp_Clitocybe_nebularis": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Clouded agaric",
+   "sci": "Clitocybe nebularis",
+   "pages": [
+    56,
+    56
+   ],
+   "checklist": [
+    "Large gray to light brownish-gray cap 5–25 cm",
+    "Close white to cream gills",
+    "Foul odor like a rodent cage",
+    "Pale yellow spore print",
+    "Seldom before December"
+   ],
+   "src": [
+    "caf_Clitocybe_nebularis"
+   ]
+  },
+  "sp_Clitocybe_odora": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Anise funnel",
+   "sci": "Clitocybe odora",
+   "pages": [
+    53,
+    53
+   ],
+   "checklist": [
+    "Blue-green to gray-green cap",
+    "Strong anise odor",
+    "Conifer or mixed forest duff; mostly Sierra and Cascades, occasionally coastal"
+   ],
+   "src": [
+    "caf_Clitocybe_odora"
+   ]
+  },
+  "sp_Leucopaxillus_albissimus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Leucopaxillus albissimus",
+   "sci": "Leucopaxillus albissimus",
+   "pages": [
+    58,
+    58
+   ],
+   "checklist": [
+    "Dull cream cap 4–20 cm (up to 30)",
+    "Cream gills running down the stalk",
+    "Stout stalk from dense white mycelium",
+    "White spore print",
+    "Arcs and rings under conifers, also cypress and eucalyptus"
+   ],
+   "note": "Not toxic, but tastes unpleasant.",
+   "src": [
+    "caf_Leucopaxillus_albissimus"
+   ]
+  },
+  "sp_Leucopaxillus_gentianeus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Leucopaxillus gentianeus",
+   "sci": "Leucopaxillus gentianeus",
+   "pages": [
+    59,
+    59
+   ],
+   "checklist": [
+    "Cap 5–11 cm, dull reddish- to cinnamon-brown",
+    "White to cream gills",
+    "White stalk base in dense white mycelium",
+    "Very bitter",
+    "Rings and arcs under redwood, Monterey pine and cypress"
+   ],
+   "src": [
+    "caf_Leucopaxillus_gentianeus"
+   ]
+  },
+  "sp_Caulorhiza_umbonata": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Redwood rooter",
+   "sci": "Caulorhiza umbonata",
+   "pages": [
+    49,
+    49
+   ],
+   "checklist": [
+    "Cap 5–15 cm, conic with a pointed bump, yellowish-brown",
+    "Cream gills",
+    "Stalk continuing deep into the soil as a root",
+    "White spore print",
+    "Under coast redwood, early to mid-winter"
+   ],
+   "note": "Edibility unknown.",
+   "src": [
+    "caf_Caulorhiza_umbonata"
+   ]
+  },
+  "sp_Armillaria_mellea": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Honey mushroom",
+   "sci": "Armillaria mellea",
+   "pages": [
+    80,
+    80
+   ],
+   "checklist": [
+    "Cap 3–13 cm, yellowish- to reddish-brown with fine dark hairs at the center",
+    "White gills staining reddish-brown with age",
+    "Tough, fibrous stalk with a ring",
+    "White spore print",
+    "Clusters on wood or buried wood, mainly hardwoods; after the first fall rains"
+   ],
+   "note": "Usually the button stage is eaten; discard the stalks.",
+   "lookalikes": [
+    {
+     "tell": "Smaller, rusty-brown spore print.",
+     "name": "Deadly galerina",
+     "sci": "Galerina marginata",
+     "level": "deadly"
+    },
+    {
+     "tell": "Orange, rusty-orange spores, bitter.",
+     "name": "Jumbo gym",
+     "sci": "Gymnopilus ventricosus",
+     "level": "inedible"
+    }
+   ],
+   "src": [
+    "caf_Armillaria_mellea"
+   ]
+  },
+  "sp_Tricholoma_murrillianum": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Matsutake",
+   "sci": "Tricholoma murrillianum",
+   "pages": [
+    86,
+    86
+   ],
+   "checklist": [
+    "Large white cap 5–25 cm staining yellow, orange, or brown",
+    "Crowded white gills spotting brown",
+    "Thick, solid stalk with a sheathing cottony veil",
+    "Spicy odor",
+    "White spore print",
+    "Under tanoak, madrone, and pine; late fall to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Volva at the base, free gills, no spicy odor.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    },
+    {
+     "tell": "Blunt ridges instead of gills.",
+     "name": "White chanterelle",
+     "sci": "Cantharellus subalbidus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Tricholoma_murrillianum"
+   ]
+  },
+  "sp_Lepiota_magnispora": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Lepiota magnispora",
+   "sci": "Lepiota magnispora",
+   "pages": [
+    99,
+    99
+   ],
+   "features": [
+    "Cap 3–7 cm, buff-yellow to brown scales around a smooth brown center",
+    "Ragged margin with yellowish veil bits",
+    "Free white gills",
+    "Fragile stalk with yellowish shaggy scales",
+    "White spore print"
+   ],
+   "note": "Avoid: several small Lepiotas contain the same toxins as the death cap.",
+   "src": [
+    "caf_Lepiota_magnispora"
+   ]
+  },
+  "sp_Leucocoprinus_birnbaumii": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Flowerpot parasol",
+   "sci": "Leucocoprinus birnbaumii",
+   "pages": [
+    91,
+    91
+   ],
+   "features": [
+    "Small bright yellow bell-shaped cap 2–5 cm, grooved, finely scaly",
+    "Free pale yellow gills",
+    "Thin collar-like ring",
+    "On soil of potted indoor plants, sometimes outdoors in chips"
+   ],
+   "note": "Possibly poisonous.",
+   "src": [
+    "caf_Leucocoprinus_birnbaumii"
+   ]
+  },
+  "sp_Leucocoprinus_leucothites": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Smooth parasol",
+   "sci": "Leucocoprinus leucothites",
+   "pages": [
+    98,
+    98
+   ],
+   "checklist": [
+    "Cap 4–9 cm, white and smooth",
+    "Free white gills aging pinkish",
+    "Ring on the stalk; slightly bulbous base, no volva",
+    "White to pale pinkish spore print",
+    "Grass, parks, gardens, woods; late summer to early winter"
+   ],
+   "note": "Edible but easily confused with deadly Amanitas; some allergic reactions.",
+   "lookalikes": [
+    {
+     "tell": "Has a sack-like volva at the base.",
+     "name": "Western destroying angel",
+     "sci": "Amanita ocreata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Leucocoprinus_leucothites"
+   ]
+  },
+  "sp_Coprinus_comatus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Shaggy mane",
+   "sci": "Coprinus comatus",
+   "pages": [
+    132,
+    132
+   ],
+   "checklist": [
+    "Tall white column-shaped cap 5–14 cm with shaggy white and brown scales",
+    "Gills white, then pink, then melting into black ink",
+    "Hollow white stalk; ring slides to the bottom",
+    "Black spore print",
+    "Disturbed ground and grass: roadsides, paths, fields"
+   ],
+   "note": "Cook it right away, before it turns to ink.",
+   "src": [
+    "caf_Coprinus_comatus"
+   ]
+  },
+  "sp_Coprinopsis_atramentaria": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Inky cap",
+   "sci": "Coprinopsis atramentaria",
+   "pages": [
+    131,
+    131
+   ],
+   "features": [
+    "Egg-shaped to bell-shaped gray-brown cap 3–8 cm",
+    "Gills white, then gray, then black ink",
+    "Clusters in grass, often near rotting wood",
+    "Black spore print"
+   ],
+   "note": "Toxic with alcohol: contains coprine. Avoid alcohol for several days before and after.",
+   "src": [
+    "caf_Coprinopsis_atramentaria"
+   ]
+  },
+  "sp_Coprinellus_disseminatus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Fairy inkcap",
+   "sci": "Coprinellus disseminatus",
+   "pages": [
+    124,
+    124
+   ],
+   "checklist": [
+    "Tiny pleated caps 0.5–1.5 cm in troops of hundreds",
+    "Gills pale, then gray, then blackish; don't melt",
+    "Fragile hollow stalk",
+    "On woody debris or buried wood"
+   ],
+   "note": "Edible but insignificant.",
+   "src": [
+    "caf_Coprinellus_disseminatus"
+   ]
+  },
+  "sp_Panaeolus_papilionaceus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Petticoat mottlegill",
+   "sci": "Panaeolus papilionaceus",
+   "pages": [
+    128,
+    128
+   ],
+   "checklist": [
+    "Small bell-shaped cap 1.5–4 cm with white veil fringe at the edge",
+    "Gray gills mottled darker",
+    "Slender fragile stalk",
+    "Black spore print",
+    "On dung and in pastures"
+   ],
+   "note": "Not recommended.",
+   "src": [
+    "caf_Panaeolus_papilionaceus"
+   ]
+  },
+  "sp_Chroogomphus_ochraceus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Pine spike",
+   "sci": "Chroogomphus ochraceus",
+   "pages": [
+    148,
+    148
+   ],
+   "checklist": [
+    "Cap 2.5–9 cm, sticky, with grayish tones",
+    "Thick gills running down the stalk",
+    "Stalk ochre-buff to salmon-orange",
+    "Dark gray to black spore print",
+    "Under pines after fall rains"
+   ],
+   "src": [
+    "caf_Chroogomphus_ochraceus"
+   ]
+  },
+  "sp_Chroogomphus_vinicolor": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Pine spike",
+   "sci": "Chroogomphus vinicolor",
+   "pages": [
+    148,
+    148
+   ],
+   "checklist": [
+    "Cap 3–9 cm, sticky, drying shiny, wine-red to orange-brown",
+    "Orange-brown gills running down the stalk, graying with age",
+    "Orange-brown stalk",
+    "Dark gray to black spore print",
+    "Under pines, common with Monterey pine"
+   ],
+   "note": "Mediocre fresh, better dried.",
+   "src": [
+    "caf_Chroogomphus_vinicolor"
+   ]
+  },
+  "sp_Gomphidius_subroseus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Rosy gomphidius",
+   "sci": "Gomphidius subroseus",
+   "pages": [
+    151,
+    151
+   ],
+   "checklist": [
+    "Slimy cap 3–6 cm",
+    "Thick, white, waxy gills running down the stalk, blackening from spores",
+    "White stalk, yellowish at the base",
+    "Black spore print",
+    "Under conifers, especially Douglas-fir; early to mid-winter"
+   ],
+   "note": "Peel off the slimy skin.",
+   "src": [
+    "caf_Gomphidius_subroseus"
+   ]
+  },
+  "sp_Hypholoma_fasciculare": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Sulphur tuft",
+   "sci": "Hypholoma fasciculare",
+   "pages": [
+    134,
+    134
+   ],
+   "features": [
+    "Clustered yellow caps 2–7 cm",
+    "Crowded yellow gills turning sulphur-green, then olive-brown",
+    "Purple-brown spore print",
+    "On logs and stumps, or from buried wood",
+    "Very bitter"
+   ],
+   "note": "Probably poisonous.",
+   "src": [
+    "caf_Hypholoma_fasciculare"
+   ]
+  },
+  "sp_Stropharia_ambigua": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Questionable stropharia",
+   "sci": "Stropharia ambigua",
+   "pages": [
+    126,
+    126
+   ],
+   "checklist": [
+    "Cap 4–14 cm, pale yellow to orange-yellow, sticky, with white veil bits at the edge",
+    "Gills gray to purple-black",
+    "Tall white stalk with cottony scales below",
+    "Purple-black spore print",
+    "Deep humus under coastal conifers, late fall to mid-winter"
+   ],
+   "note": "Very mediocre.",
+   "src": [
+    "caf_Stropharia_ambigua"
+   ]
+  },
+  "sp_Protostropharia_semiglobata": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Dung roundhead",
+   "sci": "Protostropharia semiglobata",
+   "pages": [
+    127,
+    127
+   ],
+   "checklist": [
+    "Small hemispheric yellowish cap 2–4 cm, sticky",
+    "Gills dark purple-brown",
+    "Slender stalk, sticky below",
+    "Purple-brown spore print",
+    "On horse and cow dung"
+   ],
+   "note": "Questionable.",
+   "src": [
+    "caf_Protostropharia_semiglobata"
+   ]
+  },
+  "sp_Psilocybe_cyanescens": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Wavy cap",
+   "sci": "Psilocybe cyanescens",
+   "pages": [
+    130,
+    130
+   ],
+   "features": [
+    "Cap 2–4.5 cm, brown fading yellow-buff, wavy margin",
+    "White stalk bruising blue",
+    "Purple-brown spore print",
+    "Wood chips, leaf litter, woody debris"
+   ],
+   "note": "Hallucinogenic.",
+   "lookalikes": [
+    {
+     "tell": "Rusty-brown spores; doesn't bruise blue. Has killed people seeking Psilocybe.",
+     "name": "Deadly galerina",
+     "sci": "Galerina marginata",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Psilocybe_cyanescens"
+   ]
+  },
+  "sp_Galerina_marginata": {
+   "kind": "species",
+   "badge": "deadly",
+   "name": "Deadly galerina",
+   "sci": "Galerina marginata",
+   "pages": [
+    124,
+    151
+   ],
+   "features": [
+    "Cap 2–6 cm, sticky, yellowish- to orange-brown, translucent-striate margin",
+    "Yellowish gills becoming pale brown",
+    "Ring on the stalk (may wear off)",
+    "Rusty-brown spore print",
+    "On well-decayed wood"
+   ],
+   "lookalikes": [
+    {
+     "tell": "No ring; white spores; velvety dark stalk.",
+     "name": "Velvet foot",
+     "sci": "Flammulina velutipes",
+     "level": "edible"
+    },
+    {
+     "tell": "White spores; larger.",
+     "name": "Honey mushroom",
+     "sci": "Armillaria mellea",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Galerina_marginata"
+   ]
+  },
+  "sp_Gymnopilus_ventricosus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Jumbo gym",
+   "sci": "Gymnopilus ventricosus",
+   "pages": [
+    138,
+    138
+   ],
+   "checklist": [
+    "Massive clusters; cap 7–20 cm, yellow-orange with fine brown scales",
+    "Yellow gills becoming orange",
+    "Well-developed ring",
+    "Rusty-orange spore print",
+    "On stumps and logs; very bitter"
+   ],
+   "src": [
+    "caf_Gymnopilus_ventricosus"
+   ]
+  },
+  "sp_Pholiota_aurivella": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Golden pholiota",
+   "sci": "Pholiota aurivella",
+   "pages": [
+    135,
+    135
+   ],
+   "features": [
+    "Sticky yellow to tawny cap with darker flat scales",
+    "Scaly pale yellow stalk with a yellow fibrous veil",
+    "Clustered on conifer trunks and logs",
+    "Late summer through fall"
+   ],
+   "note": "Causes stomach upset in some people.",
+   "src": [
+    "caf_Pholiota_aurivella"
+   ]
+  },
+  "sp_Hebeloma_crustuliniforme": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Poison pie",
+   "sci": "Hebeloma crustuliniforme",
+   "pages": [
+    146,
+    146
+   ],
+   "features": [
+    "Cap 4–9 cm, sticky, cream to buff with a buff-brown center",
+    "Gills whitish to pale brown, beaded with droplets when young",
+    "Powdery stalk top",
+    "Dull brown spore print",
+    "Very common under live oak and Monterey pine, often in rings"
+   ],
+   "src": [
+    "caf_Hebeloma_crustuliniforme"
+   ]
+  },
+  "sp_Paxillus_involutus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Poison pax",
+   "sci": "Paxillus involutus",
+   "pages": [
+    147,
+    147
+   ],
+   "features": [
+    "Cap 5–15 cm with an inrolled, grooved margin",
+    "Crowded decurrent gills that peel off easily and bruise chestnut-brown",
+    "Yellow-brown spore print",
+    "Mixed woods, often under pines"
+   ],
+   "note": "Can cause sudden immune hemolytic anemia, even after years of eating it.",
+   "src": [
+    "caf_Paxillus_involutus"
+   ]
+  },
+  "sp_Cortinarius_caperatus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "The gypsy",
+   "sci": "Cortinarius caperatus",
+   "pages": [
+    140,
+    140
+   ],
+   "checklist": [
+    "Creamy-brown cap with a frosty sheen when young",
+    "Cream young gills; rusty-brown spore print",
+    "Nearly white stalk with a persistent membranous ring",
+    "Conifer and mixed forests: Sierra, Cascades, and the coast from Mendocino County north"
+   ],
+   "note": "The only Cortinarius commonly eaten. Many other Cortinarius are toxic.",
+   "src": [
+    "caf_Cortinarius_caperatus"
+   ]
+  },
+  "sp_Lactarius_deliciosus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Delicious milk cap",
+   "sci": "Lactarius deliciosus",
+   "pages": [
+    16,
+    16
+   ],
+   "checklist": [
+    "Cap 5–13 cm, sticky, orange with concentric zones, becoming vase-shaped and greening with age",
+    "Orange gills bleeding carrot-orange latex that stains green",
+    "Orange stalk, bruising green",
+    "Creamy-buff spore print",
+    "Under pines, late fall to mid-winter"
+   ],
+   "note": "Needs long, slow cooking.",
+   "lookalikes": [
+    {
+     "tell": "Dark red latex; under Douglas-fir.",
+     "name": "Bleeding milk cap",
+     "sci": "Lactarius rubrilacteus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Lactarius_deliciosus"
+   ]
+  },
+  "sp_Lactarius_pubescens": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Bearded milk cap",
+   "sci": "Lactarius pubescens",
+   "pages": [
+    19,
+    19
+   ],
+   "checklist": [
+    "Cap 3–7 cm, pale, sticky, with a densely bearded margin",
+    "Crowded cream gills tinged pinkish-orange",
+    "Scant white latex, unchanging or yellowing slowly",
+    "Under planted birches"
+   ],
+   "note": "Acrid.",
+   "src": [
+    "caf_Lactarius_pubescens"
+   ]
+  },
+  "sp_Lactarius_rufus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Red hot milk cap",
+   "sci": "Lactarius rufus",
+   "pages": [
+    14,
+    32
+   ],
+   "checklist": [
+    "Evenly brick-red cap",
+    "White latex that doesn't change color",
+    "Strongly acrid taste",
+    "Under pine or Sitka spruce, coastal forests north of San Francisco; fall and winter"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Watery latex, milder taste, under oaks.",
+     "name": "Rufous candy cap",
+     "sci": "Lactarius rufulus",
+     "level": "edible"
+    },
+    {
+     "tell": "Zoned cap; latex turns yellow.",
+     "name": "Yellow-staining milk cap",
+     "sci": "Lactarius xanthogalactus",
+     "level": "toxic"
+    }
+   ],
+   "src": [
+    "caf_Lactarius_rufus"
+   ]
+  },
+  "sp_Lactarius_xanthogalactus": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Yellow-staining milk cap",
+   "sci": "Lactarius xanthogalactus",
+   "pages": [
+    25,
+    25
+   ],
+   "features": [
+    "Cap 4–11 cm, faintly zoned pinkish-, reddish-, and orange-brown, often spotted",
+    "Milky white latex that turns yellow quickly",
+    "Usually peppery taste",
+    "Stalk with shallow pits",
+    "Mixed woods, early to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Evenly colored cap, watery latex, sweet odor when dried.",
+     "name": "Candy cap",
+     "sci": "Lactarius rubidus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Lactarius_xanthogalactus"
+   ]
+  },
+  "sp_Lactarius_rubrilacteus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Bleeding milk cap",
+   "sci": "Lactarius rubrilacteus",
+   "pages": [
+    15,
+    15
+   ],
+   "checklist": [
+    "Sparse dark red latex (not carrot-orange)",
+    "Cap 5–12 cm, sticky, with concentric orange bands; greens with age",
+    "Stalk bruises green",
+    "Pale yellow spore print",
+    "Under Douglas-fir, late fall to mid-winter"
+   ],
+   "lookalikes": [
+    {
+     "tell": "Carrot-orange latex; with pines.",
+     "name": "Delicious milk cap",
+     "sci": "Lactarius deliciosus",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Lactarius_rubrilacteus"
+   ]
+  },
+  "sp_Russula_brevipes": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Short-stemmed russula",
+   "sci": "Russula brevipes",
+   "pages": [
+    27,
+    27
+   ],
+   "checklist": [
+    "Large white cap 6–12 cm, depressed to funnel-shaped",
+    "White gills, pale yellow or tan with age",
+    "Short, thick, solid white stalk",
+    "Doesn't stain when handled",
+    "White to pale yellow spore print",
+    "Coastal forests, often abundant, late fall"
+   ],
+   "note": "Edible but usually mediocre.",
+   "src": [
+    "caf_Russula_brevipes"
+   ]
+  },
+  "sp_Russula_xerampelina": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Shrimp russula",
+   "sci": "Russula xerampelina",
+   "pages": [
+    30,
+    30
+   ],
+   "checklist": [
+    "Robust; dark reddish-purple to brownish-purple cap",
+    "Cream gills",
+    "Stalk flushed pink or purple",
+    "Mild taste and a shrimpy odor, especially with age",
+    "In duff under conifers, especially Douglas-fir; fall and winter"
+   ],
+   "src": [
+    "caf_Russula_xerampelina"
+   ]
+  },
+  "sp_Russula_rhodocephala": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Rosy russula",
+   "sci": "Russula rhodocephala",
+   "pages": [
+    29,
+    29
+   ],
+   "checklist": [
+    "Cap 4–10 cm, bright to dark red, fading pink",
+    "White to pale yellow gills",
+    "Pink to rose stalk",
+    "Acrid taste; pale yellow to yellow spore print",
+    "Under pine, fall to early spring"
+   ],
+   "note": "Formerly called Russula sanguinea.",
+   "src": [
+    "caf_Russula_rhodocephala"
+   ]
+  },
+  "sp_Russula_silvicola": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Russula silvicola",
+   "sci": "Russula silvicola",
+   "pages": [
+    28,
+    28
+   ],
+   "features": [
+    "Cap 4–9 cm, dark rose-red to bright red, fading pink",
+    "White gills; white spore print",
+    "White stalk",
+    "Acrid taste",
+    "Hardwood and mixed forests, winter"
+   ],
+   "note": "Long misidentified as Russula emetica. Poisonous at least when raw.",
+   "src": [
+    "caf_Russula_silvicola"
+   ]
+  },
+  "sp_Laetiporus_gilbertsonii": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Chicken of the woods",
+   "sci": "Laetiporus gilbertsonii",
+   "pages": [
+    185,
+    185
+   ],
+   "checklist": [
+    "Overlapping fleshy shelves 7–55 cm, yellow with orange to reddish-orange bands",
+    "Yellow pore surface",
+    "White spore print",
+    "On hardwood logs and stumps, especially eucalyptus",
+    "Late summer to early fall, often before the rains"
+   ],
+   "note": "Prized, but occasionally causes stomach upset. Long called Laetiporus sulphureus.",
+   "src": [
+    "caf_Laetiporus_gilbertsonii"
+   ]
+  },
+  "sp_Laetiporus_conifericola": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Chicken of the woods (conifer)",
+   "sci": "Laetiporus conifericola",
+   "pages": [
+    184,
+    197
+   ],
+   "checklist": [
+    "Bright orange to orange-yellow overlapping shelves",
+    "Sulphur-yellow pores",
+    "Only on conifers: red fir, redwood, pines",
+    "Late summer through fall"
+   ],
+   "note": "Occasionally causes stomach upset.",
+   "src": [
+    "caf_Laetiporus_conifericola"
+   ]
+  },
+  "sp_Fistulina_hepatica": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Beefsteak fungus",
+   "sci": "Fistulina hepatica",
+   "pages": [
+    187,
+    187
+   ],
+   "checklist": [
+    "Large, soft, fibrous fruitbody with a fuzzy-sticky dull red to reddish-brown cap",
+    "White tubes bruising reddish-brown",
+    "Cut flesh looks like raw beef and oozes reddish juice",
+    "On chinquapin, wax myrtle, rarely oak; coastal forests fall to mid-winter"
+   ],
+   "src": [
+    "caf_Fistulina_hepatica"
+   ]
+  },
+  "sp_Albatrellus_flettii": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Blue-capped polypore",
+   "sci": "Albatrellus flettii",
+   "pages": [
+    190,
+    190
+   ],
+   "checklist": [
+    "Nearly smooth bluish-gray cap",
+    "Tiny white pores",
+    "Central to side-attached white stalk",
+    "On the ground under conifers, especially western hemlock",
+    "Uncommon; north coast, fall to mid-winter"
+   ],
+   "src": [
+    "caf_Albatrellus_flettii"
+   ]
+  },
+  "sp_Phaeolus_schweinitzii": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Dyer's polypore",
+   "sci": "Phaeolus schweinitzii",
+   "pages": [
+    188,
+    188
+   ],
+   "features": [
+    "Compound rosette of lobed caps up to 25 cm",
+    "Greenish to rusty-brown pore layer",
+    "Soft when fresh, tough with age",
+    "On the ground from roots of conifers, especially pine and Douglas-fir"
+   ],
+   "note": "Possibly poisonous. Prized for dyeing yarn.",
+   "src": [
+    "caf_Phaeolus_schweinitzii"
+   ]
+  },
+  "sp_Trametes_versicolor": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Turkey tail",
+   "sci": "Trametes versicolor",
+   "pages": [
+    197,
+    197
+   ],
+   "checklist": [
+    "Thin shelves up to 10 cm with fuzzy, multicolored zones",
+    "Pore surface underneath (not smooth)",
+    "Rows or overlapping shelves on hardwood stumps and logs",
+    "Fall to spring, visible most of the year"
+   ],
+   "note": "Too tough to eat.",
+   "lookalikes": [
+    {
+     "name": "False turkey tail",
+     "sci": "Stereum",
+     "level": "inedible",
+     "tell": "Smooth underside with no pores."
+    }
+   ],
+   "src": [
+    "caf_Trametes_versicolor"
+   ]
+  },
+  "sp_Ganoderma_applanatum": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Artist's conk",
+   "sci": "Ganoderma applanatum",
+   "pages": [
+    194,
+    194
+   ],
+   "checklist": [
+    "Woody shelf 6–60 cm, dull gray to gray-brown, bumpy and zoned",
+    "Often dusted brown with spores",
+    "White pores that darken instantly when scratched",
+    "On logs and living trees, especially California bay"
+   ],
+   "src": [
+    "caf_Ganoderma_applanatum"
+   ]
+  },
+  "sp_Ganoderma_oregonense": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Varnished conk",
+   "sci": "Ganoderma oregonense",
+   "pages": [
+    192,
+    192
+   ],
+   "checklist": [
+    "Smooth, lacquered mahogany to dark reddish-brown cap",
+    "White to yellowish-white pores",
+    "Stubby side stalk",
+    "On dead conifer trees, stumps, and logs"
+   ],
+   "src": [
+    "caf_Ganoderma_oregonense"
+   ]
+  },
+  "sp_Fomitopsis_pinicola": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Red-belted conk",
+   "sci": "Fomitopsis pinicola",
+   "pages": [
+    191,
+    191
+   ],
+   "checklist": [
+    "Hard hoof or bracket 5–25 cm",
+    "Dark brown to black with a varnished orange-brown band at the margin",
+    "Pale yellow spore print",
+    "On conifer logs and stumps, all year"
+   ],
+   "src": [
+    "caf_Fomitopsis_pinicola"
+   ]
+  },
+  "sp_Clavariadelphus_truncatus": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Flat-topped club",
+   "sci": "Clavariadelphus truncatus",
+   "pages": [
+    212,
+    212
+   ],
+   "checklist": [
+    "Single club 4–13 cm tall with a flattened or dented top",
+    "No ridges or cross-veins",
+    "Pale yellowish-buff spore print",
+    "On duff in conifer woods, late fall to mid-winter"
+   ],
+   "note": "Sweet taste.",
+   "src": [
+    "caf_Clavariadelphus_truncatus"
+   ]
+  },
+  "sp_Sparassis_radicata": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Cauliflower mushroom",
+   "sci": "Sparassis radicata",
+   "pages": [
+    209,
+    209
+   ],
+   "checklist": [
+    "Rounded mass up to 40 cm of flat, wavy, leaf-like branches",
+    "White to pale yellow, edges browning with age",
+    "White spore print",
+    "Usually at the base of conifers, especially Bishop and Monterey pine",
+    "Late fall to mid-winter"
+   ],
+   "src": [
+    "caf_Sparassis_radicata"
+   ]
+  },
+  "sp_Ramaria_botrytis": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Pink-tipped coral",
+   "sci": "Ramaria botrytis",
+   "pages": [
+    211,
+    211
+   ],
+   "checklist": [
+    "Large coral 8–22 cm tall from a thick fleshy base",
+    "White to creamy branches",
+    "Wine-red branch tips when young, fading with age",
+    "Pale ochre spore deposit",
+    "Mixed woods, fall to mid-winter"
+   ],
+   "note": "Edible for most people.",
+   "src": [
+    "caf_Ramaria_botrytis"
+   ]
+  },
+  "sp_Ramaria_rasilispora_scatesiana": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Ramaria rasilispora scatesiana",
+   "sci": "Ramaria rasilispora scatesiana",
+   "pages": [
+    210,
+    210
+   ],
+   "checklist": [
+    "Compact coral 7–15 cm with a thick whitish base",
+    "Short cream-yellow tips",
+    "Lines or arcs in mountain conifer duff",
+    "Late spring"
+   ],
+   "src": [
+    "caf_Ramaria_rasilispora_scatesiana"
+   ]
+  },
+  "sp_Lycoperdon_perlatum": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Gem-studded puffball",
+   "sci": "Lycoperdon perlatum",
+   "pages": [
+    216,
+    216
+   ],
+   "checklist": [
+    "Pear-shaped, 2–9 cm tall, white to pale brown",
+    "Covered in cone-shaped spines that rub off, leaving scars",
+    "Pore at the top when mature",
+    "Well-developed sterile base",
+    "Inside pure white and firm when young (eat only then)"
+   ],
+   "lookalikes": [
+    {
+     "tell": "A young Amanita button sliced in half shows a cap and gills outline.",
+     "name": "Death cap",
+     "sci": "Amanita phalloides",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Lycoperdon_perlatum"
+   ]
+  },
+  "sp_Bovista_plumbea": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Tumbling puffball",
+   "sci": "Bovista plumbea",
+   "pages": [
+    216,
+    216
+   ],
+   "checklist": [
+    "Small round puffball 1.5–3.5 cm",
+    "White when young, grayish with age",
+    "Attached by a tuft of threads, no sterile base",
+    "Disturbed areas, especially sparse grass"
+   ],
+   "note": "Edible when the inside is white, but small.",
+   "src": [
+    "caf_Bovista_plumbea"
+   ]
+  },
+  "sp_Calvatia_sculpta": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Sculpted puffball",
+   "sci": "Calvatia sculpta",
+   "pages": [
+    220,
+    220
+   ],
+   "checklist": [
+    "Up to 14 cm tall, taller than wide",
+    "Covered in large, pointed, pyramid-shaped warts",
+    "Sterile base",
+    "Conifer woods at high elevation in the Sierra, late spring to early summer"
+   ],
+   "note": "Eat only when the inside is still white.",
+   "src": [
+    "caf_Calvatia_sculpta"
+   ]
+  },
+  "sp_Astraeus_hygrometricus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Hygroscopic earthstar",
+   "sci": "Astraeus hygrometricus",
+   "pages": [
+    223,
+    223
+   ],
+   "checklist": [
+    "Round spore sac 2–4 cm",
+    "Outer layer splits into 7–14 thick, leathery rays",
+    "Rays close over the sac when dry, open when wet",
+    "Open or disturbed woodland ground, late fall to mid-winter"
+   ],
+   "src": [
+    "caf_Astraeus_hygrometricus"
+   ]
+  },
+  "sp_Pisolithus_arhizus": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Dead man's foot",
+   "sci": "Pisolithus arhizus",
+   "pages": [
+    224,
+    224
+   ],
+   "checklist": [
+    "Lumpy to club-shaped, 5–20 cm tall, with a deep-rooted fibrous base",
+    "Inside full of small pea-like sacs that break down into cinnamon-brown spores",
+    "Poor or disturbed soil near Monterey pine and live oak"
+   ],
+   "note": "Not recommended to eat.",
+   "src": [
+    "caf_Pisolithus_arhizus"
+   ]
+  },
+  "sp_Phallus_hadriani": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Stinkhorn",
+   "sci": "Phallus hadriani",
+   "pages": [
+    241,
+    241
+   ],
+   "checklist": [
+    "Starts as a white egg tinged pink to lilac, up to 5 cm",
+    "Breaks open into a spongy pale stalk with a slimy olive-gray head",
+    "Foul odor",
+    "Sandy soil, dunes, lawns, gardens, wood chips"
+   ],
+   "note": "Said to be edible in the egg stage; untried locally.",
+   "src": [
+    "caf_Phallus_hadriani"
+   ]
+  },
+  "sp_Morchella_elata": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Black morel",
+   "sci": "Morchella elata",
+   "pages": [
+    230,
+    230
+   ],
+   "checklist": [
+    "Conic cap 2–8 cm tall with ridges and cross-ribs forming pits",
+    "Cap fused to the stalk; hollow throughout",
+    "Burned forest, logged areas, campgrounds, dirt-road edges"
+   ],
+   "note": "Always cook morels well. Some people have allergic reactions.",
+   "lookalikes": [
+    {
+     "tell": "Brainlike, wrinkled, no pits; chambered inside.",
+     "name": "Brain mushroom (false morel)",
+     "sci": "Gyromitra esculenta",
+     "level": "deadly"
+    },
+    {
+     "tell": "Cap attached only at the top of the stalk.",
+     "name": "Thimble morel",
+     "sci": "Verpa conica",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Morchella_elata"
+   ]
+  },
+  "sp_Morchella_rufobrunnea": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Blushing morel",
+   "sci": "Morchella rufobrunnea",
+   "pages": [
+    233,
+    233
+   ],
+   "checklist": [
+    "Conic cap 2–7 cm tall with long vertical ridges and pits",
+    "Pale when young",
+    "Cap fused to the stalk; hollow throughout",
+    "Fresh bark or wood-chip landscaping and disturbed ground"
+   ],
+   "note": "Always cook morels well.",
+   "lookalikes": [
+    {
+     "tell": "Cap attached only at the stalk top.",
+     "name": "Thimble morel",
+     "sci": "Verpa conica",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Morchella_rufobrunnea"
+   ]
+  },
+  "sp_Verpa_conica": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Thimble morel",
+   "sci": "Verpa conica",
+   "pages": [
+    239,
+    239
+   ],
+   "checklist": [
+    "Small conic to bell-shaped brown cap, 1.5–3.5 cm",
+    "Smooth to shallowly folded, not pitted",
+    "Cap attached only at the top of the stalk",
+    "Pale stalk with pale ochre scales",
+    "Along stream banks under hardwoods and conifers"
+   ],
+   "note": "Edible, of fair quality.",
+   "src": [
+    "caf_Verpa_conica"
+   ]
+  },
+  "sp_Gyromitra_esculenta": {
+   "kind": "species",
+   "badge": "deadly",
+   "name": "Brain mushroom (false morel)",
+   "sci": "Gyromitra esculenta",
+   "pages": [
+    234,
+    234
+   ],
+   "features": [
+    "Cap 5–11 cm, brainlike and deeply wrinkled",
+    "Tan to deep reddish-brown",
+    "Common in the Sierra, rare on the coast"
+   ],
+   "note": "Potentially deadly, especially raw.",
+   "lookalikes": [
+    {
+     "tell": "Pitted honeycomb cap, hollow throughout.",
+     "name": "Black morel",
+     "sci": "Morchella elata",
+     "level": "edible"
+    }
+   ],
+   "src": [
+    "caf_Gyromitra_esculenta"
+   ]
+  },
+  "sp_Gyromitra_infula": {
+   "kind": "species",
+   "badge": "deadly",
+   "name": "Saddle-shaped false morel",
+   "sci": "Gyromitra infula",
+   "pages": [
+    235,
+    235
+   ],
+   "features": [
+    "Saddle-shaped cap with 2–4 lobes raised above the stalk",
+    "Brown to reddish-brown, smooth to bumpy, not wrinkled",
+    "On rotting wood, rich soil, disturbed or burned ground",
+    "Late fall in the Sierra; winter and spring on the coast"
+   ],
+   "note": "Contains monomethylhydrazine. Potentially deadly, especially raw.",
+   "src": [
+    "caf_Gyromitra_infula"
+   ]
+  },
+  "sp_Gyromitra_montana": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Snow mushroom",
+   "sci": "Gyromitra montana",
+   "pages": [
+    236,
+    236
+   ],
+   "checklist": [
+    "Short and stocky",
+    "Convoluted yellow-brown to reddish-brown cap, margin pressed against the stalk",
+    "Thick stalk",
+    "Under high-elevation conifers near melting snowbanks"
+   ],
+   "note": "California Fungi lists it as edible but refers you to the cautions for Gyromitra esculenta.",
+   "lookalikes": [
+    {
+     "tell": "Taller, more erect, reddish-brown and brainlike.",
+     "name": "Brain mushroom (false morel)",
+     "sci": "Gyromitra esculenta",
+     "level": "deadly"
+    }
+   ],
+   "src": [
+    "caf_Gyromitra_montana"
+   ]
+  },
+  "sp_Gyromitra_californica": {
+   "kind": "species",
+   "badge": "toxic",
+   "name": "Gyromitra californica",
+   "sci": "Gyromitra californica",
+   "pages": [
+    237,
+    237
+   ],
+   "features": [
+    "Broad lobed cap 5–12 cm, olive- to gray-brown, free from the stalk",
+    "Pinkish, ribbed stalk",
+    "Humus or rotting wood in moist conifer woods",
+    "Sparse in California"
+   ],
+   "note": "Toxic according to some accounts.",
+   "src": [
+    "caf_Gyromitra_californica"
+   ]
+  },
+  "sp_Helvella_dryophila": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Black elfin saddle (oak)",
+   "sci": "Helvella dryophila",
+   "pages": [
+    238,
+    238
+   ],
+   "checklist": [
+    "Gray to black saddle-shaped cap",
+    "Deeply ribbed, fluted stalk",
+    "Under oaks; late fall to early spring"
+   ],
+   "note": "Edible when cooked. Formerly lumped as Helvella lacunosa.",
+   "src": [
+    "caf_Helvella_dryophila"
+   ]
+  },
+  "sp_Helvella_vespertina": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Black elfin saddle (conifer)",
+   "sci": "Helvella vespertina",
+   "pages": [
+    238,
+    238
+   ],
+   "checklist": [
+    "Gray to black saddle-shaped cap",
+    "Deeply ribbed, fluted stalk",
+    "Under pine and Douglas-fir; fall to early winter"
+   ],
+   "note": "Edible when cooked. Formerly lumped as Helvella lacunosa.",
+   "src": [
+    "caf_Helvella_vespertina"
+   ]
+  },
+  "sp_Aleuria_aurantia": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Orange peel fungus",
+   "sci": "Aleuria aurantia",
+   "pages": [
+    244,
+    244
+   ],
+   "checklist": [
+    "Bright orange cups 3–7 cm, irregular, often split on one side",
+    "Paler, frosted outside",
+    "Thin, brittle flesh",
+    "Bare soil along trails, banks, and dirt roads; late fall to early spring"
+   ],
+   "src": [
+    "caf_Aleuria_aurantia"
+   ]
+  },
+  "sp_Sarcoscypha_coccinea": {
+   "kind": "species",
+   "badge": "inedible",
+   "name": "Scarlet cup",
+   "sci": "Sarcoscypha coccinea",
+   "pages": [
+    240,
+    240
+   ],
+   "checklist": [
+    "Cup 1–5 cm, brilliant scarlet inside",
+    "White, fuzzy outside",
+    "On buried or fallen hardwood branches, especially oak",
+    "Late winter and spring"
+   ],
+   "src": [
+    "caf_Sarcoscypha_coccinea"
+   ]
+  },
+  "sp_Sarcosphaera_montana": {
+   "kind": "species",
+   "badge": "caution",
+   "name": "Crown fungus",
+   "sci": "Sarcosphaera montana",
+   "pages": [
+    246,
+    246
+   ],
+   "checklist": [
+    "Hollow ball 2–10 cm that develops underground",
+    "Breaks through the soil and splits open into a star or crown",
+    "Under mountain conifers in spring"
+   ],
+   "note": "Arora notes it may concentrate arsenic from the soil.",
+   "src": [
+    "caf_Sarcosphaera_montana"
+   ]
+  },
+  "sp_Naematelia_aurantia": {
+   "kind": "species",
+   "badge": "edible",
+   "name": "Witch's butter",
+   "sci": "Naematelia aurantia",
+   "pages": [
+    242,
+    242
+   ],
+   "checklist": [
+    "Clustered, brainlike folds 2–10 cm",
+    "Yellow to yellow-orange, shiny when wet",
+    "On downed hardwoods, parasitizing Stereum crust fungi"
+   ],
+   "note": "Edible but flavorless.",
+   "src": [
+    "caf_Naematelia_aurantia"
+   ]
+  }
+ }
+}

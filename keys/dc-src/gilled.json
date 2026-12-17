@@ -1,0 +1,252 @@
+{
+  "group": "Other gilled mushrooms",
+  "nodes": {
+    "ln_start": {
+      "q": "Where and how is it growing?",
+      "options": [
+        { "text": "On wood: logs, stumps, trunks, or buried wood", "next": "ln_wood" },
+        { "text": "Thick, waxy, well-spaced gills; bright or slimy cap", "next": "ln_waxy" },
+        { "text": "Purple to lilac gills", "next": "ln_purple" },
+        { "text": "In lawns, pastures, or disturbed ground", "next": "ln_grass" },
+        { "text": "On the ground in the woods", "next": "ln_ground" }
+      ]
+    },
+    "ln_wood": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Fan-shaped white to gray-brown shelves, short side stalk or none", "detail": "Gills run down to the stalk.", "next": "sp:Pleurotus_ostreatus" },
+        { "text": "Small sticky orange-brown cap, dark velvety stalk; clustered", "detail": "On hardwood stumps or dying bush lupine.", "next": "sp:Flammulina_velutipes" },
+        { "text": "Brown cap, free white gills turning pink", "detail": "Pink spore print.", "next": "sp:Pluteus_cervinus" },
+        { "text": "Yellow cap and stalk covered in purple-red fibers; yellow gills", "detail": "On conifer wood.", "next": "sp:Tricholomopsis_rutilans" },
+        { "text": "Large, tough, with ragged-edged gills; at conifer stumps", "detail": "Mostly in the Sierra in summer.", "next": "sp:Neolentinus_ponderosus" },
+        { "text": "Orange clusters at the base of hardwoods, with olive tones", "next": "end_omphalotus" },
+        { "text": "None of these", "next": "end_light_noring" }
+      ]
+    },
+    "ln_waxy": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Pointed conic cap, red to yellow; everything bruises black", "next": "sp:Hygrocybe_conica" },
+        { "text": "Large scarlet to orange shiny cap", "detail": "Under redwood and hardwoods in winter.", "next": "sp:Hygrocybe_punicea" },
+        { "text": "Slimy green cap and stalk (fading to pink, yellow, or orange)", "next": "sp:Gliophorus_psittacinus" },
+        { "text": "Slimy white cap and slimy white stalk", "next": "sp:Hygrophorus_eburneus" },
+        { "text": "Stocky white cap, dry stalk, half-buried; mountain conifers in spring", "next": "sp:Hygrophorus_subalpinus" },
+        { "text": "None of these", "next": "end_light_noring" }
+      ]
+    },
+    "ln_purple": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Smooth violet cap fading tan; close lilac gills; lilac fuzz at the base", "detail": "Pinkish-buff spore print. Parks and woods, often in rings.", "next": "sp:Clitocybe_nuda" },
+        { "text": "Fibrous to scaly dark purple cap; thick, widely spaced bright purple gills", "detail": "White spore print. Mostly under pine.", "next": "sp:Laccaria_a-o" }
+      ]
+    },
+    "ln_grass": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Small tan cap with a broad bump; well-spaced gills; tough, wiry stalk; in rings", "next": "sp:Marasmius_oreades" },
+        { "text": "Dense clumps of gray-brown caps on hard-packed ground", "next": "sp:Lyophyllum_decastes" },
+        { "text": "Free white gills, smooth white cap, ring on the stalk", "next": "sp:Leucocoprinus_leucothites" },
+        { "text": "None of these", "next": "end_light_noring" }
+      ]
+    },
+    "ln_ground": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Yellow sticky cap, notched yellow gills, pale yellow stalk", "detail": "Sandy soil under coastal pines.", "next": "sp:Tricholoma_equestre" },
+        { "text": "Large gray cap, foul odor like a rodent cage", "next": "sp:Clitocybe_nebularis" },
+        { "text": "Blue-green to gray-green, strong anise odor", "next": "sp:Clitocybe_odora" },
+        { "text": "Large dull cream cap from dense white mycelium", "next": "sp:Leucopaxillus_albissimus" },
+        { "text": "Reddish-brown cap, white gills, very bitter; dense white mycelium", "next": "sp:Leucopaxillus_gentianeus" },
+        { "text": "Pointed umbo, root-like stalk deep in the soil, under redwood", "next": "sp:Caulorhiza_umbonata" },
+        { "text": "Orange cap, crowded, repeatedly forked orange gills", "next": "end_hygrophoropsis" },
+        { "text": "None of these", "next": "end_light_noring" }
+      ]
+    },
+    "lr_start": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Clusters on wood or roots; honey to reddish-brown cap; tough stalk", "next": "sp:Armillaria_mellea" },
+        { "text": "Large white cap staining orange-brown; sheathing cottony veil; spicy odor", "detail": "Under tanoak, madrone, and pine.", "next": "sp:Tricholoma_murrillianum" },
+        { "text": "Small yellow-brown scaly cap, free gills, shaggy stalk", "next": "sp:Lepiota_magnispora" },
+        { "text": "Small bright yellow bell-shaped cap, often in potted plants", "next": "sp:Leucocoprinus_birnbaumii" },
+        { "text": "Smooth white cap, free white gills, slender stalk; in grass", "next": "sp:Leucocoprinus_leucothites" },
+        { "text": "None of these", "next": "end_light_ring" }
+      ]
+    },
+    "dk_color": {
+      "q": "Which spore print color?",
+      "options": [
+        { "text": "Black", "next": "dk_black" },
+        { "text": "Purple-brown to purple-black", "next": "dk_purple" },
+        { "text": "Rusty, orange-brown, or brown", "next": "dk_rusty" }
+      ]
+    },
+    "dk_black": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Tall white column of shaggy scales; gills melt into black ink", "next": "sp:Coprinus_comatus" },
+        { "text": "Gray-brown egg-shaped cap in clusters; gills melt into ink", "next": "sp:Coprinopsis_atramentaria" },
+        { "text": "Hundreds of tiny pleated caps on woody debris", "next": "sp:Coprinellus_disseminatus" },
+        { "text": "Small bell-shaped cap with white fringe; mottled gray gills; on dung", "next": "sp:Panaeolus_papilionaceus" },
+        { "text": "Thick decurrent gills; orange-brown to wine-colored; under pine", "detail": "The pine spikes.", "next": "dk_chroo" },
+        { "text": "Slimy cap, thick white waxy gills running down the stalk; under Douglas-fir", "next": "sp:Gomphidius_subroseus" },
+        { "text": "None of these", "next": "end_dark" }
+      ]
+    },
+    "dk_chroo": {
+      "q": "What color is the cap?",
+      "help": "California Fungi says the two are subtle and often confused; young to nearly mature caps are easiest.",
+      "options": [
+        { "text": "Grayish tones: gray-brown to wine-gray-brown", "next": "sp:Chroogomphus_ochraceus" },
+        { "text": "Wine-red to orange-brown, shiny when dry", "next": "sp:Chroogomphus_vinicolor" }
+      ]
+    },
+    "dk_purple": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Dense clusters on wood; yellow cap; sulphur-green gills; bitter", "next": "sp:Hypholoma_fasciculare" },
+        { "text": "Yellow to straw cap with white veil bits at the edge; shaggy white stalk", "detail": "Deep humus under coastal conifers.", "next": "sp:Stropharia_ambigua" },
+        { "text": "Small yellowish hemispheric sticky cap on dung", "next": "sp:Protostropharia_semiglobata" },
+        { "text": "Wavy brown cap fading yellow-buff; white stalk bruising blue; wood chips", "next": "sp:Psilocybe_cyanescens" },
+        { "text": "None of these", "next": "end_dark" }
+      ]
+    },
+    "dk_rusty": {
+      "q": "Which fits best?",
+      "options": [
+        { "text": "Small sticky brown cap on rotting wood, with a ring", "next": "sp:Galerina_marginata" },
+        { "text": "Massive orange clusters on stumps; ring; very bitter", "next": "sp:Gymnopilus_ventricosus" },
+        { "text": "Sticky yellow to tawny scaly caps clustered on trunks", "next": "sp:Pholiota_aurivella" },
+        { "text": "Cream to buff sticky cap; gills bead with droplets when young", "detail": "Under live oak and pine, often in rings.", "next": "sp:Hebeloma_crustuliniforme" },
+        { "text": "Inrolled margin; decurrent gills that peel off and bruise brown", "next": "sp:Paxillus_involutus" },
+        { "text": "Creamy-brown cap with a frosty sheen; white stalk with a membranous ring", "next": "sp:Cortinarius_caperatus" },
+        { "text": "None of these", "next": "end_dark" }
+      ]
+    }
+  },
+  "species": {
+    "Pleurotus_ostreatus": { "name": "Oyster mushroom", "badge": "edible",
+      "features": ["Fan-shaped cap 5–25 cm, white to grayish-brown", "White gills running down to the base", "Short side stalk or none, hairy at the base", "White spore print", "Overlapping shelves on hardwood logs and stumps, early fall to mid-winter"],
+      "note": "A few people are allergic to it." },
+    "Flammulina_velutipes": { "name": "Velvet foot", "badge": "edible",
+      "features": ["Small cap 1–3 cm, sticky, reddish- to yellow-brown, paler edge", "White to cream gills", "Stalk velvety and blackish-brown from the base up", "White spore print", "Clustered on hardwood stumps and logs; on the coast, at the base of dying bush lupine"],
+      "lookalikes": [{ "ref": "Galerina_marginata", "tell": "Ring on the stalk and rusty-brown spore print." }] },
+    "Pluteus_cervinus": { "name": "Deer mushroom", "badge": "edible",
+      "features": ["Cap 5–13 cm, dark brown to gray-brown, smooth", "Free gills, white becoming pink", "Salmon-pink spore print", "On logs, buried wood, sawdust, or chips"],
+      "note": "Mediocre eating." },
+    "Tricholomopsis_rutilans": { "name": "Plums and custard", "badge": "edible",
+      "features": ["Cap 3–12 cm, yellow covered with dark red to purple-red fibers", "Yellow gills", "Yellow stalk with reddish fibers", "White spore print", "On conifer stumps and logs, late fall to mid-winter"],
+      "note": "Mediocre eating." },
+    "Neolentinus_ponderosus": { "badge": "edible",
+      "features": ["Large cap 7–30 cm, buff with brownish scales", "Cream gills with ragged, saw-toothed edges", "Thick, tough stalk", "At conifer stumps and logs, common in the Sierra in summer"],
+      "note": "Tough: slice thin or parboil." },
+    "Hygrocybe_conica": { "name": "Witch's hat", "badge": "inedible",
+      "features": ["Sharply conic cap 2–9 cm, red, orange, yellow, or yellowish-green", "Waxy gills", "All parts bruise and age black", "White spore print", "Under conifers, often Monterey cypress and redwood"] },
+    "Hygrocybe_punicea": { "name": "Scarlet waxy cap", "badge": "inedible",
+      "features": ["Cap 4–12 cm, shiny, slick", "Waxy, well-spaced reddish-orange to yellow gills", "Stalk strongly streaked lengthwise", "White spore print", "Under coast redwood and hardwoods in winter"],
+      "note": "Some people are adversely affected by it." },
+    "Gliophorus_psittacinus": { "name": "Parrot mushroom", "badge": "edible",
+      "features": ["Small slimy cap 1.5–4 cm, green when young, turning pink, yellow, or orange", "Gills greenish at first", "Slimy, hollow stalk", "Damp soil and moss, mostly under redwood"],
+      "note": "Edible but small and slimy." },
+    "Hygrophorus_eburneus": { "name": "Ivory waxy cap", "badge": "edible",
+      "features": ["Slimy white cap 2.5–7 cm", "Waxy white gills running down the stalk", "Slimy white stalk", "Mixed woods, early to mid-winter"] },
+    "Hygrophorus_subalpinus": { "name": "Subalpine waxy cap", "badge": "edible",
+      "features": ["Stocky white cap 6–12 cm, often half-buried", "Waxy white gills, often running down the stalk", "Thick white stalk, often bulbous, with a thin veil remnant low on it", "Mountain conifer duff, spring to mid-summer"] },
+    "Clitocybe_nuda": { "name": "Blewit", "badge": "edible",
+      "features": ["Cap 4–14 cm, smooth, violet to lilac fading tan", "Close violet to lilac gills fading tan", "Lilac to purple fuzz at the stalk base", "Pale pinkish-buff spore print", "Parks and woods, often in rings; late fall to mid-winter"],
+      "lookalikes": [{ "name": "Purple Cortinarius", "sci": "Cortinarius", "level": "toxic", "tell": "Cobwebby veil and rusty-brown spore print. Always take a print." }],
+      "note": "Probably the Bay Area's most common edible." },
+    "Laccaria_a-o": { "sci": "Laccaria amethysteo-occidentalis", "badge": "edible",
+      "features": ["Cap 1–6.5 cm, dark purple to brownish-purple, fibrous to scaly", "Thick, widely spaced bright purple gills", "White spore print", "Mostly under pine"] },
+    "Marasmius_oreades": { "name": "Fairy ring mushroom", "badge": "edible",
+      "features": ["Small tan cap 1.5–4 cm with a broad bump", "Well-spaced cream to buff gills, barely attached", "Tough, wiry stalk", "White spore print", "Rings and arcs in lawns and pastures"],
+      "lookalikes": [{ "name": "Sweating mushroom", "sci": "Clitocybe dealbata", "level": "toxic", "tell": "White to grayish cap without a bump; crowded gills running slightly down the stalk." }],
+      "note": "Discard the tough stalks." },
+    "Lyophyllum_decastes": { "name": "Fried chicken mushroom", "badge": "caution",
+      "features": ["Dense clumps of gray to gray-brown caps 4–14 cm", "White gills", "White stalks", "White spore print", "Disturbed ground: lawns, trails, dirt lots"],
+      "lookalikes": [{ "ref": "Armillaria_mellea", "tell": "Grows on wood with a ring." }],
+      "note": "Little is known about the edibility of the local forms." },
+    "Tricholoma_equestre": { "name": "Man on horseback", "badge": "caution",
+      "features": ["Cap 5–13 cm, yellow, sticky, brownish and scaly at the center", "Notched yellow gills", "Pale yellow stalk", "White spore print", "Sandy soil under coastal pines, late fall to mid-winter"],
+      "note": "California Fungi rates it edible and choice. Reports from Europe link it to rhabdomyolysis; check current guidance before eating." },
+    "Clitocybe_nebularis": { "name": "Clouded agaric", "badge": "inedible",
+      "features": ["Large gray to light brownish-gray cap 5–25 cm", "Close white to cream gills", "Foul odor like a rodent cage", "Pale yellow spore print", "Seldom before December"] },
+    "Clitocybe_odora": { "name": "Anise funnel", "badge": "edible",
+      "features": ["Blue-green to gray-green cap", "Strong anise odor", "Conifer or mixed forest duff; mostly Sierra and Cascades, occasionally coastal"] },
+    "Leucopaxillus_albissimus": { "badge": "inedible",
+      "features": ["Dull cream cap 4–20 cm (up to 30)", "Cream gills running down the stalk", "Stout stalk from dense white mycelium", "White spore print", "Arcs and rings under conifers, also cypress and eucalyptus"],
+      "note": "Not toxic, but tastes unpleasant." },
+    "Leucopaxillus_gentianeus": { "badge": "inedible",
+      "features": ["Cap 5–11 cm, dull reddish- to cinnamon-brown", "White to cream gills", "White stalk base in dense white mycelium", "Very bitter", "Rings and arcs under redwood, Monterey pine and cypress"] },
+    "Caulorhiza_umbonata": { "name": "Redwood rooter", "badge": "inedible",
+      "features": ["Cap 5–15 cm, conic with a pointed bump, yellowish-brown", "Cream gills", "Stalk continuing deep into the soil as a root", "White spore print", "Under coast redwood, early to mid-winter"],
+      "note": "Edibility unknown." },
+    "Armillaria_mellea": { "name": "Honey mushroom", "badge": "edible",
+      "features": ["Cap 3–13 cm, yellowish- to reddish-brown with fine dark hairs at the center", "White gills staining reddish-brown with age", "Tough, fibrous stalk with a ring", "White spore print", "Clusters on wood or buried wood, mainly hardwoods; after the first fall rains"],
+      "lookalikes": [{ "ref": "Galerina_marginata", "tell": "Smaller, rusty-brown spore print." }, { "ref": "Gymnopilus_ventricosus", "tell": "Orange, rusty-orange spores, bitter." }],
+      "note": "Usually the button stage is eaten; discard the stalks." },
+    "Tricholoma_murrillianum": { "name": "Matsutake", "badge": "edible",
+      "features": ["Large white cap 5–25 cm staining yellow, orange, or brown", "Crowded white gills spotting brown", "Thick, solid stalk with a sheathing cottony veil", "Spicy odor", "White spore print", "Under tanoak, madrone, and pine; late fall to mid-winter"],
+      "lookalikes": [{ "ref": "Amanita_ocreata", "tell": "Volva at the base, free gills, no spicy odor." }, { "ref": "Cantharellus_subalbidus", "tell": "Blunt ridges instead of gills." }] },
+    "Lepiota_magnispora": { "badge": "toxic",
+      "features": ["Cap 3–7 cm, buff-yellow to brown scales around a smooth brown center", "Ragged margin with yellowish veil bits", "Free white gills", "Fragile stalk with yellowish shaggy scales", "White spore print"],
+      "note": "Avoid: several small Lepiotas contain the same toxins as the death cap." },
+    "Leucocoprinus_birnbaumii": { "name": "Flowerpot parasol", "badge": "toxic",
+      "features": ["Small bright yellow bell-shaped cap 2–5 cm, grooved, finely scaly", "Free pale yellow gills", "Thin collar-like ring", "On soil of potted indoor plants, sometimes outdoors in chips"],
+      "note": "Possibly poisonous." },
+    "Leucocoprinus_leucothites": { "name": "Smooth parasol", "badge": "caution",
+      "features": ["Cap 4–9 cm, white and smooth", "Free white gills aging pinkish", "Ring on the stalk; slightly bulbous base, no volva", "White to pale pinkish spore print", "Grass, parks, gardens, woods; late summer to early winter"],
+      "lookalikes": [{ "ref": "Amanita_ocreata", "tell": "Has a sack-like volva at the base." }],
+      "note": "Edible but easily confused with deadly Amanitas; some allergic reactions." },
+    "Coprinus_comatus": { "name": "Shaggy mane", "badge": "edible",
+      "features": ["Tall white column-shaped cap 5–14 cm with shaggy white and brown scales", "Gills white, then pink, then melting into black ink", "Hollow white stalk; ring slides to the bottom", "Black spore print", "Disturbed ground and grass: roadsides, paths, fields"],
+      "note": "Cook it right away, before it turns to ink." },
+    "Coprinopsis_atramentaria": { "name": "Inky cap", "badge": "toxic",
+      "features": ["Egg-shaped to bell-shaped gray-brown cap 3–8 cm", "Gills white, then gray, then black ink", "Clusters in grass, often near rotting wood", "Black spore print"],
+      "note": "Toxic with alcohol: contains coprine. Avoid alcohol for several days before and after." },
+    "Coprinellus_disseminatus": { "name": "Fairy inkcap", "badge": "inedible",
+      "features": ["Tiny pleated caps 0.5–1.5 cm in troops of hundreds", "Gills pale, then gray, then blackish; don't melt", "Fragile hollow stalk", "On woody debris or buried wood"],
+      "note": "Edible but insignificant." },
+    "Panaeolus_papilionaceus": { "name": "Petticoat mottlegill", "badge": "inedible",
+      "features": ["Small bell-shaped cap 1.5–4 cm with white veil fringe at the edge", "Gray gills mottled darker", "Slender fragile stalk", "Black spore print", "On dung and in pastures"],
+      "note": "Not recommended." },
+    "Chroogomphus_ochraceus": { "name": "Pine spike", "badge": "edible",
+      "features": ["Cap 2.5–9 cm, sticky, with grayish tones", "Thick gills running down the stalk", "Stalk ochre-buff to salmon-orange", "Dark gray to black spore print", "Under pines after fall rains"] },
+    "Chroogomphus_vinicolor": { "name": "Pine spike", "badge": "edible",
+      "features": ["Cap 3–9 cm, sticky, drying shiny, wine-red to orange-brown", "Orange-brown gills running down the stalk, graying with age", "Orange-brown stalk", "Dark gray to black spore print", "Under pines, common with Monterey pine"],
+      "note": "Mediocre fresh, better dried." },
+    "Gomphidius_subroseus": { "name": "Rosy gomphidius", "badge": "edible",
+      "features": ["Slimy cap 3–6 cm", "Thick, white, waxy gills running down the stalk, blackening from spores", "White stalk, yellowish at the base", "Black spore print", "Under conifers, especially Douglas-fir; early to mid-winter"],
+      "note": "Peel off the slimy skin." },
+    "Hypholoma_fasciculare": { "name": "Sulphur tuft", "badge": "toxic",
+      "features": ["Clustered yellow caps 2–7 cm", "Crowded yellow gills turning sulphur-green, then olive-brown", "Purple-brown spore print", "On logs and stumps, or from buried wood", "Very bitter"],
+      "note": "Probably poisonous." },
+    "Stropharia_ambigua": { "name": "Questionable stropharia", "badge": "edible",
+      "features": ["Cap 4–14 cm, pale yellow to orange-yellow, sticky, with white veil bits at the edge", "Gills gray to purple-black", "Tall white stalk with cottony scales below", "Purple-black spore print", "Deep humus under coastal conifers, late fall to mid-winter"],
+      "note": "Very mediocre." },
+    "Protostropharia_semiglobata": { "name": "Dung roundhead", "badge": "inedible",
+      "features": ["Small hemispheric yellowish cap 2–4 cm, sticky", "Gills dark purple-brown", "Slender stalk, sticky below", "Purple-brown spore print", "On horse and cow dung"],
+      "note": "Questionable." },
+    "Psilocybe_cyanescens": { "name": "Wavy cap", "badge": "toxic",
+      "features": ["Cap 2–4.5 cm, brown fading yellow-buff, wavy margin", "White stalk bruising blue", "Purple-brown spore print", "Wood chips, leaf litter, woody debris"],
+      "lookalikes": [{ "ref": "Galerina_marginata", "tell": "Rusty-brown spores; doesn't bruise blue. Has killed people seeking Psilocybe." }],
+      "note": "Hallucinogenic." },
+    "Galerina_marginata": { "name": "Deadly galerina", "badge": "deadly", "pages": [124, 151],
+      "features": ["Cap 2–6 cm, sticky, yellowish- to orange-brown, translucent-striate margin", "Yellowish gills becoming pale brown", "Ring on the stalk (may wear off)", "Rusty-brown spore print", "On well-decayed wood"],
+      "lookalikes": [{ "ref": "Flammulina_velutipes", "tell": "No ring; white spores; velvety dark stalk." }, { "ref": "Armillaria_mellea", "tell": "White spores; larger." }] },
+    "Gymnopilus_ventricosus": { "name": "Jumbo gym", "badge": "inedible",
+      "features": ["Massive clusters; cap 7–20 cm, yellow-orange with fine brown scales", "Yellow gills becoming orange", "Well-developed ring", "Rusty-orange spore print", "On stumps and logs; very bitter"] },
+    "Pholiota_aurivella": { "name": "Golden pholiota", "badge": "toxic",
+      "features": ["Sticky yellow to tawny cap with darker flat scales", "Scaly pale yellow stalk with a yellow fibrous veil", "Clustered on conifer trunks and logs", "Late summer through fall"],
+      "note": "Causes stomach upset in some people." },
+    "Hebeloma_crustuliniforme": { "name": "Poison pie", "badge": "toxic",
+      "features": ["Cap 4–9 cm, sticky, cream to buff with a buff-brown center", "Gills whitish to pale brown, beaded with droplets when young", "Powdery stalk top", "Dull brown spore print", "Very common under live oak and Monterey pine, often in rings"] },
+    "Paxillus_involutus": { "name": "Poison pax", "badge": "toxic",
+      "features": ["Cap 5–15 cm with an inrolled, grooved margin", "Crowded decurrent gills that peel off easily and bruise chestnut-brown", "Yellow-brown spore print", "Mixed woods, often under pines"],
+      "note": "Can cause sudden immune hemolytic anemia, even after years of eating it." },
+    "Cortinarius_caperatus": { "name": "The gypsy", "badge": "edible",
+      "features": ["Creamy-brown cap with a frosty sheen when young", "Cream young gills; rusty-brown spore print", "Nearly white stalk with a persistent membranous ring", "Conifer and mixed forests: Sierra, Cascades, and the coast from Mendocino County north"],
+      "note": "The only Cortinarius commonly eaten. Many other Cortinarius are toxic." }
+  }
+}

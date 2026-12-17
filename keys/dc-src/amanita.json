@@ -1,0 +1,323 @@
+{
+ "group": "Amanita",
+ "nodes": {
+  "am_ring": {
+   "q": "Is there a ring on the stalk?",
+   "help": "Look for a skirt or band on the upper stalk. On older specimens it can collapse against the stalk or wash off; check a younger one.",
+   "options": [
+    {
+     "text": "Yes, a ring or skirt",
+     "next": "am_ringcap"
+    },
+    {
+     "text": "No ring",
+     "detail": "Cap margin usually grooved (striate).",
+     "next": "am_noring"
+    }
+   ]
+  },
+  "am_ringcap": {
+   "q": "What does the cap look like?",
+   "options": [
+    {
+     "text": "Red to orange with white or yellowish warts",
+     "detail": "Large; volva of 2–3 concentric rings at a bulbous base. Under pine.",
+     "next": "sp:Amanita_muscaria"
+    },
+    {
+     "text": "Smooth olive, yellowish-green, or yellowish-brown",
+     "detail": "Margin usually not grooved; thin white sack at the base. Under oak, fall.",
+     "next": "sp:Amanita_phalloides"
+    },
+    {
+     "text": "Smooth white to cream",
+     "detail": "Not grooved; fragile ring; thin white sack. Under coast live oak, late winter to spring.",
+     "next": "sp:Amanita_ocreata"
+    },
+    {
+     "text": "Orange-brown with a thick white patch; grooved margin",
+     "detail": "Large; hollow stalk; thick white cup.",
+     "next": "sp:Amanita_calyptroderma"
+    },
+    {
+     "text": "Buff-yellow to brown with pointed white warts; grooved margin",
+     "detail": "Under pine, midwinter to spring.",
+     "next": "sp:Amanita_pantherina"
+    },
+    {
+     "text": "Yellow cap with white warts",
+     "next": "sp:Amanita_gemmata"
+    },
+    {
+     "text": "Brown with yellowish warts; ring with a yellow edge",
+     "next": "sp:Amanita_augusta"
+    },
+    {
+     "text": "Pale, unevenly pinkish-buff with white to pinkish warts",
+     "detail": "Scaly or collar-like volva. Under oak, late winter to spring.",
+     "next": "sp:Amanita_novinupta"
+    }
+   ]
+  },
+  "am_noring": {
+   "q": "What does the cap look like?",
+   "options": [
+    {
+     "text": "Pinkish-buff to orange-buff with a cottony white patch",
+     "detail": "Spring, under coast live oak.",
+     "next": "sp:Amanita_velosa"
+    },
+    {
+     "text": "Gray to brown (a grisette)",
+     "next": "am_grisette"
+    },
+    {
+     "text": "Gray to white cap, free gills turning salmon-pink; white sack at the base",
+     "detail": "Salmon-pink spore print. Compost, lawns, fields, and chip beds.",
+     "next": "sp:Volvopluteus_gloiocephalus"
+    }
+   ]
+  },
+  "am_grisette": {
+   "q": "What is the volva like?",
+   "help": "Dig out the base carefully; the volva type is what separates the grisettes.",
+   "options": [
+    {
+     "text": "Thick white sack; large dark-brown, deeply grooved cap",
+     "next": "sp:Amanita_pachycolea"
+    },
+    {
+     "text": "Thin white sack flaring gradually; smaller grayish cap",
+     "next": "sp:Amanita_vaginata"
+    },
+    {
+     "text": "Sack fused to the stalk except for a flaring rim",
+     "detail": "Volva bruises reddish-brown.",
+     "next": "sp:Amanita_constricta"
+    },
+    {
+     "text": "Volva crumbling into gray-edged patches and a short collar",
+     "detail": "Stalk zoned with gray fibrils.",
+     "next": "sp:Amanita_protecta"
+    }
+   ]
+  }
+ },
+ "species": {
+  "Amanita_phalloides": {
+   "name": "Death cap",
+   "badge": "deadly",
+   "features": [
+    "Cap 3.5–15 cm, smooth, yellowish-green to yellowish-brown, sometimes with a thin white patch",
+    "Margin usually not grooved",
+    "Free white gills becoming cream; white spore print",
+    "Solid stalk with a hanging ring",
+    "Thin white sack-like volva, often at a bulbous base",
+    "Under coast live oak; mostly fall, also summer under watered or fog-drip oaks"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_calyptroderma",
+     "tell": "Orange-brown, grooved margin, hollow stalk, thick volva. The differences fade with age."
+    },
+    {
+     "ref": "Amanita_ocreata",
+     "tell": "Cream-colored; fruits in spring rather than fall."
+    }
+   ]
+  },
+  "Amanita_ocreata": {
+   "name": "Western destroying angel",
+   "badge": "deadly",
+   "features": [
+    "Cap 5–13 cm, white to cream, smooth, not grooved",
+    "White to cream gills; white spore print",
+    "Fragile ragged ring, often collapsed against the stalk",
+    "Bulbous base in a thin white sack",
+    "Under coast live oak, late winter to spring"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_velosa",
+     "tell": "Pinkish-buff with a cottony patch, grooved margin, no ring."
+    },
+    {
+     "name": "Volvariella speciosa",
+     "sci": "Volvopluteus gloiocephalus",
+     "level": "edible",
+     "tell": "No ring and salmon-pink spores."
+    }
+   ]
+  },
+  "Amanita_muscaria": {
+   "name": "Fly agaric",
+   "badge": "toxic",
+   "features": [
+    "Cap 6–39 cm, red, with white (or yellowish) warts; grooved margin",
+    "White gills; white spore print",
+    "Skirt-like ring",
+    "Volva of 2–3 concentric rings on a bulbous base",
+    "Mostly under Monterey and Bishop pine, early winter"
+   ],
+   "note": "Often fruits in the same pine habitat as the king bolete."
+  },
+  "Amanita_pantherina": {
+   "name": "Panther amanita",
+   "badge": "toxic",
+   "features": [
+    "Cap 4–15 cm, buff-yellow to dark brown, with pointed white warts; grooved margin",
+    "White gills; white spore print",
+    "Skirt-like ring",
+    "Bulb at the stalk base",
+    "Under pine (often Monterey pine in parks), midwinter to spring"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_gemmata",
+     "tell": "Yellower cap."
+    }
+   ]
+  },
+  "Amanita_gemmata": {
+   "name": "Gemmed amanita",
+   "badge": "toxic",
+   "features": [
+    "Yellow cap with white warts",
+    "Common in conifer and mixed forests throughout California"
+   ],
+   "note": "A species complex. California Fungi refers to Amanitaceae.org and California Mushrooms for a full description."
+  },
+  "Amanita_calyptroderma": {
+   "name": "Coccora",
+   "badge": "caution",
+   "features": [
+    "Cap 8–25 cm, orange-brown (sometimes yellow or white), sticky, with a thick white patch",
+    "Margin conspicuously grooved",
+    "White to cream gills; white spore print",
+    "Hollow to stuffed stalk with a fragile hanging ring",
+    "Thick white sack-like cup standing up from the base",
+    "Mixed woods, late fall to early winter"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_phalloides",
+     "tell": "Smooth olive cap, ungrooved margin, solid stalk, thin volva."
+    }
+   ],
+   "note": "California Fungi says only collectors with years of local experience should eat it."
+  },
+  "Amanita_augusta": {
+   "badge": "caution",
+   "features": [
+    "Cap 4–12 cm, light brown to buff-brown with yellowish to buff warts",
+    "White gills tinged yellow near the margin; white spore print",
+    "Fragile skirt-like ring, often with a yellow edge",
+    "Yellowish to gray warts in rings on the basal bulb",
+    "Mixed woods, late fall to mid-winter"
+   ],
+   "note": "Long called Amanita franchetii in California."
+  },
+  "Amanita_novinupta": {
+   "badge": "caution",
+   "features": [
+    "Cap 5–14 cm, pale, blotched pinkish-buff, with white to pinkish warts",
+    "Margin not grooved",
+    "Milky-white gills; white spore print",
+    "Ring present; scaly or collar-like volva",
+    "Under oaks, especially coast live oak, late winter to spring"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_velosa",
+     "tell": "Cottony patch, no ring."
+    },
+    {
+     "ref": "Amanita_ocreata",
+     "tell": "Can fruit alongside; cream-colored."
+    }
+   ],
+   "note": "Formerly called Amanita rubescens locally."
+  },
+  "Amanita_velosa": {
+   "name": "Spring amanita",
+   "badge": "caution",
+   "features": [
+    "Cap 5–11 cm, pinkish-buff to orange-buff, with a cottony white patch",
+    "Margin conspicuously grooved",
+    "White gills; white spore print",
+    "No ring (a faint zone at most)",
+    "Spring, under coast live oak"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_ocreata",
+     "tell": "White to cream, may turn pale buff with age; has a ring and an ungrooved margin."
+    },
+    {
+     "ref": "Amanita_novinupta",
+     "tell": "Warts rather than a cottony patch, and a ring."
+    }
+   ]
+  },
+  "Amanita_pachycolea": {
+   "name": "Western grisette",
+   "badge": "caution",
+   "features": [
+    "Cap 8–18 cm, dark brown fading lighter, deeply grooved margin",
+    "White gills with brown edges; white spore print",
+    "No ring",
+    "Thick white membranous sack, can stain rusty",
+    "Mixed woods, mid-fall to mid-winter"
+   ]
+  },
+  "Amanita_vaginata": {
+   "name": "Grisette",
+   "badge": "caution",
+   "features": [
+    "Cap 5.5–10 cm, grayish, grooved margin; white patches that fade ochre",
+    "White gills; white spore print",
+    "No ring; stalk not bulbous",
+    "Thin white sack flaring gradually from the base",
+    "Mixed woods, late fall to mid-winter"
+   ]
+  },
+  "Amanita_constricta": {
+   "badge": "caution",
+   "features": [
+    "Cap 6–12 cm, gray to brownish-gray, grooved margin; veil patches bruising reddish-brown",
+    "Whitish to pale gray gills; white spore print",
+    "No ring",
+    "Volva fused to the stalk except for a flaring rim",
+    "Under oaks or tanoak, after fall rains to mid-winter"
+   ]
+  },
+  "Amanita_protecta": {
+   "badge": "caution",
+   "features": [
+    "Cap 4–14 cm, pale gray-brown, grooved margin",
+    "White gills with gray-brown edges; white spore print",
+    "No ring; stalk zoned with gray fibrils",
+    "Volva crumbles into gray-edged patches and a short collar",
+    "Under coast live oak and Monterey pine, mid to late winter"
+   ]
+  },
+  "Volvopluteus_gloiocephalus": {
+   "name": "Big sheath mushroom",
+   "badge": "caution",
+   "features": [
+    "Cap 6–14 cm, white to grayish, sticky when moist, usually with a bump",
+    "Free gills, white becoming salmon-colored",
+    "White membranous sack at the base; no ring",
+    "Salmon-pink spore print",
+    "Disturbed ground: fields, compost, lawns, chip beds"
+   ],
+   "lookalikes": [
+    {
+     "ref": "Amanita_ocreata",
+     "tell": "White spores, has a ring."
+    }
+   ],
+   "note": "Edible, of variable quality, but easily mistaken for an Amanita. A spore print settles it."
+  }
+ }
+}
