@@ -17,7 +17,7 @@
 </head>
 <body>
   <header id="nav">
-    <button id="nav-back" class="nav-back" hidden><span class="chev">‹</span><span id="nav-back-label">Back</span></button>
+    <button id="nav-back" class="nav-back" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span id="nav-back-label" hidden>Back</span></button>
     <div id="nav-title" class="nav-title"></div>
     <div id="nav-right" class="nav-right"></div>
   </header>
@@ -25,10 +25,10 @@
   <main id="view"></main>
 
   <nav id="tabbar">
-    <button data-tab="identify" class="tab active"><span class="ti">🔍</span><span>Identify</span></button>
-    <button data-tab="glossary" class="tab"><span class="ti">📚</span><span>Glossary</span></button>
-    <button data-tab="pages" class="tab"><span class="ti">📖</span><span>Book Pages</span></button>
-    <button data-tab="about" class="tab"><span class="ti">ⓘ</span><span>About</span></button>
+    <button data-tab="identify" class="tab active"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span>Identify</span></button>
+    <button data-tab="glossary" class="tab"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M12 4h6.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H12"/></svg></span><span>Glossary</span></button>
+    <button data-tab="pages" class="tab"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg></span><span>Book Pages</span></button>
+    <button data-tab="about" class="tab"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><span>About</span></button>
   </nav>
 
   <div id="viewer" hidden>
