@@ -133,13 +133,16 @@ function linkify(text, used) {
   return out + esc(text.slice(last));
 }
 
+function photoHTML(ph, alt, sameAs) {
+  if (!ph) return '';
+  const cap = ph.caption && ph.caption !== sameAs ? ph.caption : '';
+  return `<figure class="gphoto"><img src="${esc(ph.src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(cap)}${cap ? ' · ' : ''}Photo: ${esc(ph.credit)}, <a href="${esc(ph.url)}" target="_blank" rel="noopener">${esc(ph.license)}</a></figcaption></figure>`;
+}
 function openTerm(id) {
   const g = GLOSS_BY_ID[id];
   if (!g) return;
   const ph = (typeof PHOTOS !== 'undefined') && PHOTOS[id];
-  const pic = ph
-    ? `<figure class="gphoto"><img src="${esc(ph.src)}" alt="${esc(g.term)}"><figcaption>${esc(ph.caption || '')}${ph.caption ? ' · ' : ''}Photo: ${esc(ph.credit)}, <a href="${esc(ph.url)}" target="_blank" rel="noopener">${esc(ph.license)}</a></figcaption></figure>`
-    : (g.fig ? FIG[g.fig] : '');
+  const pic = ph ? photoHTML(ph, g.term) : (g.fig ? FIG[g.fig] : '');
   $('#sheet-body').innerHTML = `<h2>${esc(g.term)}</h2>${pic}<p>${esc(g.def)}</p>${g.warn ? `<div class="warn">${esc(g.warn)}</div>` : ''}`;
   $('#sheet').hidden = false;
 }
@@ -295,6 +298,7 @@ async function renderEnding(key, id, backFn, right) {
     <div class="result-kicker">${kind === 'species' ? 'Species' : kind === 'pending' ? 'Paused' : 'Go to'}</div>
     <div class="result-name">${esc(e.name)}</div>
     ${e.sci ? `<div class="sci-line"><i>${esc(e.sci)}</i></div>` : ''}
+    ${photoHTML((typeof SPECIES_PHOTOS !== 'undefined') && SPECIES_PHOTOS[id], e.name, e.sci)}
     ${badge ? `<div class="badge-row">${badgeHTML(key, e.badge)}<span class="badge-desc">${esc(badge.desc)}</span></div>` : ''}
     ${pages.length ? `<div class="sub">${e.pages[0] === e.pages[1] ? `Page ${e.pages[0]}` : `Pages ${e.pages[0]}–${e.pages[1]}`}${e.also ? ` · also ${e.also.join(', ')}` : ''}</div>` : ''}
     ${e.danger ? `<div class="danger-box">☠️ ${esc(e.danger)}</div>` : ''}

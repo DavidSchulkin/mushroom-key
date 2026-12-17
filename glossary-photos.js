@@ -1,4 +1,4 @@
-/* Openly licensed glossary photos from Wikimedia Commons, resized for offline use.
+/* Openly licensed glossary photos (Wikimedia Commons and iNaturalist), resized for offline use.
    Terms without a photo here fall back to their drawing in glossary.js. */
 'use strict';
 const PHOTOS = {
@@ -23,4 +23,24 @@ const PHOTOS = {
     license: 'CC BY-SA 3.0',
     url: 'https://commons.wikimedia.org/wiki/File:Amanita_amerimuscaria_60301.jpg',
   },
+  gills: {"src": "img/glossary/gills.jpg", "caption": "Russula xerampelina", "credit": "Garth Harwood, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/103454482"},
+  uveil: {"src": "img/glossary/uveil.jpg", "caption": "Amanita velosa", "credit": "Cindy Trubovitz, iNaturalist", "license": "CC BY-SA", "url": "https://www.inaturalist.org/observations/20002975"},
+  pveil: {"src": "img/glossary/pveil.jpg", "caption": "Agaricus augustus", "credit": "Mandy Hackney, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/205322333"},
+  free: {"src": "img/glossary/free.jpg", "caption": "Agaricus campestris", "credit": "Elle Sanchez, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/191500886"},
+  attached: {"src": "img/glossary/attached.jpg", "caption": "Laccaria amethysteo-occidentalis", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/106193727"},
+  decurrent: {"src": "img/glossary/decurrent.jpg", "caption": "Hygrophoropsis aurantiaca", "credit": "no rights reserved, iNaturalist", "license": "CC0", "url": "https://www.inaturalist.org/observations/144822207"},
+  primitive: {"src": "img/glossary/primitive.jpg", "caption": "Cantharellus californicus", "credit": "Ken-ichi Ueda, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/5158345"},
+  bladelike: {"src": "img/glossary/bladelike.jpg", "caption": "Russula brevipes acrior", "credit": "Cricket Raspet, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/144777057"},
+  pores: {"src": "img/glossary/pores.jpg", "caption": "Suillus riparius", "credit": "Thea Chesney, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/10011248"},
+  spines: {"src": "img/glossary/spines.jpg", "caption": "Hydnum oregonense", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/4677425"},
+  sporeprint: {"src": "img/glossary/sporeprint.jpg", "caption": "Russula americana spore print", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/142193003"},
+  chalk: {"src": "img/glossary/chalk.jpg", "caption": "Russula brevipes", "credit": "no rights reserved, iNaturalist", "license": "CC0", "url": "https://www.inaturalist.org/observations/104310824"},
+  latex: {"src": "img/glossary/latex.jpg", "caption": "Lactarius latex on the gills", "credit": "Mandy Hackney, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/290828564"},
+  sporecase: {"src": "img/glossary/sporecase.jpg", "caption": "Lycoperdon utriforme", "credit": "Thomas Laxton, iNaturalist", "license": "CC BY-SA", "url": "https://www.inaturalist.org/observations/9493116"},
+  button: {"src": "img/glossary/button.jpg", "caption": "Amanita phalloides", "credit": "Sofia Zvolanek, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/287770339"},
+  bracket: {"src": "img/glossary/bracket.jpg", "caption": "Ganoderma brownii", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/198464364"},
+  scabers: {"src": "img/glossary/scabers.jpg", "caption": "Leccinum manzanitae", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/144321430"},
+  netted: {"src": "img/glossary/netted.jpg", "caption": "Boletus edulis grandedulis", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/89624454"},
+  grooved: {"src": "img/glossary/grooved.jpg", "caption": "Amanita pachycolea", "credit": "Alan Rockefeller, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/256734734"},
+  stalk: {"src": "img/glossary/stalk.jpg", "caption": "Agaricus augustus", "credit": "Garth Harwood, iNaturalist", "license": "CC BY", "url": "https://www.inaturalist.org/observations/29295791"},
 };

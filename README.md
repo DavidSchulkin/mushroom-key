@@ -15,4 +15,4 @@ An offline iPhone web app that steps through David Arora's quick keys (from *All
 
 ## Photo credits
 
-Glossary photos come from Wikimedia Commons under the licenses listed in `glossary-photos.js` and shown under each photo in the app.
+Glossary and species photos come from Wikimedia Commons and iNaturalist (research-grade observations, CC BY, CC BY-SA or CC0). Each photo's author, license and source link are listed in `glossary-photos.js` and `species-photos.js`, and shown under the photo in the app.
